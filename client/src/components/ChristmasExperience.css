@@ -171,3 +171,82 @@
   .hope-christmas-snowflake, .hope-christmas-bulb, .hope-christmas-hanging { animation: none; }
   .hope-christmas-snowflake { display: none; }
 }
+
+/* Winter storybook atmosphere: visible silver snow, botanical edges and drifting light. */
+.hope-christmas-snowflake {
+  color: #899397;
+  text-shadow: 0 1px 2px rgba(255,255,255,.95), 0 0 7px rgba(104,116,120,.42);
+  filter: drop-shadow(0 1px 1px rgba(40,50,52,.18));
+  will-change: transform;
+}
+.hope-christmas-snowflake:nth-child(3n) { color: #a6adaf; }
+.hope-christmas-snowflake:nth-child(4n) { color: #737f83; }
+.hope-christmas-mistletoe {
+  position: absolute;
+  top: 34%;
+  width: 118px;
+  height: 210px;
+  opacity: .88;
+  transform-origin: center;
+  filter: drop-shadow(0 5px 8px rgba(22,47,29,.2));
+  animation: hope-mistletoe-breathe 7s ease-in-out infinite alternate;
+}
+.hope-christmas-mistletoe-left { left: -23px; transform: rotate(-13deg); }
+.hope-christmas-mistletoe-right { right: -23px; transform: scaleX(-1) rotate(-13deg); animation-delay: -3.5s; }
+.hope-christmas-mistletoe::before {
+  content: "";
+  position: absolute;
+  left: 49px; top: 15px; width: 2px; height: 190px;
+  border-radius: 50%;
+  background: linear-gradient(180deg,#82936a,#34583d 48%,#71865a);
+  transform: rotate(13deg);
+}
+.hope-christmas-mistletoe i {
+  position: absolute;
+  left: 34px; top: calc(18px + var(--leaf-y, 0px));
+  width: 38px; height: 17px;
+  border-radius: 100% 0 100% 0;
+  background: linear-gradient(145deg,#91a978,#315a3b 72%);
+  box-shadow: inset 2px 2px 3px rgba(255,255,255,.2), 0 2px 3px rgba(19,42,24,.15);
+  transform: rotate(var(--leaf-rotation, -28deg));
+}
+.hope-christmas-mistletoe i:nth-child(1) { --leaf-y: 4px; --leaf-rotation: -34deg; left: 12px; }
+.hope-christmas-mistletoe i:nth-child(2) { --leaf-y: 22px; --leaf-rotation: 148deg; left: 53px; }
+.hope-christmas-mistletoe i:nth-child(3) { --leaf-y: 48px; --leaf-rotation: -28deg; left: 13px; }
+.hope-christmas-mistletoe i:nth-child(4) { --leaf-y: 68px; --leaf-rotation: 150deg; left: 55px; }
+.hope-christmas-mistletoe i:nth-child(5) { --leaf-y: 93px; --leaf-rotation: -35deg; left: 12px; }
+.hope-christmas-mistletoe i:nth-child(6) { --leaf-y: 116px; --leaf-rotation: 145deg; left: 53px; }
+.hope-christmas-mistletoe i:nth-child(7) { --leaf-y: 143px; --leaf-rotation: -30deg; left: 13px; }
+.hope-christmas-mistletoe i:nth-child(8) { --leaf-y: 162px; --leaf-rotation: 150deg; left: 53px; }
+.hope-christmas-mistletoe b {
+  position: absolute; left: 46px; top: 84px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%,#fff,#e8e6d5 35%,#c9c8b4 80%);
+  box-shadow: 0 1px 4px rgba(20,35,20,.25);
+}
+.hope-christmas-mistletoe b:nth-of-type(2) { left: 57px; top: 94px; }
+.hope-christmas-mistletoe b:nth-of-type(3) { left: 42px; top: 101px; }
+@keyframes hope-mistletoe-breathe { from { margin-top: -3px; } to { margin-top: 5px; } }
+.hope-christmas-glow {
+  position: absolute; top: -8%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle,#fff8d8 0%,#e8d39b 35%,rgba(221,190,126,0) 76%);
+  box-shadow: 0 0 10px rgba(238,214,157,.55);
+  animation: hope-glow-drift ease-in-out infinite;
+  opacity: .72;
+}
+@keyframes hope-glow-drift {
+  0% { transform: translate3d(0,-5vh,0) scale(.65); opacity: 0; }
+  15% { opacity: .8; }
+  75% { opacity: .55; }
+  100% { transform: translate3d(22px,112vh,0) scale(1.25); opacity: 0; }
+}
+@media (max-width: 640px) {
+  .hope-christmas-mistletoe { opacity: .55; transform: scale(.68) rotate(-13deg); }
+  .hope-christmas-mistletoe-left { left: -42px; }
+  .hope-christmas-mistletoe-right { right: -42px; transform: scaleX(-1) scale(.68) rotate(-13deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hope-christmas-mistletoe, .hope-christmas-glow { animation: none; }
+}
