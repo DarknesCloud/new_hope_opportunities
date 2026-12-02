@@ -14,7 +14,14 @@ const snowflakes = Array.from({ length: 104 }, (_, index) => ({
   symbol: index % 3 === 0 ? "❄" : index % 3 === 1 ? "✧" : "•",
 }));
 
-const driftingGlows = Array.from({ length: 24 }, (_, index) => ({\n  left: (index * 37 + 11) % 100,\n  delay: (index * 1.7) % 16,\n  duration: 9 + ((index * 7) % 12),\n  size: 3 + (index % 3) * 2,\n}));\n\nconst lights = Array.from({ length: 28 }, (_, index) => ({
+const driftingGlows = Array.from({ length: 24 }, (_, index) => ({
+  left: (index * 37 + 11) % 100,
+  delay: (index * 1.7) % 16,
+  duration: 9 + ((index * 7) % 12),
+  size: 3 + (index % 3) * 2,
+}));
+
+const lights = Array.from({ length: 28 }, (_, index) => ({
   left: (index / 27) * 100,
   delay: (index % 8) * 0.31,
   color: ["#f3d58d", "#d97862", "#e8e5c9", "#7c9a78"][index % 4],
@@ -78,7 +85,12 @@ export function ChristmasExperience() {
           <span className="hope-christmas-bauble-cap" />
         </div>
         <div className="hope-christmas-corner-sprig hope-christmas-corner-left" />
-        <div className="hope-christmas-corner-sprig hope-christmas-corner-right" />\n        <div className="hope-christmas-mistletoe hope-christmas-mistletoe-left">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}<b /><b /><b /></div>\n        <div className="hope-christmas-mistletoe hope-christmas-mistletoe-right">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}<b /><b /><b /></div>\n        {!reduceMotion && driftingGlows.map((glow, index) => (\n          <span className="hope-christmas-glow" key={`glow-${index}`} style={{ left: `${glow.left}%`, animationDelay: `-${glow.delay}s`, animationDuration: `${glow.duration}s`, width: glow.size, height: glow.size } as CSSProperties} />\n        ))}
+        <div className="hope-christmas-corner-sprig hope-christmas-corner-right" />
+        <div className="hope-christmas-mistletoe hope-christmas-mistletoe-left">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}<b /><b /><b /></div>
+        <div className="hope-christmas-mistletoe hope-christmas-mistletoe-right">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}<b /><b /><b /></div>
+        {!reduceMotion && driftingGlows.map((glow, index) => (
+          <span className="hope-christmas-glow" key={`glow-${index}`} style={{ left: `${glow.left}%`, animationDelay: `-${glow.delay}s`, animationDuration: `${glow.duration}s`, width: glow.size, height: glow.size } as CSSProperties} />
+        ))}
         {!reduceMotion && snowflakes.map((flake, index) => (
           <span
             className="hope-christmas-snowflake"
