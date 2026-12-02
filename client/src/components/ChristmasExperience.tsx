@@ -4,128 +4,105 @@ import { Sparkles, X } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
 import "./ChristmasExperience.css";
 
-const snowflakes = Array.from({ length: 104 }, (_, index) => ({
-  left: (index * 47 + 7) % 100,
-  delay: (index * 0.61) % 18,
-  duration: 13 + ((index * 11) % 17),
-  size: 9 + (index % 5) * 3,
-  drift: ((index * 23) % 100) - 50,
-  opacity: 0.58 + ((index * 13) % 38) / 100,
-  symbol: index % 3 === 0 ? "❄" : index % 3 === 1 ? "✧" : "•",
+const snow = Array.from({ length: 96 }, (_, i) => ({
+  left: (i * 43 + 9) % 100,
+  delay: -((i * 1.37) % 24),
+  duration: 11 + ((i * 7) % 15),
+  size: 5 + ((i * 13) % 10),
+  drift: ((i * 29) % 150) - 75,
+  opacity: 0.38 + ((i * 17) % 48) / 100,
+  glyph: i % 5 === 0 ? "✳" : i % 4 === 0 ? "❄" : "•",
 }));
 
-const driftingGlows = Array.from({ length: 24 }, (_, index) => ({
-  left: (index * 37 + 11) % 100,
-  delay: (index * 1.7) % 16,
-  duration: 9 + ((index * 7) % 12),
-  size: 3 + (index % 3) * 2,
+const glints = Array.from({ length: 18 }, (_, i) => ({
+  left: (i * 61 + 17) % 100,
+  delay: -((i * 2.1) % 18),
+  duration: 8 + ((i * 5) % 10),
 }));
 
-const lights = Array.from({ length: 28 }, (_, index) => ({
-  left: (index / 27) * 100,
-  delay: (index % 8) * 0.31,
-  color: ["#f3d58d", "#d97862", "#e8e5c9", "#7c9a78"][index % 4],
-}));
-
-const notes = {
+const messages = {
   es: [
-    "La magia de la Navidad está en lo que compartimos.",
-    "Un pequeño gesto puede encender una gran esperanza.",
-    "Que esta temporada nos encuentre creando nuevas oportunidades."
+    "La esperanza también se construye con pequeños gestos.",
+    "Que la luz de esta temporada nos inspire a compartir.",
+    "Juntos podemos hacer que nuevas oportunidades florezcan."
   ],
   en: [
-    "The magic of Christmas lives in what we share.",
-    "A small act can spark a brighter hope.",
-    "May this season find us creating new opportunities."
+    "Hope is built through small acts of kindness.",
+    "May the light of this season inspire us to share.",
+    "Together, we can help new opportunities flourish."
   ]
 };
 
 export function ChristmasExperience() {
-  const [showNote, setShowNote] = useState(false);
-  const [noteIndex, setNoteIndex] = useState(0);
+  const [message, setMessage] = useState<number | null>(null);
   const [dismissed, setDismissed] = useState(false);
   const reduceMotion = useReducedMotion();
   const { language } = useLanguage();
-  const isEnglish = language === "en";
+  const en = language === "en";
 
   useEffect(() => {
     if (reduceMotion || dismissed) return;
-    const timers = [
-      window.setTimeout(() => setShowNote(true), 6500),
-      window.setTimeout(() => setShowNote(false), 14500),
-      window.setTimeout(() => { setNoteIndex(1); setShowNote(true); }, 26000),
-      window.setTimeout(() => setShowNote(false), 34500),
-      window.setTimeout(() => { setNoteIndex(2); setShowNote(true); }, 49000),
-      window.setTimeout(() => setShowNote(false), 57000),
+    const schedule = [
+      window.setTimeout(() => setMessage(0), 9000),
+      window.setTimeout(() => setMessage(null), 18000),
+      window.setTimeout(() => setMessage(1), 31000),
+      window.setTimeout(() => setMessage(null), 40000),
+      window.setTimeout(() => setMessage(2), 54000),
+      window.setTimeout(() => setMessage(null), 64000),
     ];
-    return () => timers.forEach(window.clearTimeout);
+    return () => schedule.forEach(window.clearTimeout);
   }, [reduceMotion, dismissed]);
 
   return (
     <>
-      <div className="hope-christmas-atmosphere" aria-hidden="true">
-        <div className="hope-christmas-top-garland">
-          <span className="hope-christmas-garland-line" />
-          {lights.map((light, index) => (
-            <span
-              className="hope-christmas-bulb"
-              key={index}
-              style={{ left: `${light.left}%`, animationDelay: `${light.delay}s`, backgroundColor: light.color } as CSSProperties}
-            />
+      <div className="hope-xmas-scene" aria-hidden="true">
+        <div className="hope-xmas-garland">
+          <span className="hope-xmas-garland-wire" />
+          {Array.from({ length: 31 }, (_, i) => (
+            <span className="hope-xmas-bulb" key={i} style={{ left: `${(i / 30) * 100}%`, animationDelay: `${(i % 7) * -0.43}s` } as CSSProperties} />
           ))}
         </div>
-        <div className="hope-christmas-hanging hope-christmas-hanging-left">
-          <span className="hope-christmas-hanger" />
-          <span className="hope-christmas-bauble hope-christmas-bauble-gold" />
-          <span className="hope-christmas-bauble-cap" />
+
+        <div className="hope-xmas-side-branch hope-xmas-side-left">
+          <span className="hope-xmas-stem" />
+          {Array.from({ length: 13 }, (_, i) => <i key={i} style={{ top: `${i * 23}px`, transform: `rotate(${i % 2 ? 34 : -34}deg)` } as CSSProperties} />)}
+          <b /><b /><b /><b />
         </div>
-        <div className="hope-christmas-hanging hope-christmas-hanging-right">
-          <span className="hope-christmas-hanger" />
-          <span className="hope-christmas-bauble hope-christmas-bauble-red" />
-          <span className="hope-christmas-bauble-cap" />
+        <div className="hope-xmas-side-branch hope-xmas-side-right">
+          <span className="hope-xmas-stem" />
+          {Array.from({ length: 13 }, (_, i) => <i key={i} style={{ top: `${i * 23}px`, transform: `rotate(${i % 2 ? 34 : -34}deg)` } as CSSProperties} />)}
+          <b /><b /><b /><b />
         </div>
-        <div className="hope-christmas-corner-sprig hope-christmas-corner-left" />
-        <div className="hope-christmas-corner-sprig hope-christmas-corner-right" />
-        <div className="hope-christmas-mistletoe hope-christmas-mistletoe-left">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}<b /><b /><b /></div>
-        <div className="hope-christmas-mistletoe hope-christmas-mistletoe-right">{Array.from({ length: 8 }, (_, i) => <i key={i} />)}<b /><b /><b /></div>
-        {!reduceMotion && driftingGlows.map((glow, index) => (
-          <span className="hope-christmas-glow" key={`glow-${index}`} style={{ left: `${glow.left}%`, animationDelay: `-${glow.delay}s`, animationDuration: `${glow.duration}s`, width: glow.size, height: glow.size } as CSSProperties} />
+
+        <div className="hope-xmas-hanging-ornament hope-xmas-ornament-left"><span /><i /></div>
+        <div className="hope-xmas-hanging-ornament hope-xmas-ornament-right"><span /><i /></div>
+
+        {!reduceMotion && glints.map((p, i) => (
+          <span key={i} className="hope-xmas-glint" style={{ left: `${p.left}%`, animationDelay: `${p.delay}s`, animationDuration: `${p.duration}s` } as CSSProperties} />
         ))}
-        {!reduceMotion && snowflakes.map((flake, index) => (
-          <span
-            className="hope-christmas-snowflake"
-            key={index}
-            style={{
-              left: `${flake.left}%`,
-              animationDelay: `-${flake.delay}s`,
-              animationDuration: `${flake.duration}s`,
-              fontSize: flake.size,
-              opacity: flake.opacity,
-              ["--snow-drift"]: `${flake.drift}px`,
-            } as CSSProperties}
-          >
-            {flake.symbol}
-          </span>
+        {!reduceMotion && snow.map((p, i) => (
+          <span key={i} className="hope-xmas-snow" style={{
+            left: `${p.left}%`, animationDelay: `${p.delay}s`,
+            animationDuration: `${p.duration}s`, fontSize: p.size,
+            opacity: p.opacity, ["--xmas-drift" as string]: `${p.drift}px`
+          } as CSSProperties}>{p.glyph}</span>
         ))}
       </div>
 
       <AnimatePresence>
-        {showNote && !dismissed && (
-          <motion.aside
-            className="hope-christmas-note"
-            initial={{ opacity: 0, y: -14, rotate: 1.2 }}
+        {message !== null && !dismissed && (
+          <motion.aside className="hope-xmas-message"
+            initial={{ opacity: 0, y: -24, rotate: -1.5 }}
             animate={{ opacity: 1, y: 0, rotate: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.65, ease: "easeOut" }}
-            aria-live="polite"
-          >
-            <span className="hope-christmas-note-pin" />
-            <button type="button" className="hope-christmas-note-close" onClick={() => { setShowNote(false); setDismissed(true); }} aria-label={isEnglish ? "Dismiss message" : "Cerrar mensaje"}>
-              <X size={14} />
-            </button>
-            <span className="hope-christmas-note-label"><Sparkles size={13} /> {isEnglish ? "A little Christmas thought" : "Un pensamiento navideño"}</span>
-            <p>{notes[language][noteIndex]}</p>
-            <span className="hope-christmas-note-sign">— New Hope Opportunities</span>
+            exit={{ opacity: 0, y: -16 }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            aria-live="polite">
+            <span className="hope-xmas-message-pin" />
+            <button type="button" onClick={() => { setMessage(null); setDismissed(true); }}
+              aria-label={en ? "Close message" : "Cerrar mensaje"}><X size={15} /></button>
+            <small><Sparkles size={13} /> {en ? "A note of hope" : "Una nota de esperanza"}</small>
+            <p>{messages[language][message]}</p>
+            <footer>— New Hope Opportunities</footer>
           </motion.aside>
         )}
       </AnimatePresence>
