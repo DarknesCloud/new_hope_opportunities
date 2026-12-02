@@ -29,6 +29,7 @@ export default function Home() {
 
   return (
     <Box
+      className="hope-christmas-home"
       sx={{
         minHeight: "100vh",
         display: "flex",
