@@ -117,3 +117,28 @@
 @media (prefers-reduced-motion: reduce) {
   .hope-christmas-wish-button { transition: none; }
 }
+
+/* Delicate seasonal transitions between homepage sections */
+.hope-christmas-home > section + section {
+  position: relative;
+}
+.hope-christmas-home > section + section::before {
+  content: "✦";
+  position: absolute;
+  z-index: 3;
+  top: -11px;
+  left: 50%;
+  width: 30px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  transform: translateX(-50%);
+  color: #b78b48;
+  background: #fffdf7;
+  font-size: 12px;
+  text-shadow: 0 0 10px rgba(183, 139, 72, .35);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hope-christmas-home > section + section::before { text-shadow: none; }
+}
