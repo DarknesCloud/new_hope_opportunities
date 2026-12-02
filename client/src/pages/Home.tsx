@@ -36,11 +36,14 @@ export default function Home() {
         backgroundColor: tokens.color.ivory,
       }}
     >
-      <HeroImpact6
-        onSponsorClick={handleSponsorClick}
-        onVideoClick={handleVideoClick}
-      />
+      <div className="hope-christmas-hero">
+        <HeroImpact6
+          onSponsorClick={handleSponsorClick}
+          onVideoClick={handleVideoClick}
+        />
+      </div>
 
+      <ChristmasWelcome />
       <MissionStatement />
       <PrincipleCards />
       <EducationalModel />
