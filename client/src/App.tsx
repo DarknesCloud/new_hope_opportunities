@@ -12,7 +12,6 @@ import { ScrollToTop } from "./components/ScrollToTop";
 import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SiteInteractionBridge } from "./components/SiteInteractionBridge";
 import { DeveloperCredit } from "./components/DeveloperCredit";
-import { ChristmasExperience } from "./components/ChristmasExperience";
 import Home from "./pages/Home";
 import { Nosotros } from "./pages/Nosotros";
 import { Transparencia } from "./pages/Transparencia";
@@ -69,7 +68,6 @@ function App() {
             <TooltipProvider>
               <ScrollToTop />
               {!isQrContact && <SiteInteractionBridge />}
-              {!isQrContact && <ChristmasExperience />}
               <Toaster />
               {!isQrContact && <Navbar />}
               <div className={isQrContact ? undefined : "pt-[76px] md:pt-[88px]"}>
