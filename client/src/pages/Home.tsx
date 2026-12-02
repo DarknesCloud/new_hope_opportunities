@@ -9,7 +9,6 @@ import { ImpactStats } from "@/components/ImpactStats";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
-import { ChristmasWelcome } from "@/components/ChristmasWelcome";
 
 function navigate(path: string) {
   window.history.pushState({}, "", path);
@@ -37,14 +36,10 @@ export default function Home() {
         backgroundColor: tokens.color.ivory,
       }}
     >
-      <div className="hope-christmas-hero">
-        <HeroImpact6
-          onSponsorClick={handleSponsorClick}
-          onVideoClick={handleVideoClick}
-        />
-      </div>
-
-      <ChristmasWelcome />
+      <HeroImpact6
+        onSponsorClick={handleSponsorClick}
+        onVideoClick={handleVideoClick}
+      />
       <MissionStatement />
       <PrincipleCards />
       <EducationalModel />
