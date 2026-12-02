@@ -5,37 +5,26 @@
   overflow: hidden;
   pointer-events: none;
 }
-.hope-christmas-glow {
-  position: absolute;
-  width: min(38vw, 460px);
-  height: min(38vw, 460px);
-  border-radius: 50%;
-  filter: blur(85px);
-  opacity: .16;
-}
-.hope-christmas-glow-left { top: 12%; left: -18%; background: #d2a45c; }
-.hope-christmas-glow-right { right: -18%; bottom: 8%; background: #54785b; }
 .hope-christmas-top-garland {
   position: absolute;
-  z-index: 4;
-  top: 0;
+  top: 84px;
   left: 0;
   right: 0;
   height: 58px;
 }
 .hope-christmas-garland-line {
   position: absolute;
-  top: -26px;
+  top: -28px;
   left: -3%;
   width: 106%;
-  height: 62px;
-  border-bottom: 2px solid rgba(58, 91, 59, .75);
+  height: 66px;
+  border-bottom: 2px solid rgba(48, 78, 49, .8);
   border-radius: 0 0 50% 50%;
-  filter: drop-shadow(0 2px 2px rgba(36, 57, 38, .15));
+  filter: drop-shadow(0 2px 2px rgba(36, 57, 38, .16));
 }
 .hope-christmas-bulb {
   position: absolute;
-  top: 17px;
+  top: 14px;
   width: 9px;
   height: 13px;
   border: 1px solid rgba(255,255,255,.55);
@@ -52,10 +41,7 @@
   height: 4px;
   background: #77745e;
 }
-@keyframes hope-bulb-glow {
-  from { opacity: .48; filter: brightness(.8); }
-  to { opacity: 1; filter: brightness(1.35); }
-}
+@keyframes hope-bulb-glow { from { opacity: .5; filter: brightness(.85); } to { opacity: 1; filter: brightness(1.3); } }
 .hope-christmas-snowflake {
   position: absolute;
   top: -30px;
@@ -73,22 +59,22 @@
 .hope-christmas-hanging {
   position: absolute;
   z-index: 5;
-  top: 0;
-  width: 76px;
-  height: 150px;
+  top: 84px;
+  width: 66px;
+  height: 130px;
   display: flex;
   align-items: center;
   flex-direction: column;
   transform-origin: top center;
   animation: hope-ornament-sway 5s ease-in-out infinite alternate;
 }
-.hope-christmas-hanging-left { left: clamp(28px, 7vw, 110px); }
-.hope-christmas-hanging-right { right: clamp(28px, 7vw, 110px); animation-delay: -2.4s; }
-.hope-christmas-hanger { width: 1px; height: 70px; background: linear-gradient(#78856b, #b99a60); }
+.hope-christmas-hanging-left { left: clamp(30px, 8vw, 120px); }
+.hope-christmas-hanging-right { right: clamp(30px, 8vw, 120px); animation-delay: -2.4s; }
+.hope-christmas-hanger { width: 1px; height: 58px; background: linear-gradient(#78856b, #b99a60); }
 .hope-christmas-bauble {
   position: relative;
-  width: 48px;
-  height: 48px;
+  width: 43px;
+  height: 43px;
   border-radius: 50%;
   box-shadow: inset -8px -7px 13px rgba(0,0,0,.2), inset 7px 6px 12px rgba(255,255,255,.4), 0 7px 15px rgba(0,0,0,.13);
 }
@@ -96,23 +82,23 @@
   content: "";
   position: absolute;
   top: 8px;
-  left: 10px;
-  width: 12px;
-  height: 20px;
+  left: 9px;
+  width: 11px;
+  height: 18px;
   border-radius: 50%;
   background: rgba(255,255,255,.32);
   filter: blur(2px);
 }
 .hope-christmas-bauble-gold { background: radial-gradient(circle at 32% 28%, #f8e8b9, #c99c4e 58%, #91642f); }
 .hope-christmas-bauble-red { background: radial-gradient(circle at 32% 28%, #f0b6a3, #a84e43 60%, #71372f); }
-.hope-christmas-bauble-cap { width: 13px; height: 7px; margin-top: -53px; border-radius: 3px 3px 1px 1px; background: #c6a15e; }
-@keyframes hope-ornament-sway { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+.hope-christmas-bauble-cap { width: 13px; height: 7px; margin-top: -48px; border-radius: 3px 3px 1px 1px; background: #c6a15e; }
+@keyframes hope-ornament-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
 .hope-christmas-corner-sprig {
   position: absolute;
-  top: 0;
-  width: 170px;
-  height: 120px;
-  opacity: .78;
+  top: 84px;
+  width: 150px;
+  height: 105px;
+  opacity: .72;
   background:
     radial-gradient(ellipse at 15% 20%, #426448 0 7%, transparent 8%),
     radial-gradient(ellipse at 30% 8%, #55764e 0 8%, transparent 9%),
@@ -127,16 +113,16 @@
 .hope-christmas-note {
   position: fixed;
   z-index: 65;
+  top: 112px;
   right: clamp(18px, 4vw, 54px);
-  bottom: 28px;
-  width: min(340px, calc(100vw - 36px));
-  padding: 25px 25px 20px;
+  width: min(310px, calc(100vw - 36px));
+  padding: 23px 23px 18px;
   color: #46513f;
-  border: 1px solid rgba(177, 145, 89, .38);
-  border-radius: 4px 18px 4px 18px;
+  border: 1px solid rgba(177, 145, 89, .42);
+  border-radius: 3px 15px 3px 15px;
   background: #fff9e9;
-  box-shadow: 0 16px 45px rgba(38, 48, 36, .18);
-  transform-origin: bottom right;
+  box-shadow: 0 12px 32px rgba(38, 48, 36, .16);
+  transform-origin: top right;
 }
 .hope-christmas-note::before {
   content: "";
@@ -158,11 +144,11 @@
 .hope-christmas-note-close {
   position: absolute;
   z-index: 2;
-  top: 12px;
-  right: 12px;
+  top: 10px;
+  right: 10px;
   display: grid;
-  width: 27px;
-  height: 27px;
+  width: 25px;
+  height: 25px;
   place-items: center;
   border: 0;
   border-radius: 50%;
@@ -170,152 +156,16 @@
   background: rgba(78, 92, 67, .08);
   cursor: pointer;
 }
-.hope-christmas-note-label {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  color: #a27c43;
-  font-size: 9px;
-  font-weight: 800;
-  letter-spacing: .13em;
-  text-transform: uppercase;
-}
-.hope-christmas-note p {
-  position: relative;
-  margin: 14px 0 13px;
-  color: #42533f;
-  font-family: Georgia, serif;
-  font-size: 19px;
-  line-height: 1.4;
-}
-.hope-christmas-note-sign {
-  color: #9b8057;
-  font-family: Georgia, serif;
-  font-size: 11px;
-  font-style: italic;
-}
-.hope-christmas-gift {
-  position: fixed;
-  z-index: 70;
-  left: max(20px, env(safe-area-inset-left));
-  bottom: max(22px, env(safe-area-inset-bottom));
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 54px;
-  padding: 7px 16px 7px 8px;
-  border: 1px solid rgba(231, 204, 151, .75);
-  border-radius: 999px;
-  color: #fffdf7;
-  background: linear-gradient(135deg, #31533f, #203d30);
-  box-shadow: 0 12px 34px rgba(28, 48, 36, .25), inset 0 1px 0 rgba(255,255,255,.14);
-  cursor: pointer;
-}
-.hope-christmas-gift-icon {
-  display: grid;
-  width: 38px;
-  height: 38px;
-  place-items: center;
-  border-radius: 50%;
-  color: #f4dca9;
-  background: rgba(255,255,255,.12);
-}
-.hope-christmas-gift-label { font-size: 11px; font-weight: 700; letter-spacing: .01em; }
-.hope-christmas-gift-sparkle { display: grid; color: #f2d99f; }
-.hope-christmas-modal-backdrop {
-  position: fixed;
-  z-index: 100;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: 22px;
-  background: rgba(25, 31, 27, .58);
-  backdrop-filter: blur(8px);
-}
-.hope-christmas-modal {
-  position: relative;
-  width: min(100%, 510px);
-  padding: clamp(32px, 6vw, 54px);
-  overflow: hidden;
-  border: 1px solid rgba(220, 194, 145, .7);
-  border-radius: 28px;
-  text-align: center;
-  background: radial-gradient(ellipse at 50% 0%, rgba(239, 222, 185, .45), transparent 55%), #fffdf7;
-  box-shadow: 0 28px 90px rgba(0,0,0,.24);
-}
-.hope-christmas-modal::before, .hope-christmas-modal::after {
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border: 1px solid rgba(185, 145, 76, .18);
-  border-radius: 50%;
-  content: "";
-  pointer-events: none;
-}
-.hope-christmas-modal::before { top: -105px; left: -80px; }
-.hope-christmas-modal::after { right: -90px; bottom: -110px; }
-.hope-christmas-close {
-  position: absolute;
-  top: 15px;
-  right: 15px;
-  display: grid;
-  width: 36px;
-  height: 36px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: #65665e;
-  background: rgba(49, 83, 63, .08);
-  cursor: pointer;
-}
-.hope-christmas-modal-emblem {
-  display: grid;
-  width: 58px;
-  height: 58px;
-  margin: 0 auto 22px;
-  place-items: center;
-  border: 1px solid rgba(183, 139, 72, .35);
-  border-radius: 50%;
-  color: #a77b3d;
-  background: #f8f0df;
-}
-.hope-christmas-kicker { margin: 0 0 14px; color: #9a7948; font-size: 10px; font-weight: 800; letter-spacing: .15em; }
-.hope-christmas-modal h2 {
-  margin: 0 auto 17px;
-  color: #2f4938;
-  font-family: Georgia, serif;
-  font-size: clamp(29px, 5vw, 39px);
-  font-weight: 500;
-  letter-spacing: -.04em;
-  line-height: 1.12;
-}
-.hope-christmas-message { margin: 0 auto; max-width: 390px; color: #66675f; font-size: 14px; line-height: 1.85; }
-.hope-christmas-signature { margin: 22px 0 25px; color: #9a7948; font-family: Georgia, serif; font-size: 17px; font-style: italic; }
-.hope-christmas-accept {
-  display: inline-flex;
-  min-height: 46px;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 0 22px;
-  border: 0;
-  border-radius: 999px;
-  color: #fffdf7;
-  background: #31533f;
-  font-size: 12px;
-  font-weight: 750;
-  cursor: pointer;
-}
+.hope-christmas-note-label { display: flex; align-items: center; gap: 7px; color: #a27c43; font-size: 9px; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+.hope-christmas-note p { position: relative; margin: 13px 0 11px; color: #42533f; font-family: Georgia, serif; font-size: 18px; line-height: 1.4; }
+.hope-christmas-note-sign { color: #9b8057; font-family: Georgia, serif; font-size: 11px; font-style: italic; }
 @media (max-width: 640px) {
-  .hope-christmas-glow { opacity: .1; filter: blur(55px); }
-  .hope-christmas-hanging { transform: scale(.72); transform-origin: top center; }
-  .hope-christmas-hanging-left { left: 10px; }
-  .hope-christmas-hanging-right { right: 10px; }
-  .hope-christmas-corner-sprig { transform: scale(.72); transform-origin: top left; }
-  .hope-christmas-corner-right { transform: scaleX(-1) scale(.72); transform-origin: top right; }
-  .hope-christmas-note { right: 14px; bottom: 82px; }
-  .hope-christmas-gift { left: 14px; bottom: 14px; }
-  .hope-christmas-gift-label { font-size: 10px; }
+  .hope-christmas-top-garland { top: 76px; }
+  .hope-christmas-hanging, .hope-christmas-corner-sprig { opacity: .6; transform: scale(.7); transform-origin: top center; }
+  .hope-christmas-hanging-left, .hope-christmas-corner-left { left: 0; }
+  .hope-christmas-hanging-right, .hope-christmas-corner-right { right: 0; }
+  .hope-christmas-corner-right { transform: scaleX(-1) scale(.7); transform-origin: top right; }
+  .hope-christmas-note { top: 96px; right: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .hope-christmas-snowflake, .hope-christmas-bulb, .hope-christmas-hanging { animation: none; }
