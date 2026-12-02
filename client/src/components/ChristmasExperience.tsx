@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Gift, Heart, Sparkles, X } from "lucide-react";
 import "./ChristmasExperience.css";
@@ -31,8 +31,8 @@ export function ChristmasExperience() {
                 animationDuration: `${flake.duration}s`,
                 width: flake.size,
                 height: flake.size,
-                ["--snow-drift" as string]: `${flake.drift}px`,
-              }}
+                ["--snow-drift"]: `${flake.drift}px`,
+              } as CSSProperties}
             />
           ))}
         <div className="hope-christmas-garland" />
