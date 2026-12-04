@@ -1,15 +1,14 @@
 import { Box } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 const GARLAND = "/christmas/guirnalda.png";
 const IMAGE_WIDTH = 1000;
 const IMAGE_HEIGHT = 338;
 const EDGE = 200;
 const CENTER = IMAGE_WIDTH - EDGE * 2;
-const BLEED = 26;
-const END_SCALE = 1.10;
-const CENTER_WIDTH_PATTERN = [1.05, 0.94, 1.03, 0.98, 1.06, 0.95, 0.99];
-const CENTER_OFFSET_PATTERN = [0, 8, -5, 11, -3, 4, -6];
+// Blend about 100 original pixels on either side of each join.
+const FEATHER = 100;
+const HEIGHT = 350;
 
 function getViewportWidth() {
   return typeof window === "undefined" ? 1280 : document.documentElement.clientWidth;
@@ -17,7 +16,6 @@ function getViewportWidth() {
 
 export function useChristmasGarland() {
   const [width, setWidth] = useState(getViewportWidth);
-
   useEffect(() => {
     const update = () => setWidth(getViewportWidth());
     update();
@@ -29,17 +27,15 @@ export function useChristmasGarland() {
   let sections = 1;
   const heightAt = (n: number) =>
     width * IMAGE_HEIGHT / (EDGE * 2 + CENTER * n);
-
   while (
     Math.abs(heightAt(sections + 2) - targetHeight) <
     Math.abs(heightAt(sections) - targetHeight)
   ) {
     sections += 2;
   }
-
   const height = heightAt(sections);
-  const topInset = -Math.round(height * 0.04);
-  // Keep the fixed header and its existing spacer in sync through reserve.
+  // Bring the foliage down toward the logo without expanding the header.
+  const topInset = -Math.round(height * 0.13);
   const reserve = Math.round(height * 0.84) + 3;
   return { sections, topInset, reserve };
 }
@@ -51,26 +47,20 @@ export function ChristmasGarland({
   sections: number;
   topInset: number;
 }) {
+  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
   const fullWidth = EDGE * 2 + CENTER * sections;
-
-  // Subtle variations in the length and vertical position of each swag
-  // break the repeating rhythm without replacing the original photograph.
+  const scale = sections === 1 ? 1 : Math.min(1.1, fullWidth / 1000);
   const weights = Array.from({ length: sections }, (_, i) =>
-    CENTER_WIDTH_PATTERN[i % CENTER_WIDTH_PATTERN.length]
+    [1.08, 0.96, 1.02, 0.92, 1.04, 0.98, 1.06][i % 7]
   );
-  const totalWeight = weights.reduce((sum, weight) => sum + weight, 0);
+  const totalWeight = weights.reduce((a, b) => a + b, 0);
   let cursor = EDGE;
   const swags = weights.map((weight, i) => {
-    const width = CENTER * sections * weight / totalWeight;
+    const w = CENTER * sections * weight / totalWeight;
     const x = cursor;
-    cursor += width;
-    return {
-      x,
-      width,
-      y: CENTER_OFFSET_PATTERN[i % CENTER_OFFSET_PATTERN.length],
-    };
+    cursor += w;
+    return { x, w, mirrored: i % 2 !== 0 };
   });
-  const endWidth = (EDGE + BLEED) * END_SCALE;
 
   return (
     <Box
@@ -86,58 +76,109 @@ export function ChristmasGarland({
       }}
     >
       <svg
-        viewBox={`0 0 ${fullWidth} ${IMAGE_HEIGHT}`}
+        viewBox={`0 0 ${fullWidth} ${HEIGHT}`}
         focusable="false"
         aria-hidden="true"
-        style={{ display: "block", width: "100%", height: "auto", overflow: "visible" }}
+        style={{ display: "block", width: "100%", height: "auto", overflow: "hidden" }}
       >
+        <defs>
+          {/* Each photo fades to transparent before its crop boundary.
+              The central overlap stays opaque, so no white seams show. */}
+          <linearGradient id={`${id}-center`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="white" stopOpacity="0" />
+            <stop offset=".125" stopColor="white" stopOpacity="1" />
+            <stop offset=".875" stopColor="white" stopOpacity="1" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={`${id}-left`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="white" />
+            <stop offset=".66" stopColor="white" />
+            <stop offset="1" stopColor="white" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient id={`${id}-right`} x1="0" x2="1" y1="0" y2="0">
+            <stop offset="0" stopColor="white" stopOpacity="0" />
+            <stop offset=".34" stopColor="white" />
+            <stop offset="1" stopColor="white" />
+          </linearGradient>
+          <mask id={`${id}-center-mask`} maskUnits="userSpaceOnUse" x={EDGE - FEATHER} y={0} width={CENTER + FEATHER * 2} height={IMAGE_HEIGHT}>
+            <rect x={EDGE - FEATHER} width={CENTER + FEATHER * 2} height={IMAGE_HEIGHT} fill={`url(#${id}-center)`} />
+          </mask>
+          <mask id={`${id}-left-mask`} maskUnits="userSpaceOnUse" x={0} y={0} width={EDGE + FEATHER} height={IMAGE_HEIGHT}>
+            <rect width={EDGE + FEATHER} height={IMAGE_HEIGHT} fill={`url(#${id}-left)`} />
+          </mask>
+          <mask id={`${id}-right-mask`} maskUnits="userSpaceOnUse" x={IMAGE_WIDTH - EDGE - FEATHER} y={0} width={EDGE + FEATHER} height={IMAGE_HEIGHT}>
+            <rect x={IMAGE_WIDTH - EDGE - FEATHER} width={EDGE + FEATHER} height={IMAGE_HEIGHT} fill={`url(#${id}-right)`} />
+          </mask>
+          <radialGradient id={`${id}-halo`}>
+            <stop offset="0" stopColor="#fff" stopOpacity=".85" />
+            <stop offset=".18" stopColor="#fffef3" stopOpacity=".52" />
+            <stop offset=".48" stopColor="#fffef5" stopOpacity=".19" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+          <radialGradient id={`${id}-soft`}>
+            <stop offset="0" stopColor="#fff" stopOpacity=".28" />
+            <stop offset="1" stopColor="#fff" stopOpacity="0" />
+          </radialGradient>
+        </defs>
         {sections === 1 ? (
           <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
         ) : (
           <>
-            {swags.map(({ x, width, y }, i) => (
-              <svg
-                key={i}
-                x={x - BLEED}
-                y={y}
-                width={width + BLEED * 2}
-                height={IMAGE_HEIGHT}
-                viewBox={`${EDGE - BLEED} 0 ${CENTER + BLEED * 2} ${IMAGE_HEIGHT}`}
-                preserveAspectRatio="none"
-                overflow="hidden"
-              >
-                <image
-                  href={GARLAND}
-                  width={IMAGE_WIDTH}
+            {swags.map(({ x, w, mirrored }, i) => {
+              const fade = FEATHER * w / CENTER;
+              return (
+                <svg
+                  key={i}
+                  x={x - fade}
+                  y={0}
+                  width={w + fade * 2}
                   height={IMAGE_HEIGHT}
-                  transform={i % 2 ? `translate(${IMAGE_WIDTH} 0) scale(-1 1)` : undefined}
-                />
-              </svg>
-            ))}
-            {/* The original hanging ends are slightly enlarged and painted last
-                so they cover the adjacent crop joins naturally. */}
-            <svg
-              x={0}
-              y={0}
-              width={endWidth}
-              height={IMAGE_HEIGHT * END_SCALE}
-              viewBox={`0 0 ${EDGE + BLEED} ${IMAGE_HEIGHT}`}
-              overflow="hidden"
-            >
-              <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
+                  viewBox={`${EDGE - FEATHER} 0 ${CENTER + FEATHER * 2} ${IMAGE_HEIGHT}`}
+                  preserveAspectRatio="none"
+                  overflow="hidden"
+                >
+                  <g mask={`url(#${id}-center-mask)`}>
+                    <image
+                      href={GARLAND}
+                      width={IMAGE_WIDTH}
+                      height={IMAGE_HEIGHT}
+                      transform={mirrored ? `translate(${IMAGE_WIDTH} 0) scale(-1 1)` : undefined}
+                    />
+                  </g>
+                </svg>
+              );
+            })}
+            <svg x={0} y={0} width={(EDGE + FEATHER) * scale} height={IMAGE_HEIGHT * scale}
+              viewBox={`0 0 ${EDGE + FEATHER} ${IMAGE_HEIGHT}`} overflow="hidden">
+              <g mask={`url(#${id}-left-mask)`}>
+                <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
+              </g>
             </svg>
-            <svg
-              x={fullWidth - endWidth}
-              y={4}
-              width={endWidth}
-              height={IMAGE_HEIGHT * END_SCALE}
-              viewBox={`${IMAGE_WIDTH - EDGE - BLEED} 0 ${EDGE + BLEED} ${IMAGE_HEIGHT}`}
-              overflow="hidden"
-            >
-              <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
+            <svg x={fullWidth - (EDGE + FEATHER) * scale} y={0}
+              width={(EDGE + FEATHER) * scale} height={IMAGE_HEIGHT * scale}
+              viewBox={`${IMAGE_WIDTH - EDGE - FEATHER} 0 ${EDGE + FEATHER} ${IMAGE_HEIGHT}`}
+              overflow="hidden">
+              <g mask={`url(#${id}-right-mask)`}>
+                <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
+              </g>
             </svg>
           </>
         )}
+        {/* White, localized lighting on the original hanging ends. */}
+        {[false, true].map((right) => {
+          const x = (value: number) => right ? fullWidth - value * scale : value * scale;
+          return (
+            <g key={String(right)}>
+              <ellipse cx={x(86)} cy={146 * scale} rx={102 * scale} ry={145 * scale} fill={`url(#${id}-soft)`} />
+              {[{ x: 54, y: 95 }, { x: 102, y: 178 }, { x: 64, y: 261 }].map((p, index) => (
+                <g key={index}>
+                  <circle cx={x(p.x)} cy={p.y * scale} r={28 * scale} fill={`url(#${id}-halo)`} />
+                  <circle cx={x(p.x)} cy={p.y * scale} r={3.3 * scale} fill="#fffdf5" opacity=".94" />
+                </g>
+              ))}
+            </g>
+          );
+        })}
       </svg>
     </Box>
   );
