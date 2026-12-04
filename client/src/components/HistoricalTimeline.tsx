@@ -1,22 +1,25 @@
 import {
   Box,
-  Container,
-  Typography,
   Card,
+  CardActionArea,
   CardContent,
   CardMedia,
+  Container,
   Dialog,
+  DialogActions,
+  DialogContent,
+  DialogTitle,
   IconButton,
+  Typography,
+  Button,
 } from "@mui/material";
 import CloseIcon from "@mui/icons-material/Close";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
 import ChevronRightIcon from "@mui/icons-material/ChevronRight";
-import CalendarTodayIcon from "@mui/icons-material/CalendarToday";
-import PauseRoundedIcon from "@mui/icons-material/PauseRounded";
-import PlayArrowRoundedIcon from "@mui/icons-material/PlayArrowRounded";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { useEffect, useRef, useState } from "react";
+import type { PointerEvent, MouseEvent, KeyboardEvent } from "react";
 
 interface TimelineEvent {
   year: number;
@@ -24,793 +27,411 @@ interface TimelineEvent {
   titleEn: string;
   descriptionEs: string;
   descriptionEn: string;
-  imageSrc: string;
+  imageSrc?: string;
 }
 
-const baseTimelineEvents: TimelineEvent[] = [
+const timelineEvents: TimelineEvent[] = [
   {
-    year: 2004,
-    titleEs: "Fundación Legal",
-    titleEn: "Legal Foundation",
-    descriptionEs:
-      "Seis años después de recibir la visión, New Hope Opportunities se incorporó oficialmente como una organización legal sin fines de lucro en los EE. UU.",
-    descriptionEn:
-      "Six years after the vision was placed in our founder's heart, New Hope Opportunities was officially incorporated as a legal non-profit organization in the USA.",
-    imageSrc: "/assets/timeline/2004.jpg",
+    year: 1998,
+    titleEs: "El nacimiento de la visión",
+    titleEn: "The beginning of the vision",
+    descriptionEs: "La visión de New Hope comenzó en una reunión en Tegucigalpa con la pregunta: ¿Cuál es la mayor necesidad de la gente y de la iglesia en Honduras? Después se realizaron seminarios dos veces al año para docentes y líderes de iglesias, junto con los planes para una escuela vocacional.",
+    descriptionEn: "The vision for New Hope began at a meeting in Tegucigalpa with the question: What is the greatest need of the people and the church in Honduras? Seminars twice a year for teachers and church leaders followed, along with plans for a vocational school.",
+    imageSrc: "/assets/timeline/1998.jpg",
   },
   {
     year: 2006,
-    titleEs: "Propiedad Propia",
-    titleEn: "Our Own Property",
-    descriptionEs:
-      "Dios proveyó al ministerio su primera instalación física. Llegaron las primeras brigadas misioneras de construcción desde EE. UU. para limpiar y desarrollar la propiedad.",
-    descriptionEn:
-      "God provided our ministry with its first facility. Our first construction missionary teams from the U.S. arrived to help clean and develop the property.",
+    titleEs: "Apertura de la escuela",
+    titleEn: "Opening of the school",
+    descriptionEs: "Dios nos proveyó nuestro edificio y abrimos la escuela. Nuestros primeros equipos de construcción de Estados Unidos llegaron para ayudar a convertir una bodega abandonada en una escuela.",
+    descriptionEn: "God provided our building, and we opened the school. Our first U.S. construction teams came to help turn an abandoned warehouse into a school.",
     imageSrc: "/assets/timeline/2006.jpg",
   },
   {
     year: 2008,
-    titleEs: "Instituto Técnico Vocacional",
-    titleEn: "Technical Institute Inauguration",
-    descriptionEs:
-      "Concluyó la Fase #1 de construcción con 3 aulas y un taller de soldadura. Se inauguró oficialmente el Instituto Técnico Vocacional Hope con sus primeras tres clases.",
-    descriptionEn:
-      "Construction of Phase #1 concluded with 3 classrooms and a welding shop. The Hope Vocational Technical Institute was officially inaugurated with its first three classes.",
+    titleEs: "Instituto Técnico Vocacional Hope",
+    titleEn: "Hope Vocational Technical Institute",
+    descriptionEs: "Terminamos tres aulas y un taller de soldadura y abrimos el Instituto Técnico Vocacional Hope. En nuestra escuela vocacional ofrecíamos programas de carpintería de acabados, electricidad, fabricación, cocina y mucho más para capacitar a la comunidad local.",
+    descriptionEn: "We finished three classrooms and a welding shop and opened the Hope Vocational Technical Institute. In our vocational school we offered programs in finish carpentry, electrical, fabrication, cooking and much more to equip the local community.",
     imageSrc: "/assets/timeline/2008.jpg",
   },
   {
     year: 2013,
-    titleEs: "Expansión e Infraestructura",
-    titleEn: 'Expansion & "Chico" Program',
-    descriptionEs:
-      'Se completaron la cocina y los apartamentos para hospedar brigadas. Instalamos un sistema de purificación de agua en todo el complejo y lanzamos el programa "Chico" para niños de la comunidad.',
-    descriptionEn:
-      'Completed the kitchen and apartments to host mission teams. Installed a facility-wide water purification system and launched the "Chico" program for community children.',
+    titleEs: "Infraestructura y programa Chicos",
+    titleEn: "Infrastructure and Chicos program",
+    descriptionEs: "Construimos una cocina y apartamentos para los equipos misioneros y purificamos el agua de todo nuestro campus. También iniciamos el programa Chicos, en el que brindábamos tutorías a estudiantes de escuelas públicas locales.",
+    descriptionEn: "We built a kitchen and apartments for mission teams and purified the water for our whole campus. We also started the chicos program where we tutored students from local public schools.",
     imageSrc: "/assets/timeline/2013.jpg",
   },
   {
+    year: 2015,
+    titleEs: "Crecimiento del ministerio",
+    titleEn: "Ministry growth",
+    descriptionEs: "Vimos un gran crecimiento en nuestro ministerio. La escuela primaria y las escuelas vocacionales estaban en funcionamiento, y capacitábamos a docentes de escuelas públicas locales.",
+    descriptionEn: "We saw a lot of growth in our ministry. The elementary school and vocational schools were running, and we were training teachers from local public schools.",
+  },
+  {
     year: 2017,
-    titleEs: "Inauguración de Escuela Hope",
-    titleEn: "Inauguration of Hope School",
-    descriptionEs:
-      "Fundamos Hope School y Hope High School para brindar educación a niños excluidos del sistema público. Celebramos nuestro primer campamento juvenil espiritual.",
-    descriptionEn:
-      "Hope School and Hope High School were founded to serve children excluded from the public education system. We also hosted our very first spiritual youth camp.",
+    titleEs: "Ayuda comunitaria y primeros logros",
+    titleEn: "Community support and first milestones",
+    descriptionEs: "Tras graves inundaciones, entregamos alimentos, ropa, artículos para el hogar y juguetes a las familias. Se graduaron nuestros primeros estudiantes de noveno grado y realizamos nuestro primer campamento juvenil.",
+    descriptionEn: "After severe flooding, we gave families food, clothing, household goods and toys. Our first ninth graders graduated, and we held our first youth camp.",
     imageSrc: "/assets/timeline/2017.jpg",
   },
   {
+    year: 2018,
+    titleEs: "Atención médica y décimo grado",
+    titleEn: "Medical care and tenth grade",
+    descriptionEs: "Un equipo médico atendió a más de 1,000 personas de nuestra comunidad. Incorporamos el décimo grado y se unió a nosotros una pareja como ministros juveniles.",
+    descriptionEn: "A medical team cared for over 1,000 people in our community. We added tenth grade and brought on a couple as youth ministers.",
+  },
+  {
+    year: 2020,
+    titleEs: "Educación durante la pandemia",
+    titleEn: "Education during the pandemic",
+    descriptionEs: "La escuela pasó a la modalidad virtual durante la COVID-19. Los docentes se mantuvieron cerca de las familias y los donantes nos ayudaron a entregarles alimentos.",
+    descriptionEn: "School went online during COVID-19. Teachers stayed close to families, and donors helped us deliver groceries to them.",
+  },
+  {
+    year: 2021,
+    titleEs: "Primera promoción de secundaria",
+    titleEn: "First high school graduating class",
+    descriptionEs: "¡Graduamos a nuestra primera promoción de secundaria! También renovamos aulas y añadimos otras nuevas, incluido un laboratorio de ciencias.",
+    descriptionEn: "We graduated our first class of high schoolers! We also renovated classrooms and added new ones, including a science lab.",
+    imageSrc: "/assets/timeline/2021.jpg",
+  },
+  {
+    year: 2022,
+    titleEs: "Regreso a clases presenciales",
+    titleEn: "Return to in-person classes",
+    descriptionEs: "Los estudiantes regresaron a clases presenciales por primera vez después de la COVID-19. Reabrimos nuestra escuela vocacional y nos alegró mucho tener a los estudiantes de nuevo en el edificio.",
+    descriptionEn: "Students returned to in-person classes for the first time after COVID. We re-opened our vocational school and were so glad to have students in the building again!",
+  },
+  {
+    year: 2024,
+    titleEs: "Nuevos espacios educativos",
+    titleEn: "New educational spaces",
+    descriptionEs: "Una generosa donación nos permitió adquirir un nuevo alojamiento para nuestros equipos ministeriales. Esto liberó espacio para aulas y laboratorios. También construimos un aula amplia, un centro de serigrafía y un comedor estudiantil.",
+    descriptionEn: "A generous donation allowed us to purchase new housing for our ministry teams. This freed space for classrooms and labs. We also built a large classroom, a screen printing center and a student dining area.",
+  },
+  {
+    year: 2025,
+    titleEs: "Biblioteca y formación vocacional",
+    titleEn: "Library and vocational training",
+    descriptionEs: "Abrimos una biblioteca estudiantil e incorporamos el duodécimo grado con formación vocacional y prácticas profesionales. Un nuevo liderazgo trajo una estructura diseñada para atender a más estudiantes.",
+    descriptionEn: "We opened a student library and added twelfth grade with vocational training and internships. New leadership brought a structure built for more students.",
+  },
+  {
     year: 2026,
-    titleEs: "Impacto Educativo Consolidado",
-    titleEn: "Consolidating Educational Impact",
-    descriptionEs:
-      "Consolidamos nuestro impacto atendiendo a 267 estudiantes en nuestro campus, fortaleciendo una formación integral centrada en Cristo con más de 41 graduados y un equipo comprometido de 35 colaboradores.",
-    descriptionEn:
-      "We have solidified our educational impact serving 267 students at our campus, featuring over 41 graduates and a dedicated team of staff members.",
+    titleEs: "Crecimiento de la matrícula y graduaciones",
+    titleEn: "Enrollment growth and graduations",
+    descriptionEs: "¡Incorporamos a 100 nuevos estudiantes, alcanzando una matrícula total de 267! Hemos graduado a 41 estudiantes de secundaria, muchos de los cuales están cursando estudios universitarios.",
+    descriptionEn: "We added 100 new students, bringing our total enrollment up to 267 students! We have graduated 41 students from high school, many of whom are pursuing university degrees.",
     imageSrc: "/assets/timeline/2026.jpg",
   },
-];
-
-const timelineEvents = [
-  ...baseTimelineEvents,
-  ...baseTimelineEvents,
-  ...baseTimelineEvents,
 ];
 
 const copy = {
   es: {
     title: "Nuestra Historia",
-    subtitle:
-      "Dos décadas sembrando educación y esperanza en Rivera Hernández.",
-    hint: "Desliza o arrastra libremente. El movimiento automático se pausa mientras exploras.",
-    previous: "Ver eventos anteriores",
-    next: "Ver eventos siguientes",
-    pause: "Pausar movimiento automático",
-    play: "Reanudar movimiento automático",
+    subtitle: "Una trayectoria de educación y esperanza en Rivera Hernández, 1998–2026.",
+    hint: "Desliza, arrastra o utiliza las flechas para recorrer nuestra historia a tu ritmo.",
+    previous: "Anterior",
+    next: "Siguiente",
+    close: "Cerrar",
+    photoAlt: "Fotografía del archivo histórico",
   },
   en: {
     title: "Our History",
-    subtitle: "Two decades sowing education and hope in Rivera Hernández.",
-    hint: "Swipe or drag freely. Auto-scroll pauses while you explore.",
-    previous: "View earlier events",
-    next: "View later events",
-    pause: "Pause automatic movement",
-    play: "Resume automatic movement",
+    subtitle: "A journey of education and hope in Rivera Hernández, 1998–2026.",
+    hint: "Swipe, drag or use the arrows to explore our history at your own pace.",
+    previous: "Previous",
+    next: "Next",
+    close: "Close",
+    photoAlt: "Historical archive photograph",
   },
 } as const;
+
+const arrowStyles = {
+  width: 44,
+  height: 44,
+  border: `1px solid ${tokens.color.line}`,
+  backgroundColor: tokens.color.warmWhite,
+  color: tokens.color.graphite,
+  "&:hover": {
+    backgroundColor: tokens.color.hopeGoldPale,
+    borderColor: tokens.color.hopeGold,
+  },
+};
+
+function EventArtwork({ event, alt }: { event: TimelineEvent; alt: string }) {
+  return event.imageSrc ? (
+    <CardMedia
+      component="img"
+      image={event.imageSrc}
+      alt={alt}
+      draggable={false}
+      loading="lazy"
+      sx={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px" }}
+    />
+  ) : (
+    <Box
+      aria-hidden="true"
+      sx={{
+        aspectRatio: "16 / 9",
+        borderRadius: "14px",
+        background: `linear-gradient(135deg, ${tokens.color.hopeGoldPale}, ${tokens.color.warmWhite})`,
+        border: `1px solid ${tokens.color.line}`,
+        display: "grid",
+        placeItems: "center",
+      }}
+    >
+      <Typography
+        sx={{ fontFamily: tokens.font.display, fontSize: "2.6rem", fontWeight: 850, letterSpacing: "-0.05em", color: tokens.color.graphite }}
+      >
+        {event.year}
+      </Typography>
+    </Box>
+  );
+}
 
 export function HistoricalTimeline() {
   const { language } = useLanguage();
   const content = copy[language];
-
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
-  const [autoPlayEnabled, setAutoPlayEnabled] = useState(true);
   const [isDragging, setIsDragging] = useState(false);
-
+  const [edges, setEdges] = useState({ start: true, end: false });
   const scrollerRef = useRef<HTMLDivElement | null>(null);
-  const animationFrameRef = useRef<number | null>(null);
-  const resumeTimerRef = useRef<number | null>(null);
-  const interactionPausedRef = useRef(false);
-  const didDragRef = useRef(false);
-  const dragRef = useRef({
-    active: false,
-    startX: 0,
-    startScrollLeft: 0,
-  });
+  const dragRef = useRef({ pointerId: -1, startX: 0, startScrollLeft: 0, moved: false });
+  const suppressClickRef = useRef(false);
 
-  const clearResumeTimer = () => {
-    if (resumeTimerRef.current !== null) {
-      window.clearTimeout(resumeTimerRef.current);
-      resumeTimerRef.current = null;
-    }
-  };
-
-  const pauseForInteraction = () => {
-    interactionPausedRef.current = true;
-    clearResumeTimer();
-  };
-
-  const resumeAfterInteraction = (delay = 4200) => {
-    clearResumeTimer();
-    resumeTimerRef.current = window.setTimeout(() => {
-      interactionPausedRef.current = false;
-      resumeTimerRef.current = null;
-    }, delay);
-  };
-
-  const recenterScroller = () => {
+  const syncEdges = () => {
     const node = scrollerRef.current;
     if (!node) return;
-
-    const segmentWidth = node.scrollWidth / 3;
-    if (!segmentWidth) return;
-
-    if (node.scrollLeft < segmentWidth * 0.45) {
-      node.scrollLeft += segmentWidth;
-    } else if (node.scrollLeft > segmentWidth * 1.55) {
-      node.scrollLeft -= segmentWidth;
-    }
-  };
-
-  const scrollTimeline = (direction: -1 | 1) => {
-    const node = scrollerRef.current;
-    if (!node) return;
-
-    pauseForInteraction();
-    node.scrollBy({
-      left: direction * Math.min(node.clientWidth * 0.78, 620),
-      behavior: "smooth",
-    });
-    resumeAfterInteraction();
+    const start = node.scrollLeft <= 2;
+    const end = node.scrollLeft + node.clientWidth >= node.scrollWidth - 2;
+    setEdges(prev => prev.start === start && prev.end === end ? prev : { start, end });
   };
 
   useEffect(() => {
     const node = scrollerRef.current;
     if (!node) return;
+    syncEdges();
+    const observer = new ResizeObserver(syncEdges);
+    observer.observe(node);
+    if (node.firstElementChild) observer.observe(node.firstElementChild);
+    return () => observer.disconnect();
+  }, []);
 
-    const reducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+  const scrollToPosition = (left: number) => {
+    const node = scrollerRef.current;
+    if (!node) return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    node.scrollTo({ left, behavior: reducedMotion ? "auto" : "smooth" });
+  };
 
-    const initialize = window.requestAnimationFrame(() => {
-      const segmentWidth = node.scrollWidth / 3;
-      if (segmentWidth) node.scrollLeft = segmentWidth;
-    });
+  const scrollTimeline = (direction: -1 | 1) => {
+    const node = scrollerRef.current;
+    if (!node) return;
+    const card = node.querySelector<HTMLElement>("[data-timeline-event]");
+    const step = card ? card.offsetWidth + 24 : node.clientWidth * 0.8;
+    scrollToPosition(node.scrollLeft + direction * step);
+  };
 
-    let lastTimestamp: number | null = null;
+  const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.target !== event.currentTarget) return;
+    if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      scrollTimeline(event.key === "ArrowLeft" ? -1 : 1);
+    } else if (event.key === "Home" || event.key === "End") {
+      event.preventDefault();
+      scrollToPosition(event.key === "Home" ? 0 : event.currentTarget.scrollWidth);
+    }
+  };
 
-    const animate = (timestamp: number) => {
-      if (lastTimestamp === null) lastTimestamp = timestamp;
-      const delta = Math.min(timestamp - lastTimestamp, 50);
-      lastTimestamp = timestamp;
-
-      if (
-        autoPlayEnabled &&
-        !reducedMotion &&
-        !interactionPausedRef.current &&
-        !dragRef.current.active
-      ) {
-        node.scrollLeft += delta * 0.024;
-        recenterScroller();
-      }
-
-      animationFrameRef.current = window.requestAnimationFrame(animate);
+  const handlePointerDown = (event: PointerEvent<HTMLDivElement>) => {
+    suppressClickRef.current = false;
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    dragRef.current = {
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startScrollLeft: event.currentTarget.scrollLeft,
+      moved: false,
     };
+  };
 
-    animationFrameRef.current = window.requestAnimationFrame(animate);
-
-    return () => {
-      window.cancelAnimationFrame(initialize);
-      if (animationFrameRef.current !== null) {
-        window.cancelAnimationFrame(animationFrameRef.current);
-      }
-      clearResumeTimer();
-    };
-  }, [autoPlayEnabled]);
-
-  const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>) => {
-    pauseForInteraction();
-
-    if (event.pointerType === "mouse" && event.button === 0) {
-      const node = scrollerRef.current;
-      if (!node) return;
-
-      dragRef.current = {
-        active: true,
-        startX: event.clientX,
-        startScrollLeft: node.scrollLeft,
-      };
-      didDragRef.current = false;
+  const handlePointerMove = (event: PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    if (drag.pointerId !== event.pointerId || event.pointerType !== "mouse") return;
+    if (!(event.buttons & 1)) {
+      drag.pointerId = -1;
+      setIsDragging(false);
+      return;
+    }
+    const delta = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(delta) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      suppressClickRef.current = true;
       setIsDragging(true);
       event.currentTarget.setPointerCapture(event.pointerId);
     }
+    event.preventDefault();
+    event.currentTarget.scrollLeft = drag.startScrollLeft - delta;
   };
 
-  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragRef.current.active || event.pointerType !== "mouse") return;
-
-    const node = scrollerRef.current;
-    if (!node) return;
-
-    const delta = event.clientX - dragRef.current.startX;
-    if (Math.abs(delta) > 5) didDragRef.current = true;
-    node.scrollLeft = dragRef.current.startScrollLeft - delta;
-  };
-
-  const finishPointerInteraction = (event: React.PointerEvent<HTMLDivElement>) => {
-    if (dragRef.current.active) {
-      dragRef.current.active = false;
-      setIsDragging(false);
-
-      if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-        event.currentTarget.releasePointerCapture(event.pointerId);
-      }
-
-      recenterScroller();
-    }
-
-    resumeAfterInteraction();
-  };
-
-  const handleOpenModal = (baseIndex: number) => {
-    setSelectedIndex(baseIndex);
-  };
-
-  const handleCloseModal = () => {
-    setSelectedIndex(null);
-  };
-
-  const handleModalPrev = () => {
-    if (selectedIndex !== null) {
-      setSelectedIndex(prev =>
-        prev === 0 ? baseTimelineEvents.length - 1 : (prev ?? 0) - 1
-      );
+  const finishPointer = (event: PointerEvent<HTMLDivElement>) => {
+    if (dragRef.current.pointerId !== event.pointerId) return;
+    dragRef.current.pointerId = -1;
+    setIsDragging(false);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId);
     }
   };
 
-  const handleModalNext = () => {
-    if (selectedIndex !== null) {
-      setSelectedIndex(prev =>
-        prev === baseTimelineEvents.length - 1 ? 0 : (prev ?? 0) + 1
-      );
-    }
+  const preventDragClick = (event: MouseEvent<HTMLDivElement>) => {
+    if (!suppressClickRef.current) return;
+    suppressClickRef.current = false;
+    event.preventDefault();
+    event.stopPropagation();
   };
 
-  const activeEvent =
-    selectedIndex !== null ? baseTimelineEvents[selectedIndex] : null;
+  const eventTitle = (event: TimelineEvent) => language === "es" ? event.titleEs : event.titleEn;
+  const eventDescription = (event: TimelineEvent) => language === "es" ? event.descriptionEs : event.descriptionEn;
+  const activeEvent = selectedIndex === null ? null : timelineEvents[selectedIndex];
 
   return (
     <Box
       component="section"
       className="section-shell"
-      sx={{
-        backgroundColor: tokens.color.ivory,
-        py: { xs: 6, md: 9 },
-        overflow: "hidden",
-      }}
+      sx={{ backgroundColor: tokens.color.ivory, py: { xs: 6, md: 9 }, overflow: "hidden" }}
     >
       <Container maxWidth="lg">
-        <Box
-          sx={{
-            mb: { xs: 4, md: 6 },
-            display: "flex",
-            alignItems: { xs: "flex-start", sm: "flex-end" },
-            justifyContent: "space-between",
-            gap: 2.5,
-            flexWrap: "wrap",
-          }}
-        >
+        <Box sx={{ mb: { xs: 3, md: 4 }, display: "flex", alignItems: { xs: "flex-start", sm: "flex-end" }, justifyContent: "space-between", gap: 2.5, flexWrap: "wrap" }}>
           <Box sx={{ minWidth: 0 }}>
-          <Typography
-            variant="h3"
-            sx={{
-              fontSize: { xs: "1.75rem", md: "2.25rem" },
-              fontWeight: 700,
-              color: tokens.color.graphite,
-              letterSpacing: "-0.02em",
-              mb: 0.5,
-            }}
-          >
-            {content.title}
-          </Typography>
-          <Typography
-            variant="body2"
-            sx={{
-              color: tokens.color.graphiteSoft,
-              fontSize: { xs: "0.9rem", md: "1rem" },
-            }}
-          >
-            {content.subtitle}
-          </Typography>
-          <Typography
-            sx={{
-              mt: 1.2,
-              color: tokens.color.graphiteMuted,
-              fontSize: "0.82rem",
-              fontWeight: 650,
-            }}
-          >
-            {content.hint}
-          </Typography>
+            <Typography component="h2" id="historical-timeline-heading" variant="h3" sx={{ fontSize: { xs: "1.75rem", md: "2.25rem" }, fontWeight: 700, color: tokens.color.graphite, mb: 0.5 }}>
+              {content.title}
+            </Typography>
+            <Typography variant="body2" sx={{ color: tokens.color.graphiteSoft, fontSize: { xs: "0.9rem", md: "1rem" } }}>
+              {content.subtitle}
+            </Typography>
+            <Typography sx={{ mt: 1.2, color: tokens.color.graphiteSoft, fontSize: "0.85rem" }}>
+              {content.hint}
+            </Typography>
           </Box>
-
-          <Box
-            sx={{
-              display: "flex",
-              gap: 1,
-              alignItems: "center",
-              flexShrink: 0,
-            }}
-          >
-            <IconButton
-              aria-label={content.previous}
-              onClick={() => scrollTimeline(-1)}
-              sx={{
-                width: 44,
-                height: 44,
-                border: `1px solid ${tokens.color.line}`,
-                backgroundColor: tokens.color.warmWhite,
-                color: tokens.color.graphite,
-                "&:hover": {
-                  backgroundColor: tokens.color.hopeGoldPale,
-                  borderColor: tokens.color.hopeGold,
-                },
-              }}
-            >
+          <Box sx={{ display: "flex", gap: 1 }}>
+            <IconButton aria-label={content.previous} aria-controls="historical-timeline-scroll" disabled={edges.start} onClick={() => scrollTimeline(-1)} sx={arrowStyles}>
               <ChevronLeftIcon />
             </IconButton>
-            <IconButton
-              aria-label={autoPlayEnabled ? content.pause : content.play}
-              onClick={() => {
-                setAutoPlayEnabled(current => !current);
-                interactionPausedRef.current = false;
-                clearResumeTimer();
-              }}
-              sx={{
-                width: 44,
-                height: 44,
-                border: `1px solid ${tokens.color.line}`,
-                backgroundColor: autoPlayEnabled
-                  ? tokens.color.graphite
-                  : tokens.color.warmWhite,
-                color: autoPlayEnabled
-                  ? tokens.color.hopeGold
-                  : tokens.color.graphite,
-                "&:hover": {
-                  backgroundColor: autoPlayEnabled
-                    ? tokens.color.graphiteDark
-                    : tokens.color.hopeGoldPale,
-                  borderColor: tokens.color.hopeGold,
-                },
-              }}
-            >
-              {autoPlayEnabled ? <PauseRoundedIcon /> : <PlayArrowRoundedIcon />}
-            </IconButton>
-            <IconButton
-              aria-label={content.next}
-              onClick={() => scrollTimeline(1)}
-              sx={{
-                width: 44,
-                height: 44,
-                border: `1px solid ${tokens.color.line}`,
-                backgroundColor: tokens.color.warmWhite,
-                color: tokens.color.graphite,
-                "&:hover": {
-                  backgroundColor: tokens.color.hopeGoldPale,
-                  borderColor: tokens.color.hopeGold,
-                },
-              }}
-            >
+            <IconButton aria-label={content.next} aria-controls="historical-timeline-scroll" disabled={edges.end} onClick={() => scrollTimeline(1)} sx={arrowStyles}>
               <ChevronRightIcon />
             </IconButton>
           </Box>
         </Box>
       </Container>
 
-      {/* Living timeline: auto-moves, but immediately yields control to the user */}
-      <Box sx={{ position: "relative" }}>
-        <Box
-          aria-label={content.title}
-          ref={scrollerRef}
-          onPointerDown={handlePointerDown}
-          onPointerMove={handlePointerMove}
-          onPointerUp={finishPointerInteraction}
-          onPointerCancel={finishPointerInteraction}
-          onWheel={() => {
-            pauseForInteraction();
-            resumeAfterInteraction();
-          }}
-          onScroll={() => {
-            if (interactionPausedRef.current) {
-              window.requestAnimationFrame(recenterScroller);
-            }
-          }}
-          sx={{
-            position: "relative",
-            width: "100%",
-            overflowX: "auto",
-            overflowY: "hidden",
-            py: 2,
-            px: { xs: 2, md: 4 },
-            scrollSnapType: "x proximity",
-            WebkitOverflowScrolling: "touch",
-            overscrollBehaviorX: "contain",
-            touchAction: "pan-x pan-y",
-            cursor: { xs: "auto", md: isDragging ? "grabbing" : "grab" },
-            userSelect: isDragging ? "none" : "auto",
-            scrollbarWidth: "thin",
-            scrollbarColor: `${tokens.color.hopeGold} transparent`,
-            "&::-webkit-scrollbar": { height: 8 },
-            "&::-webkit-scrollbar-thumb": {
-              backgroundColor: tokens.color.hopeGold,
-              borderRadius: 999,
-            },
-            "&::-webkit-scrollbar-track": { backgroundColor: "transparent" },
-          }}
-        >
-        <Box
-          sx={{
-            display: "flex",
-            gap: 3.5,
-            width: "max-content",
-            pr: { xs: 2, md: 4 },
-          }}
-        >
-          {timelineEvents.map((event, index) => {
-            const baseIndex = index % baseTimelineEvents.length;
-            const title = language === "es" ? event.titleEs : event.titleEn;
-            const description =
-              language === "es" ? event.descriptionEs : event.descriptionEn;
-
-            return (
-              <Box
-                key={`${event.year}-${index}`}
-                role="button"
-                tabIndex={0}
-                aria-label={`${event.year}: ${title}`}
-                onClick={() => {
-                  if (!didDragRef.current) handleOpenModal(baseIndex);
-                  didDragRef.current = false;
-                }}
-                onKeyDown={eventKey => {
-                  if (eventKey.key === "Enter" || eventKey.key === " ") {
-                    eventKey.preventDefault();
-                    handleOpenModal(baseIndex);
-                  }
-                }}
-                sx={{
-                  minWidth: { xs: 260, sm: 280, md: 300 },
-                  maxWidth: { xs: 260, sm: 280, md: 300 },
-                  flexShrink: 0,
-                  py: 1,
-                  cursor: "inherit",
-                  scrollSnapAlign: "center",
-                  outline: "none",
-                  "&:focus-visible": {
-                    borderRadius: "22px",
-                    boxShadow: `0 0 0 3px ${tokens.color.hopeGold}`,
-                  },
-                }}
-              >
-                <Box sx={{ position: "relative", mb: 2, pt: 1 }}>
-                  <Box
-                    sx={{
-                      position: "absolute",
-                      top: "12px",
-                      left: 0,
-                      right: 0,
-                      height: "2px",
-                      backgroundColor: `${tokens.color.graphiteSoft}20`,
-                      zIndex: 1,
-                    }}
-                  />
-                  <Box
-                    sx={{
-                      position: "relative",
-                      width: 12,
-                      height: 12,
-                      borderRadius: "50%",
-                      backgroundColor: tokens.color.gold || "#D9A74A",
-                      border: `3px solid ${tokens.color.graphite}`,
-                      zIndex: 2,
-                    }}
-                  />
-                </Box>
-
-                <Typography
-                  variant="h6"
-                  sx={{
-                    fontWeight: 800,
-                    fontSize: "1.25rem",
-                    color: tokens.color.graphite,
-                    mb: 1.5,
-                  }}
-                >
-                  {event.year}
-                </Typography>
-
-                <Card
-                  elevation={0}
-                  sx={{
-                    borderRadius: "20px",
-                    backgroundColor: "#ffffff",
-                    border: "1px solid rgba(0,0,0,0.06)",
-                    overflow: "hidden",
-                    transform: "scale(0.96)",
-                    transition:
-                      "transform 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease",
-                    "&:hover": {
-                      transform: "scale(1.02) translateY(-8px)",
-                      borderColor: (tokens.color.gold || "#D9A74A") + "80",
-                      boxShadow: "0 20px 35px -10px rgba(0,0,0,0.12)",
-                    },
-                  }}
-                >
-                  {event.imageSrc && (
-                    <Box sx={{ p: 1.5, pb: 0, overflow: "hidden" }}>
-                      <CardMedia
-                        component="img"
-                        height="150"
-                        image={event.imageSrc}
-                        alt={title}
-                        sx={{
-                          borderRadius: "14px",
-                          objectFit: "cover",
-                          transition: "transform 0.6s ease",
-                          "&:hover": { transform: "scale(1.05)" },
-                        }}
-                      />
-                    </Box>
-                  )}
-                  <CardContent sx={{ p: 2.5, pt: 2 }}>
-                    <Typography
-                      variant="subtitle1"
-                      sx={{
-                        fontWeight: 700,
-                        color: tokens.color.graphite,
-                        fontSize: "1rem",
-                        lineHeight: 1.3,
-                        mb: 1,
-                        display: "-webkit-box",
-                        WebkitLineClamp: 1,
-                        WebkitBoxOrient: "vertical",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {title}
-                    </Typography>
-                    <Typography
-                      variant="body2"
-                      sx={{
-                        color: tokens.color.graphiteSoft,
-                        fontSize: "0.825rem",
-                        lineHeight: 1.55,
-                        display: "-webkit-box",
-                        WebkitLineClamp: 3,
-                        WebkitBoxOrient: "vertical",
-                        overflow: "hidden",
-                      }}
-                    >
-                      {description}
-                    </Typography>
-                  </CardContent>
-                </Card>
-              </Box>
-            );
-          })}
-        </Box>
-        </Box>
-
-        <Box
-          aria-hidden="true"
-          sx={{
-            pointerEvents: "none",
-            position: "absolute",
-            inset: 0,
-            background:
-              "linear-gradient(90deg, rgba(251,246,234,0.94) 0%, rgba(251,246,234,0) 5%, rgba(251,246,234,0) 95%, rgba(251,246,234,0.94) 100%)",
-          }}
-        />
-      </Box>
-
-      {/* Modal con sintaxis JSX totalmente limpia */}
-      <Dialog
-        open={selectedIndex !== null}
-        onClose={handleCloseModal}
-        maxWidth="md"
-        fullWidth
-        slotProps={{
-          paper: {
-            sx: {
-              backgroundColor: "#222222",
-              color: "#ffffff",
-              borderRadius: "0px",
-              maxWidth: "920px",
-              m: 2,
-              position: "relative",
-              overflow: "visible",
-            },
-          },
-          backdrop: {
-            sx: {
-              backgroundColor: "rgba(0, 0, 0, 0.85)",
-            },
-          },
+      <Box
+        id="historical-timeline-scroll"
+        role="region"
+        aria-labelledby="historical-timeline-heading"
+        tabIndex={0}
+        ref={scrollerRef}
+        onScroll={syncEdges}
+        onKeyDown={handleKeyDown}
+        onPointerDown={handlePointerDown}
+        onPointerMove={handlePointerMove}
+        onPointerUp={finishPointer}
+        onPointerCancel={finishPointer}
+        onLostPointerCapture={finishPointer}
+        onClickCapture={preventDragClick}
+        onDragStart={event => event.preventDefault()}
+        sx={{
+          width: "100%",
+          overflowX: "auto",
+          overflowY: "hidden",
+          overscrollBehaviorX: "contain",
+          touchAction: "pan-x pan-y",
+          WebkitOverflowScrolling: "touch",
+          scrollbarWidth: "thin",
+          scrollbarColor: `${tokens.color.hopeGold} transparent`,
+          cursor: isDragging ? "grabbing" : "grab",
+          userSelect: isDragging ? "none" : "auto",
+          "&:focus-visible": { outline: `2px solid ${tokens.color.hopeGold}`, outlineOffset: -2 },
         }}
       >
-        {/* Botón de Cierre */}
-        <IconButton
-          onClick={handleCloseModal}
-          sx={{
-            position: "absolute",
-            top: 16,
-            right: 16,
-            color: "#ffffff",
-            opacity: 0.7,
-            "&:hover": { opacity: 1, backgroundColor: "rgba(255,255,255,0.1)" },
-            zIndex: 12,
-          }}
-        >
-          <CloseIcon fontSize="medium" />
-        </IconButton>
-
-        {/* NAVEGACIÓN DENTRO DEL MODAL */}
-        <IconButton
-          onClick={handleModalPrev}
-          sx={{
-            position: "absolute",
-            left: { xs: -10, sm: -60 },
-            top: "50%",
-            transform: "translateY(-50%)",
-            color: "#ffffff",
-            backgroundColor: "rgba(255,255,255,0.08)",
-            borderRadius: 1,
-            p: 1.5,
-            "&:hover": { backgroundColor: "rgba(255,255,255,0.2)" },
-            zIndex: 12,
-          }}
-        >
-          <ChevronLeftIcon fontSize="large" />
-        </IconButton>
-
-        <IconButton
-          onClick={handleModalNext}
-          sx={{
-            position: "absolute",
-            right: { xs: -10, sm: -60 },
-            top: "50%",
-            transform: "translateY(-50%)",
-            color: "#ffffff",
-            backgroundColor: "rgba(255,255,255,0.08)",
-            borderRadius: 1,
-            p: 1.5,
-            "&:hover": { backgroundColor: "rgba(255,255,255,0.2)" },
-            zIndex: 12,
-          }}
-        >
-          <ChevronRightIcon fontSize="large" />
-        </IconButton>
-
-        {/* CONTENIDO INTERNO */}
-        {activeEvent && (
-          <Box
-            sx={{
-              backgroundColor: "#ffffff",
-              color: "#333333",
-              m: { xs: 2, sm: 4 },
-              p: { xs: 3, sm: 5 },
-              display: "flex",
-              flexDirection: { xs: "column", md: "row" },
-              gap: 4,
-              alignItems: "center",
-            }}
-          >
-            {/* Imagen */}
+        <Box component="ol" sx={{ display: "flex", width: "max-content", alignItems: "stretch", listStyle: "none", m: 0, px: { xs: 2, md: 4 }, pt: 2, pb: 3, gap: "24px" }}>
+          {timelineEvents.map((event, index) => (
             <Box
+              component="li"
+              data-timeline-event
+              key={event.year}
               sx={{
-                width: { xs: "100%", md: "45%" },
-                display: "flex",
-                justifyContent: "center",
-              }}
-            >
-              <CardMedia
-                component="img"
-                image={activeEvent.imageSrc}
-                alt={
-                  language === "es" ? activeEvent.titleEs : activeEvent.titleEn
-                }
-                sx={{
-                  width: "100%",
-                  maxHeight: 320,
-                  objectFit: "cover",
-                  borderRadius: "4px",
-                }}
-              />
-            </Box>
-
-            {/* Texto y Fecha */}
-            <Box
-              sx={{
-                width: { xs: "100%", md: "55%" },
+                width: { xs: "min(84vw, 360px)", sm: 360 },
+                flexShrink: 0,
                 display: "flex",
                 flexDirection: "column",
-                alignItems: "flex-start",
+                minWidth: 0,
               }}
             >
-              <Typography
-                variant="h5"
-                sx={{
-                  fontWeight: 700,
-                  color: "#556b6f",
-                  textTransform: "uppercase",
-                  letterSpacing: "0.05em",
-                  fontSize: { xs: "1.2rem", sm: "1.4rem" },
-                  mb: 1,
-                }}
-              >
-                {language === "es" ? activeEvent.titleEs : activeEvent.titleEn}
-              </Typography>
-
-              <Box
-                sx={{
-                  width: 40,
-                  height: 2,
-                  backgroundColor: "#556b6f",
-                  mb: 2.5,
-                }}
-              />
-
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 1,
-                  color: "#888888",
-                  mb: 3,
-                }}
-              >
-                <CalendarTodayIcon sx={{ fontSize: 18 }} />
-                <Typography
-                  variant="body2"
-                  sx={{ fontWeight: 600, fontSize: "0.95rem" }}
-                >
-                  {activeEvent.year}
-                </Typography>
+              <Box aria-hidden="true" sx={{ position: "relative", height: 24, display: "flex", alignItems: "center" }}>
+                <Box sx={{ position: "absolute", left: 0, right: index === timelineEvents.length - 1 ? 0 : "-24px", height: 2, backgroundColor: tokens.color.line }} />
+                <Box sx={{ position: "relative", width: 14, height: 14, borderRadius: "50%", backgroundColor: tokens.color.hopeGold, border: `3px solid ${tokens.color.graphite}` }} />
               </Box>
-
-              <Typography
-                variant="body1"
-                sx={{
-                  color: "#666666",
-                  lineHeight: 1.7,
-                  fontSize: "0.95rem",
-                }}
-              >
-                {language === "es"
-                  ? activeEvent.descriptionEs
-                  : activeEvent.descriptionEn}
+              <Typography component="p" variant="h6" sx={{ fontWeight: 800, fontSize: "1.25rem", color: tokens.color.graphite, mb: 1.5 }}>
+                {event.year}
               </Typography>
+              <Card elevation={0} sx={{ display: "flex", flex: 1, borderRadius: "20px", border: `1px solid ${tokens.color.line}`, backgroundColor: tokens.color.warmWhite }}>
+                <CardActionArea
+                  onClick={() => setSelectedIndex(index)}
+                  sx={{
+                    display: "flex",
+                    flexDirection: "column",
+                    alignItems: "stretch",
+                    justifyContent: "flex-start",
+                    flex: 1,
+                    textAlign: "left",
+                    cursor: isDragging ? "grabbing" : "pointer",
+                    "&:focus-visible": { outline: `2px solid ${tokens.color.hopeGold}`, outlineOffset: -2 },
+                  }}
+                >
+                  <Box sx={{ p: 1.5, pb: 0 }}>
+                    <EventArtwork event={event} alt={`${content.photoAlt}: ${event.year}`} />
+                  </Box>
+                  <CardContent sx={{ p: 2.5, pt: 2, flex: 1 }}>
+                    <Typography component="h3" variant="subtitle1" sx={{ fontWeight: 750, fontSize: "1.05rem", lineHeight: 1.35, mb: 1, color: tokens.color.graphite, overflowWrap: "break-word" }}>
+                      {eventTitle(event)}
+                    </Typography>
+                    <Typography variant="body2" sx={{ color: tokens.color.graphiteSoft, fontSize: "0.95rem", lineHeight: 1.7, whiteSpace: "normal", overflowWrap: "break-word" }}>
+                      {eventDescription(event)}
+                    </Typography>
+                  </CardContent>
+                </CardActionArea>
+              </Card>
             </Box>
-          </Box>
+          ))}
+        </Box>
+      </Box>
+
+      <Dialog open={activeEvent !== null} onClose={() => setSelectedIndex(null)} maxWidth="sm" fullWidth scroll="paper" aria-labelledby="historical-event-title">
+        {activeEvent && (
+          <>
+            <DialogTitle id="historical-event-title" sx={{ display: "flex", alignItems: "flex-start", gap: 1, pr: 1.5 }}>
+              <Box sx={{ flex: 1, minWidth: 0 }}>
+                <Typography component="span" sx={{ display: "block", color: tokens.color.graphiteSoft, fontSize: "0.95rem", fontWeight: 700 }}>{activeEvent.year}</Typography>
+                <Typography component="span" variant="h5" sx={{ display: "block", overflowWrap: "break-word" }}>{eventTitle(activeEvent)}</Typography>
+              </Box>
+              <IconButton onClick={() => setSelectedIndex(null)} aria-label={content.close}><CloseIcon /></IconButton>
+            </DialogTitle>
+            <DialogContent dividers>
+              {activeEvent.imageSrc && <Box sx={{ mb: 2 }}><EventArtwork event={activeEvent} alt={`${content.photoAlt}: ${activeEvent.year}`} /></Box>}
+              <Typography sx={{ lineHeight: 1.8, color: tokens.color.graphiteSoft }}>{eventDescription(activeEvent)}</Typography>
+            </DialogContent>
+            <DialogActions sx={{ justifyContent: "space-between", px: 2 }}>
+              <Button startIcon={<ChevronLeftIcon />} disabled={selectedIndex === 0} onClick={() => setSelectedIndex(prev => prev === null ? null : Math.max(0, prev - 1))}>{content.previous}</Button>
+              <Typography variant="caption">{(selectedIndex ?? 0) + 1} / {timelineEvents.length}</Typography>
+              <Button endIcon={<ChevronRightIcon />} disabled={selectedIndex === timelineEvents.length - 1} onClick={() => setSelectedIndex(prev => prev === null ? null : Math.min(timelineEvents.length - 1, prev + 1))}>{content.next}</Button>
+            </DialogActions>
+          </>
         )}
       </Dialog>
     </Box>
