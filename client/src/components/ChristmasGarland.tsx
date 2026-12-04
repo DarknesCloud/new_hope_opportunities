@@ -6,8 +6,11 @@ const IMAGE_WIDTH = 1000;
 const IMAGE_HEIGHT = 338;
 const EDGE = 200;
 const CENTER = IMAGE_WIDTH - EDGE * 2;
-// Blend about 100 original pixels on either side of each join.
-const FEATHER = 100;
+// Keep the crossfade inside the dense central foliage; a wider crop
+// exposes the hanging ends of the original photo as translucent ghosts.
+const FEATHER = 26;
+const CENTER_FADE = FEATHER / (CENTER + FEATHER * 2);
+const END_FADE = FEATHER / (EDGE + FEATHER);
 const HEIGHT = 350;
 
 function getViewportWidth() {
@@ -86,18 +89,18 @@ export function ChristmasGarland({
               The central overlap stays opaque, so no white seams show. */}
           <linearGradient id={`${id}-center`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="white" stopOpacity="0" />
-            <stop offset=".125" stopColor="white" stopOpacity="1" />
-            <stop offset=".875" stopColor="white" stopOpacity="1" />
+            <stop offset={CENTER_FADE} stopColor="white" stopOpacity="1" />
+            <stop offset={1 - CENTER_FADE} stopColor="white" stopOpacity="1" />
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`${id}-left`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="white" />
-            <stop offset=".66" stopColor="white" />
+            <stop offset={1 - END_FADE} stopColor="white" />
             <stop offset="1" stopColor="white" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={`${id}-right`} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="white" stopOpacity="0" />
-            <stop offset=".34" stopColor="white" />
+            <stop offset={END_FADE} stopColor="white" />
             <stop offset="1" stopColor="white" />
           </linearGradient>
           <mask id={`${id}-center-mask`} maskUnits="userSpaceOnUse" x={EDGE - FEATHER} y={0} width={CENTER + FEATHER * 2} height={IMAGE_HEIGHT}>
