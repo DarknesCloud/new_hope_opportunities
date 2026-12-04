@@ -20,10 +20,14 @@ const TOP_CROP = 128;
 // Positions are in the original PNG's coordinates, not viewport pixels.
 const LIGHT_POINTS = [
   { x: 225, y: 159, angle: -22 },
+  { x: 279, y: 171, angle: 17 },
   { x: 330, y: 181, angle: 13 },
+  { x: 382, y: 183, angle: -19 },
   { x: 435, y: 191, angle: -15 },
   { x: 540, y: 210, angle: 19 },
+  { x: 594, y: 191, angle: -17 },
   { x: 650, y: 177, angle: -11 },
+  { x: 705, y: 163, angle: 21 },
   { x: 755, y: 152, angle: 16 },
 ];
 const LIGHT_PALETTE = [
@@ -32,6 +36,64 @@ const LIGHT_PALETTE = [
   { glow: "#ffedc0", glass: "#f5dbaa", core: "#fffef3", dark: "#a58a51" },
   { glow: "#80df83", glass: "#4fbf64", core: "#e3ffd0", dark: "#285f36" },
 ];
+
+// Simulate the combination mode on a physical multi-channel LED controller.
+// All eight circuits share a clock; each pattern gradually hands off to the next.
+const CIRCUITS = 8;
+const MODE_SECONDS = 7;
+const SHOW_SECONDS = MODE_SECONDS * 6;
+const TAU = Math.PI * 2;
+
+function lightLevel(time: number, circuit: number) {
+  if (time >= SHOW_SECONDS) return 0.94;
+  const mode = Math.floor(time / MODE_SECONDS);
+  const t = time % MODE_SECONDS;
+  const phase = circuit / CIRCUITS;
+  const wave = (p: number) => (1 + Math.cos(TAU * p)) / 2;
+  let level = 0.94;
+  switch (mode) {
+    case 0: // Alternating pairs of circuits.
+      level = 0.12 + 0.88 * wave(t / 2.8 + (Math.floor(circuit / 2) % 2) * 0.5);
+      break;
+    case 1: // Traveling chase, left to right.
+      level = 0.14 + 0.86 * Math.pow(wave(t / 3.1 - phase), 2);
+      break;
+    case 2: // Traveling chase in reverse.
+      level = 0.14 + 0.86 * Math.pow(wave(t / 3.1 + phase), 2);
+      break;
+    case 3: { // Independently twinkling circuits with gentle, irregular timing.
+      const a = wave(t / (2.4 + (circuit % 4) * 0.35) + phase * 1.7);
+      const b = wave(t / (3.7 + (circuit % 3) * 0.4) + phase * 2.9);
+      level = 0.2 + 0.8 * Math.pow(a * 0.62 + b * 0.38, 2);
+      break;
+    }
+    case 4: // All bulbs slowly breathe together.
+      level = 0.22 + 0.78 * wave(t / 3.5);
+      break;
+    case 5: // Full illumination before the sequence starts again.
+      level = 0.97;
+      break;
+  }
+  // Brief, smooth transitions through a common brightness prevent sudden flashes.
+  const blend = Math.min(1, t / 0.75, (MODE_SECONDS - t) / 0.75);
+  return Number((0.94 + (level - 0.94) * blend).toFixed(3));
+}
+
+const LIGHT_ANIMATIONS = Object.fromEntries(
+  Array.from({ length: CIRCUITS }, (_, circuit) => {
+    const name = `hopeChristmasCircuit${circuit}`;
+    const frames = Object.fromEntries(
+      Array.from({ length: SHOW_SECONDS * 4 + 1 }, (_, step) => [
+        `${(step / (SHOW_SECONDS * 4) * 100).toFixed(4)}%`,
+        { opacity: lightLevel(step / 4, circuit) },
+      ])
+    );
+    return [
+      [`& .hope-christmas-circuit-${circuit}`, { animationName: name }],
+      [`@keyframes ${name}`, frames],
+    ];
+  }).flat()
+);
 
 
 function getViewportWidth() {
@@ -118,17 +180,14 @@ export function ChristmasGarland({
         zIndex: 0,
         filter: "drop-shadow(0px 3px 3px rgba(24, 39, 25, 0.16))",
         "& .hope-christmas-lit": {
-          animation: "hopeChristmasTwinkle 5.6s ease-in-out infinite",
+          opacity: 0.94,
+          animationDuration: `${SHOW_SECONDS}s`,
+          animationTimingFunction: "linear",
+          animationIterationCount: "infinite",
         },
-        "@keyframes hopeChristmasTwinkle": {
-          "0%, 100%": { opacity: 0.96 },
-          "22%": { opacity: 1 },
-          "43%": { opacity: 0.15 },
-          "59%": { opacity: 0.15 },
-          "82%": { opacity: 0.96 },
-        },
+        ...LIGHT_ANIMATIONS,
         "@media (prefers-reduced-motion: reduce)": {
-          "& .hope-christmas-lit": { animation: "none", opacity: 0.9 },
+          "& .hope-christmas-lit": { animation: "none !important", opacity: 0.96 },
         },
       }}
     >
@@ -180,8 +239,8 @@ export function ChristmasGarland({
           {LIGHT_PALETTE.map((color, i) => (
             <g key={i}>
               <radialGradient id={`${id}-bulb-halo-${i}`}>
-                <stop offset="0" stopColor={color.glow} stopOpacity=".62" />
-                <stop offset=".32" stopColor={color.glow} stopOpacity=".32" />
+                <stop offset="0" stopColor={color.glow} stopOpacity=".90" />
+                <stop offset=".32" stopColor={color.glow} stopOpacity=".48" />
                 <stop offset="1" stopColor={color.glow} stopOpacity="0" />
               </radialGradient>
               <linearGradient id={`${id}-bulb-glass-${i}`} x1="0" y1="0" x2="1" y2="1">
@@ -245,19 +304,20 @@ export function ChristmasGarland({
           {bulbs.map((p, i) => {
             const colorIndex = i % LIGHT_PALETTE.length;
             const color = LIGHT_PALETTE[colorIndex];
-            const delay = -((i % 4) * 1.4 + (Math.floor(i / 4) % 3) * .11);
+            const circuit = i % CIRCUITS;
+            const litClass = `hope-christmas-lit hope-christmas-circuit-${circuit}`;
             const bulb = "M -8 1 C -12 9 -10 21 0 30 C 10 21 12 9 8 1 Z";
             return (
               <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.angle})`}>
-                <g className="hope-christmas-lit" style={{ animationDelay: `${delay}s` }}>
-                  <circle cy="12" r="39" fill={`url(#${id}-bulb-halo-${colorIndex})`} />
+                <g className={litClass}>
+                  <circle cy="12" r="49" fill={`url(#${id}-bulb-halo-${colorIndex})`} />
                 </g>
                 <path d={bulb} fill={color.dark} stroke="#16321d" strokeWidth="1.3" />
-                <g className="hope-christmas-lit" style={{ animationDelay: `${delay}s` }}>
+                <g className={litClass}>
                   <path d={bulb} fill={`url(#${id}-bulb-glass-${colorIndex})`} />
                   <path d="M -4 5 Q -8 11 -3 19" fill="none"
-                    stroke={color.core} strokeWidth="2.8" strokeLinecap="round" opacity=".88" />
-                  <ellipse cx="1" cy="10" rx="3.5" ry="5" fill={color.core} opacity=".82" />
+                    stroke={color.core} strokeWidth="2.8" strokeLinecap="round" opacity=".97" />
+                  <ellipse cx="1" cy="10" rx="4" ry="5.5" fill={color.core} opacity=".98" />
                 </g>
                 <rect x="-8.5" y="-10" width="17" height="13" rx="2.5" fill="#18321e" />
                 <path d="M -5 -8 V 0 M 0 -8 V 0 M 5 -8 V 0"
