@@ -6,6 +6,9 @@ const IMAGE_WIDTH = 1000;
 const IMAGE_HEIGHT = 338;
 const EDGE = 200;
 const CENTER = IMAGE_WIDTH - EDGE * 2;
+// Extend each cropped section across the neighboring seam to prevent
+// subpixel gaps and blend the needles at the mirrored joins.
+const BLEED = 18;
 
 function getViewportWidth() {
   return typeof window === "undefined" ? 1280 : document.documentElement.clientWidth;
@@ -36,7 +39,8 @@ export function useChristmasGarland() {
   }
 
   const height = heightAt(sections);
-  const topInset = Math.round(height * 0.10);
+  // A small positive top offset brings the foliage closer to the nav.
+  const topInset = -Math.round(height * 0.04);
   const reserve = Math.round(height * 0.72);
   return { sections, topInset, reserve };
 }
@@ -71,20 +75,20 @@ export function ChristmasGarland({
           <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
         ) : (
           <>
-            <svg x={0} y={0} width={EDGE} height={IMAGE_HEIGHT}
-              viewBox={`0 0 ${EDGE} ${IMAGE_HEIGHT}`} overflow="hidden">
+            <svg x={0} y={0} width={EDGE + BLEED} height={IMAGE_HEIGHT}
+              viewBox={`0 0 ${EDGE + BLEED} ${IMAGE_HEIGHT}`} overflow="hidden">
               <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
             </svg>
             {Array.from({ length: sections }, (_, i) => (
-              <svg key={i} x={EDGE + CENTER * i} y={0}
-                width={CENTER} height={IMAGE_HEIGHT}
-                viewBox={`${EDGE} 0 ${CENTER} ${IMAGE_HEIGHT}`} overflow="hidden">
+              <svg key={i} x={EDGE + CENTER * i - BLEED} y={0}
+                width={CENTER + BLEED * 2} height={IMAGE_HEIGHT}
+                viewBox={`${EDGE - BLEED} 0 ${CENTER + BLEED * 2} ${IMAGE_HEIGHT}`} overflow="hidden">
                 <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT}
                   transform={i % 2 ? `translate(${IMAGE_WIDTH} 0) scale(-1 1)` : undefined} />
               </svg>
             ))}
-            <svg x={fullWidth - EDGE} y={0} width={EDGE} height={IMAGE_HEIGHT}
-              viewBox={`${IMAGE_WIDTH - EDGE} 0 ${EDGE} ${IMAGE_HEIGHT}`} overflow="hidden">
+            <svg x={fullWidth - EDGE - BLEED} y={0} width={EDGE + BLEED} height={IMAGE_HEIGHT}
+              viewBox={`${IMAGE_WIDTH - EDGE - BLEED} 0 ${EDGE + BLEED} ${IMAGE_HEIGHT}`} overflow="hidden">
               <image href={GARLAND} width={IMAGE_WIDTH} height={IMAGE_HEIGHT} />
             </svg>
           </>
