@@ -12,6 +12,9 @@ const FEATHER = 26;
 const CENTER_FADE = FEATHER / (CENTER + FEATHER * 2);
 const END_FADE = FEATHER / (EDGE + FEATHER);
 const HEIGHT = 350;
+// Crop along a straight horizontal line through the upper foliage.
+// The lower silhouette, existing blends and end lighting stay intact.
+const TOP_CROP = 128;
 
 function getViewportWidth() {
   return typeof window === "undefined" ? 1280 : document.documentElement.clientWidth;
@@ -37,9 +40,11 @@ export function useChristmasGarland() {
     sections += 2;
   }
   const height = heightAt(sections);
-  // Bring the foliage down toward the logo without expanding the header.
-  const topInset = -Math.round(height * 0.13);
-  const reserve = Math.round(height * 0.84) + 3;
+  // Anchor the cropped silhouette to the top of the viewport and remove
+  // exactly the same space from the navbar's reserved height.
+  const topInset = 0;
+  const removedHeight = Math.round(height * 0.13) + width * TOP_CROP / (EDGE * 2 + CENTER * sections);
+  const reserve = Math.max(0, Math.round(height * 0.84 + 3 - removedHeight));
   return { sections, topInset, reserve };
 }
 
@@ -79,7 +84,7 @@ export function ChristmasGarland({
       }}
     >
       <svg
-        viewBox={`0 0 ${fullWidth} ${HEIGHT}`}
+        viewBox={`0 ${TOP_CROP} ${fullWidth} ${HEIGHT - TOP_CROP}`}
         focusable="false"
         aria-hidden="true"
         style={{ display: "block", width: "100%", height: "auto", overflow: "hidden" }}
