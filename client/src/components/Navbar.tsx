@@ -18,6 +18,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Language, useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
+import { ChristmasGarland, useChristmasGarland } from "./ChristmasGarland";
 
 const navLinks = [
   { label: { es: "Inicio", en: "Home" }, href: "/" },
@@ -42,6 +43,7 @@ const navTransition = `all 220ms ${tokens.easing.premium}`;
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { sections, topInset, reserve } = useChristmasGarland();
   const [location] = useLocation();
   const { language, setLanguage } = useLanguage();
 
@@ -187,9 +189,12 @@ export function Navbar() {
           backgroundColor: "rgba(255, 253, 247, 0.86)",
           backdropFilter: "blur(18px)",
           WebkitBackdropFilter: "blur(18px)",
+          paddingTop: `${reserve}px`,
+          overflow: "visible",
         }}
       >
-        <Container maxWidth="lg">
+        <ChristmasGarland sections={sections} topInset={topInset} />
+        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
           <Toolbar
             disableGutters
             sx={{
@@ -344,6 +349,9 @@ export function Navbar() {
           </Toolbar>
         </Container>
       </AppBar>
+
+      {/* Match the fixed header height across MUI breakpoints. */}
+      <Box aria-hidden="true" sx={{ height: { xs: 76 + reserve, md: 88 + reserve } }} />
 
       <Drawer
         anchor="right"

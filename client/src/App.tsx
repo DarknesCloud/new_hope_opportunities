@@ -70,7 +70,7 @@ function App() {
               {!isQrContact && <SiteInteractionBridge />}
               <Toaster />
               {!isQrContact && <Navbar />}
-              <div className={isQrContact ? undefined : "pt-[76px] md:pt-[88px]"}>
+              <div>
                 <Router />
               </div>
               {!isQrContact && <DeveloperCredit />}
