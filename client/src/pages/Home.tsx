@@ -1,6 +1,5 @@
 import { Box } from "@mui/material";
 import { HeroImpact6 } from "@/components/HeroImpact6";
-import { MissionStatement } from "@/components/MissionStatement";
 import { PrincipleCards } from "@/components/PrincipleCards";
 import { EducationalModel } from "@/components/EducationalModel";
 import { CallToAction } from "@/components/CallToAction";
@@ -22,10 +21,6 @@ export default function Home() {
     navigate("/donar");
   };
 
-  const handleVideoClick = () => {
-    navigate("/acerca-de");
-  };
-
   return (
     <Box
       className="hope-christmas-home"
@@ -36,11 +31,7 @@ export default function Home() {
         backgroundColor: tokens.color.ivory,
       }}
     >
-      <HeroImpact6
-        onSponsorClick={handleSponsorClick}
-        onVideoClick={handleVideoClick}
-      />
-      <MissionStatement />
+      <HeroImpact6 onSponsorClick={handleSponsorClick} />
       <PrincipleCards />
       <EducationalModel />
       <CallToAction />
