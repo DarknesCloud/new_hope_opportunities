@@ -29,8 +29,8 @@ const storySections: StorySection[] = [
   {
     title: { es: "Nuestra Misión", en: "Our Mission" },
     description: {
-      es: "Transformar vidas en la comunidad de Rivera Hernández mediante una educación integral centrada en Cristo, compartiendo el amor de Dios y brindando oportunidades que impulsen el crecimiento espiritual, académico y personal de cada estudiante para impactar positivamente a su familia, su comunidad y las futuras generaciones.",
-      en: "Transform lives in the Rivera Hernández community through Christ-centered holistic education, sharing God's love and providing opportunities that foster the spiritual, academic, and personal growth of every student, empowering them to make a lasting impact on their families, community, and future generations.",
+      es: "Transformar vidas en la comunidad de Rivera Hernández a través del amor y la educación centrados en Cristo.",
+      en: "Transform lives in the Rivera Hernandez community through Christ-centered love and education.",
     },
     images: [storyImg2, storyImg4],
   },
