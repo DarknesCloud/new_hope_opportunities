@@ -1,5 +1,5 @@
 import { Box } from "@mui/material";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 
 const GARLAND = "/christmas/guirnalda.png";
 const IMAGE_WIDTH = 1000;
@@ -37,64 +37,44 @@ const LIGHT_PALETTE = [
   { glow: "#80df83", glass: "#4fbf64", core: "#e3ffd0", dark: "#285f36" },
 ];
 
-// Simulate the combination mode on a physical multi-channel LED controller.
-// All eight circuits share a clock; each pattern gradually hands off to the next.
-const CIRCUITS = 8;
-const MODE_SECONDS = 7;
+// One clock drives six patterns by updating the actual SVG light elements.
+const MODE_SECONDS = 6;
 const SHOW_SECONDS = MODE_SECONDS * 6;
 const TAU = Math.PI * 2;
+const MODE_NAMES = ["alternate", "forward", "reverse", "twinkle", "breathe", "steady"];
 
-function lightLevel(time: number, circuit: number) {
-  if (time >= SHOW_SECONDS) return 0.94;
+function lightLevel(time: number, index: number, total: number) {
   const mode = Math.floor(time / MODE_SECONDS);
   const t = time % MODE_SECONDS;
-  const phase = circuit / CIRCUITS;
-  const wave = (p: number) => (1 + Math.cos(TAU * p)) / 2;
-  let level = 0.94;
+  const position = index / Math.max(1, total - 1);
+  const wave = (phase: number) => (1 + Math.cos(TAU * phase)) / 2;
+  let level = 1;
   switch (mode) {
-    case 0: // Alternating pairs of circuits.
-      level = 0.12 + 0.88 * wave(t / 2.8 + (Math.floor(circuit / 2) % 2) * 0.5);
+    case 0:
+      level = 0.025 + 0.975 * Math.pow(wave(t / 2 + (Math.floor(index / 2) % 2) * 0.5), 1.4);
       break;
-    case 1: // Traveling chase, left to right.
-      level = 0.14 + 0.86 * Math.pow(wave(t / 3.1 - phase), 2);
+    case 1:
+      level = 0.04 + 0.96 * Math.pow(wave(t / 3 - position), 4);
       break;
-    case 2: // Traveling chase in reverse.
-      level = 0.14 + 0.86 * Math.pow(wave(t / 3.1 + phase), 2);
+    case 2:
+      level = 0.04 + 0.96 * Math.pow(wave(t / 3 + position), 4);
       break;
-    case 3: { // Independently twinkling circuits with gentle, irregular timing.
-      const a = wave(t / (2.4 + (circuit % 4) * 0.35) + phase * 1.7);
-      const b = wave(t / (3.7 + (circuit % 3) * 0.4) + phase * 2.9);
-      level = 0.2 + 0.8 * Math.pow(a * 0.62 + b * 0.38, 2);
+    case 3: {
+      const a = wave(t / (1.8 + (index % 5) * 0.27) + index * 0.381966);
+      const b = wave(t / (2.7 + (index % 3) * 0.35) + index * 0.618034);
+      level = 0.07 + 0.93 * Math.pow(a * 0.72 + b * 0.28, 2.5);
       break;
     }
-    case 4: // All bulbs slowly breathe together.
-      level = 0.22 + 0.78 * wave(t / 3.5);
+    case 4:
+      level = 0.04 + 0.96 * wave(t / 3);
       break;
-    case 5: // Full illumination before the sequence starts again.
-      level = 0.97;
+    case 5:
+      level = 1;
       break;
   }
-  // Brief, smooth transitions through a common brightness prevent sudden flashes.
-  const blend = Math.min(1, t / 0.75, (MODE_SECONDS - t) / 0.75);
-  return Number((0.94 + (level - 0.94) * blend).toFixed(3));
+  const blend = Math.min(1, t / 0.35, (MODE_SECONDS - t) / 0.35);
+  return 1 + (level - 1) * blend;
 }
-
-const LIGHT_ANIMATIONS = Object.fromEntries(
-  Array.from({ length: CIRCUITS }, (_, circuit) => {
-    const name = `hopeChristmasCircuit${circuit}`;
-    const frames = Object.fromEntries(
-      Array.from({ length: SHOW_SECONDS * 4 + 1 }, (_, step) => [
-        `${(step / (SHOW_SECONDS * 4) * 100).toFixed(4)}%`,
-        { opacity: lightLevel(step / 4, circuit) },
-      ])
-    );
-    return [
-      [`& .hope-christmas-circuit-${circuit}`, { animationName: name }],
-      [`@keyframes ${name}`, frames],
-    ];
-  }).flat()
-);
-
 
 function getViewportWidth() {
   return typeof window === "undefined" ? 1280 : document.documentElement.clientWidth;
@@ -136,6 +116,7 @@ export function ChristmasGarland({
   topInset: number;
 }) {
   const id = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const lightRef = useRef<SVGGElement>(null);
   const fullWidth = EDGE * 2 + CENTER * sections;
   const scale = sections === 1 ? 1 : Math.min(1.1, fullWidth / 1000);
   const weights = Array.from({ length: sections }, (_, i) =>
@@ -161,6 +142,62 @@ export function ChristmasGarland({
         }))
       )
   ).sort((a, b) => a.x - b.x);
+  useEffect(() => {
+    const root = lightRef.current;
+    if (!root) return;
+
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    // Explicit opt-in for preview testing when the OS requests reduced motion.
+    const forceMotion = new URLSearchParams(window.location.search).get("christmasMotion") === "on";
+    const groups = Array.from(root.querySelectorAll<SVGGElement>("[data-hope-bulb]"));
+    const layers = groups.map(group =>
+      Array.from(group.querySelectorAll<SVGGElement>("[data-hope-lit]"))
+    );
+
+    let frame = 0;
+    let startedAt = 0;
+    let lastPaint = -Infinity;
+    const stop = () => {
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+    };
+    const paint = (time: number) => {
+      root.setAttribute("data-hope-pattern", MODE_NAMES[Math.floor(time / MODE_SECONDS)] ?? "steady");
+      layers.forEach((parts, i) => {
+        const opacity = lightLevel(time, i, layers.length).toFixed(3);
+        parts.forEach(part => part.setAttribute("opacity", opacity));
+      });
+    };
+    const tick = (now: number) => {
+      if (now - lastPaint >= 1000 / 30) {
+        paint(((now - startedAt) / 1000) % SHOW_SECONDS);
+        lastPaint = now;
+      }
+      frame = window.requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      stop();
+      if (media.matches && !forceMotion) {
+        root.setAttribute("data-hope-pattern", "reduced-motion");
+        layers.forEach(parts => parts.forEach(part => part.setAttribute("opacity", "1")));
+        return;
+      }
+      if (document.hidden) return;
+      startedAt = performance.now();
+      lastPaint = -Infinity;
+      paint(0);
+      frame = window.requestAnimationFrame(tick);
+    };
+    sync();
+    media.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      stop();
+      media.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [sections]);
+
   // Connect the sockets with a fine wire that follows the dips in the foliage.
   const wire = bulbs.reduce((d, p, i) => {
     if (i === 0) return `M ${p.x} ${p.y - 8}`;
@@ -179,16 +216,6 @@ export function ChristmasGarland({
         userSelect: "none",
         zIndex: 0,
         filter: "drop-shadow(0px 3px 3px rgba(24, 39, 25, 0.16))",
-        "& .hope-christmas-lit": {
-          opacity: 0.94,
-          animationDuration: `${SHOW_SECONDS}s`,
-          animationTimingFunction: "linear",
-          animationIterationCount: "infinite",
-        },
-        ...LIGHT_ANIMATIONS,
-        "@media (prefers-reduced-motion: reduce)": {
-          "& .hope-christmas-lit": { animation: "none !important", opacity: 0.96 },
-        },
       }}
     >
       <svg
@@ -297,23 +324,21 @@ export function ChristmasGarland({
         )}
 
         {/* Miniature glass bulbs, sockets and wire sit above the photograph.
-            Separate circuits fade independently; only the luminous layer animates. */}
-        <g>
+            The shared clock changes only the two luminous layers per bulb. */}
+        <g ref={lightRef} data-hope-christmas-lights="true">
           <path d={wire} fill="none" stroke="#18321d" strokeWidth="3.6"
             strokeLinecap="round" opacity=".7" />
           {bulbs.map((p, i) => {
             const colorIndex = i % LIGHT_PALETTE.length;
             const color = LIGHT_PALETTE[colorIndex];
-            const circuit = i % CIRCUITS;
-            const litClass = `hope-christmas-lit hope-christmas-circuit-${circuit}`;
             const bulb = "M -8 1 C -12 9 -10 21 0 30 C 10 21 12 9 8 1 Z";
             return (
-              <g key={i} transform={`translate(${p.x} ${p.y}) rotate(${p.angle})`}>
-                <g className={litClass}>
+              <g key={i} data-hope-bulb={i} transform={`translate(${p.x} ${p.y}) rotate(${p.angle})`}>
+                <g data-hope-lit="true" opacity="1">
                   <circle cy="12" r="49" fill={`url(#${id}-bulb-halo-${colorIndex})`} />
                 </g>
-                <path d={bulb} fill={color.dark} stroke="#16321d" strokeWidth="1.3" />
-                <g className={litClass}>
+                <path d={bulb} fill={color.dark} fillOpacity=".68" stroke="#16321d" strokeWidth="1.3" />
+                <g data-hope-lit="true" opacity="1">
                   <path d={bulb} fill={`url(#${id}-bulb-glass-${colorIndex})`} />
                   <path d="M -4 5 Q -8 11 -3 19" fill="none"
                     stroke={color.core} strokeWidth="2.8" strokeLinecap="round" opacity=".97" />
