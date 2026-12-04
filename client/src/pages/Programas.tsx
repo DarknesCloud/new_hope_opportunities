@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { Footer } from "@/components/Footer";
 import { ImpactMissionsHero } from "@/components/ImpactMissionsHero";
+import { MissionTripInformation } from "@/components/MissionTripInformation";
 import AnnualYouthCamp from "@/components/AnnualYouthCamp";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
@@ -205,8 +206,8 @@ export function Programas() {
               }}
             >
               {language === "es"
-                ? "Vive de primera mano las oportunidades de New Hope en un viaje misionero de 7 a 10 días."
-                : "EXPERIENCE NEW HOPE OPPORTUNITIES FIRST HAND ON A 7-10 DAY MISSION TRIP."}
+                ? "Vive de primera mano las oportunidades de New Hope en un viaje misionero de 5 a 10 días."
+                : "EXPERIENCE NEW HOPE OPPORTUNITIES FIRST HAND ON A 5-10 DAY MISSION TRIP."}
             </Typography>
             <Typography
               sx={{
@@ -216,8 +217,8 @@ export function Programas() {
               }}
             >
               {language === "es"
-                ? "Vive una experiencia misionera transformadora de 7 a 10 días junto a New Hope Opportunities Honduras. Sirve en programas educativos, actividades comunitarias y proyectos de alcance mientras compartes el amor de Cristo con niños, jóvenes y familias. Sumérgete en la cultura hondureña, trabaja junto a nuestro equipo y forma parte de una misión que impacta vidas y fortalece tu fe."
-                : "Experience a life-changing 7- to 10-day mission trip with New Hope Opportunities Honduras. Serve in educational programs, community outreach, and ministry activities while sharing Christ's love with children, youth, and families. Immerse yourself in Honduran culture, work alongside our team, and become part of a mission that transforms lives while strengthening your own faith."}
+                ? "Vive una experiencia misionera transformadora de 5 a 10 días junto a New Hope Opportunities Honduras. Sirve en programas educativos, actividades comunitarias y proyectos de alcance mientras compartes el amor de Cristo con niños, jóvenes y familias. Sumérgete en la cultura hondureña, trabaja junto a nuestro equipo y forma parte de una misión que impacta vidas y fortalece tu fe."
+                : "Experience a life-changing 5- to 10-day mission trip with New Hope Opportunities Honduras. Serve in educational programs, community outreach, and ministry activities while sharing Christ's love with children, youth, and families. Immerse yourself in Honduran culture, work alongside our team, and become part of a mission that transforms lives while strengthening your own faith."}
             </Typography>
           </Box>
 
@@ -477,6 +478,7 @@ export function Programas() {
         </Box>
       </Modal>
 
+      <MissionTripInformation />
       <Footer language={language} />
     </Box>
   );
