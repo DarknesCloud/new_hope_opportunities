@@ -17,7 +17,8 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
+import type { FormEvent } from "react";
 import { designTokens as tokens } from "@/theme/designTokens";
 
 interface FooterProps {
@@ -183,12 +184,33 @@ export function Footer({ language = "es" }: FooterProps) {
   const copy = footerCopy[language];
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+  const [subscribing, setSubscribing] = useState(false);
+  const [subscribeError, setSubscribeError] = useState(false);
+  const subscribePending = useRef(false);
 
-  const handleSubscribe = () => {
-    if (!email.trim()) return;
-    setSubscribed(true);
-    setEmail("");
-    window.setTimeout(() => setSubscribed(false), 3000);
+  const handleSubscribe = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const address = email.trim();
+    if (!address || subscribePending.current) return;
+    subscribePending.current = true;
+    setSubscribing(true);
+    setSubscribed(false);
+    setSubscribeError(false);
+    try {
+      const response = await fetch("/api/newsletter", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email: address }),
+      });
+      if (!response.ok) throw new Error("Newsletter subscription failed");
+      setSubscribed(true);
+      setEmail("");
+    } catch {
+      setSubscribeError(true);
+    } finally {
+      subscribePending.current = false;
+      setSubscribing(false);
+    }
   };
 
   return (
@@ -259,18 +281,28 @@ export function Footer({ language = "es" }: FooterProps) {
 
             <Box sx={{ display: "grid", gap: 1.4 }}>
               <Box
+                component="form"
+                data-newsletter-managed="true"
+                onSubmit={handleSubscribe}
                 sx={{
                   display: "grid",
-                  gridTemplateColumns: { xs: "1fr", sm: "1fr auto" },
+                  gridTemplateColumns: { xs: "minmax(0, 1fr)", sm: "minmax(0, 1fr) auto" },
                   gap: 1.1,
                 }}
               >
                 <TextField
                   value={email}
-                  onChange={event => setEmail(event.target.value)}
+                  onChange={event => {
+                    setEmail(event.target.value);
+                    setSubscribed(false);
+                    setSubscribeError(false);
+                  }}
                   placeholder={copy.newsletterPlaceholder}
                   size="small"
                   type="email"
+                  required
+                  disabled={subscribing}
+                  slotProps={{ htmlInput: { "aria-label": copy.newsletterPlaceholder, autoComplete: "email", maxLength: 320 } }}
                   fullWidth
                   sx={{
                     "& .MuiOutlinedInput-root": {
@@ -297,12 +329,15 @@ export function Footer({ language = "es" }: FooterProps) {
                 />
                 <Button
                   variant="contained"
-                  onClick={handleSubscribe}
+                  type="submit"
+                  disabled={subscribing}
                   endIcon={<ArrowRight size={17} />}
                   sx={{ minHeight: 48, px: 2.8, whiteSpace: "nowrap" }}
                 >
-                  {subscribed ? copy.newsletterSuccess : copy.newsletterCta}
+                  {subscribing ? (language === "es" ? "Suscribiendo..." : "Subscribing...") : copy.newsletterCta}
                 </Button>
+                {subscribed && <Typography role="status" sx={{ gridColumn: "1 / -1", color: tokens.color.success, fontSize: "0.9rem" }}>{copy.newsletterSuccess}</Typography>}
+                {subscribeError && <Typography role="alert" sx={{ gridColumn: "1 / -1", color: "#ae3630", fontSize: "0.9rem" }}>{language === "es" ? "No pudimos registrar tu suscripción. Inténtalo nuevamente." : "We couldn't register your subscription. Please try again."}</Typography>}
               </Box>
               <Button
                 variant="text"

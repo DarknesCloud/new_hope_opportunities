@@ -224,6 +224,7 @@ export function SiteInteractionBridge() {
       }
 
       if (text === "suscribirme" || text === "subscribe") {
+        if (button.closest('[data-newsletter-managed="true"]')) return;
         let container: HTMLElement | null = button.parentElement;
         let emailInput: HTMLInputElement | null = null;
 

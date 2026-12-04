@@ -6,6 +6,7 @@ const SUBJECTS = {
 
 const FROM_EMAIL = "newhope@fenixsolutionshn.com";
 const DEFAULT_DESTINATION = "marnec@nhohonduras.org";
+const MISSION_TEAMS_DESTINATION = "calebf@nhohonduras.org";
 const ALLOWED_HOSTS = new Set(["nhohonduras.org", "www.nhohonduras.org"]);
 const RATE_WINDOW_MS = 10 * 60 * 1000;
 const RATE_LIMIT = 6;
@@ -178,6 +179,10 @@ export default async function handler(request, response) {
   }
 
   const destination = process.env.CONTACT_EMAIL?.trim() || DEFAULT_DESTINATION;
+  const existingRecipients = destination.split(/[,;]/).map(email => email.trim()).filter(Boolean);
+  const recipients = formType === "contact"
+    ? [...new Map([...existingRecipients, MISSION_TEAMS_DESTINATION].map(email => [email.toLowerCase(), email])).values()]
+    : [destination];
   const cleanPayload = Object.fromEntries(
     Object.entries(payload)
       .filter(([, value]) => value !== undefined && value !== null)
@@ -214,7 +219,7 @@ export default async function handler(request, response) {
       },
       body: JSON.stringify({
         from: `New Hope Opportunities <${FROM_EMAIL}>`,
-        to: [destination],
+        to: recipients,
         subject: SUBJECTS[formType],
         html,
         text,
