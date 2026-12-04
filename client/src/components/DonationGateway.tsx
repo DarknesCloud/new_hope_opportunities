@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Box, Button, Chip, Container, Typography } from "@mui/material";
-import { FavoriteRounded, LockRounded, OpenInNewRounded, VolunteerActivismRounded } from "@mui/icons-material";
+import { FavoriteRounded, LockRounded, OpenInNewRounded, VolunteerActivismRounded, ReceiptLongRounded, MailOutlineRounded } from "@mui/icons-material";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 
@@ -27,6 +27,10 @@ export function DonationGateway() {
     choose: "Elige tu aporte mensual", selected: "Aporte mensual seleccionado", paypal: "Suscribirme con PayPal", monthly: "/ mes",
     secureOnce: "La donación se procesa directamente en PayPal mediante el botón oficial de New Hope Opportunities. El sitio no almacena datos financieros.",
     secureMonthly: "La suscripción mensual se procesa directamente en PayPal mediante el botón oficial de New Hope Opportunities. El sitio no almacena datos financieros.",
+    taxTitle: "Información fiscal",
+    taxBody: "New Hope Opportunities es una corporación 501(c)(3). Te enviaremos un recibo por tu donación deducible de impuestos.",
+    checkTitle: "Donar por cheque",
+    checkBody: "Para donar por cheque, envía un cheque a:",
   } : {
     eyebrow: "Donations", title: "Your support becomes real opportunity.",
     body: "Choose how you would like to support New Hope Opportunities. You can make a one-time donation for campaigns and current needs, or turn your support into a monthly contribution.",
@@ -34,6 +38,10 @@ export function DonationGateway() {
     choose: "Choose your monthly support", selected: "Selected monthly support", paypal: "Subscribe with PayPal", monthly: "/ month",
     secureOnce: "Your donation is processed directly by PayPal using New Hope Opportunities' official hosted button. This site does not store financial information.",
     secureMonthly: "Your monthly subscription is processed directly by PayPal using New Hope Opportunities' official hosted button. This site does not store financial information.",
+    taxTitle: "Tax information",
+    taxBody: "New Hope Opportunities is a 501(c)(3) corporation. We will send you a receipt for your tax deductible donation.",
+    checkTitle: "Donate by check",
+    checkBody: "To donate by check, send a check to:",
   };
 
   const isOneTime = mode === "once";
@@ -41,13 +49,22 @@ export function DonationGateway() {
   return (
     <Box id="donar" component="section" className="section-shell" sx={{ position: "relative", overflow: "hidden", background: `linear-gradient(180deg, ${tokens.color.warmWhite} 0%, ${tokens.color.ivory} 52%, ${tokens.color.warmSand} 100%)`, borderTop: `1px solid ${tokens.color.line}`, borderBottom: `1px solid ${tokens.color.line}` }}>
       <Container maxWidth="lg">
-        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "1fr", md: "0.9fr 1.1fr" }, gap: { xs: 4, md: 6 }, alignItems: "center" }}>
+        <Box sx={{ display: "grid", gridTemplateColumns: { xs: "minmax(0, 1fr)", md: "minmax(0, 0.9fr) minmax(0, 1.1fr)" }, gap: { xs: 4, md: 6 }, alignItems: "start" }}>
           <Box>
             <Box className="hope-eyebrow" sx={{ mb: 2 }}><VolunteerActivismRounded sx={{ fontSize: 17 }} />{copy.eyebrow}</Box>
             <Typography variant="h2" sx={{ color: tokens.color.graphite, maxWidth: 620, mb: 2 }}>{copy.title}</Typography>
             <Typography sx={{ color: tokens.color.graphiteSoft, lineHeight: 1.85, fontSize: { xs: "1rem", md: "1.1rem" }, maxWidth: 650 }}>{copy.body}</Typography>
+
+            <Box id="donation-tax" component="aside" aria-labelledby="donation-tax-title" sx={{ mt: 4, pt: 3, borderTop: `1px solid ${tokens.color.line}`, scrollMarginTop: "120px" }}>
+              <Box sx={{ display: "flex", alignItems: "center", gap: 1.2, mb: 1.3 }}>
+                <ReceiptLongRounded sx={{ color: tokens.color.hopeGoldDark, fontSize: 24 }} />
+                <Typography id="donation-tax-title" component="h3" sx={{ fontFamily: tokens.font.display, color: tokens.color.graphite, fontWeight: 850, fontSize: "1.15rem" }}>{copy.taxTitle}</Typography>
+              </Box>
+              <Typography sx={{ color: tokens.color.graphiteSoft, lineHeight: 1.75 }}>{copy.taxBody}</Typography>
+            </Box>
           </Box>
 
+          <Box sx={{ minWidth: 0, display: "grid", gap: 2.5 }}>
           <Box className="hope-card-premium" sx={{ p: { xs: 2.4, sm: 3, md: 4 }, background: "rgba(255,255,255,0.94)", border: `1px solid ${tokens.color.line}` }}>
             <Box sx={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 1, mb: 3, p: .6, backgroundColor: tokens.color.ivory, borderRadius: tokens.radius.pill, border: `1px solid ${tokens.color.line}` }}>
               <Button type="button" onClick={() => setMode("once")} variant={isOneTime ? "contained" : "text"} sx={{ borderRadius: tokens.radius.pill, fontWeight: 900, textTransform: "none" }}>{copy.once}</Button>
@@ -81,6 +98,22 @@ export function DonationGateway() {
               <Button fullWidth type="submit" variant="contained" size="large" endIcon={<OpenInNewRounded />} sx={{ minHeight: 56, borderRadius: tokens.radius.pill, backgroundColor: tokens.color.hopeGold, color: tokens.color.graphite, fontFamily: tokens.font.body, fontWeight: 900, textTransform: "none", boxShadow: tokens.shadow.gold, "&:hover": { backgroundColor: tokens.color.hopeGoldSoft, transform: "translateY(-2px)", boxShadow: tokens.shadow.elevated } }}>{isOneTime ? copy.oncePaypal : copy.paypal}</Button>
               <Box sx={{ display: "flex", alignItems: "flex-start", gap: 1, mt: 1.7 }}><LockRounded sx={{ color: tokens.color.hopeGoldDark, fontSize: 17, mt: "2px" }} /><Typography sx={{ color: tokens.color.graphiteMuted, fontSize: "0.82rem", lineHeight: 1.55 }}>{isOneTime ? copy.secureOnce : copy.secureMonthly}</Typography></Box>
             </Box>
+          </Box>
+
+          <Box component="section" aria-labelledby="donation-check-title" sx={{ p: { xs: 2.5, sm: 3, md: 3.5 }, border: `1px solid ${tokens.color.line}`, borderRadius: tokens.radius.lg, backgroundColor: tokens.color.warmWhite }}>
+            <Box sx={{ display: "flex", alignItems: "center", gap: 1.3, mb: 1.5 }}>
+              <Box sx={{ width: 42, height: 42, display: "grid", placeItems: "center", borderRadius: tokens.radius.sm, backgroundColor: tokens.color.hopeGoldPale, color: tokens.color.hopeGoldDark, flexShrink: 0 }}>
+                <MailOutlineRounded />
+              </Box>
+              <Typography id="donation-check-title" component="h3" sx={{ fontFamily: tokens.font.display, fontSize: "1.2rem", fontWeight: 850, color: tokens.color.graphite }}>{copy.checkTitle}</Typography>
+            </Box>
+            <Typography sx={{ color: tokens.color.graphiteSoft, lineHeight: 1.7, mb: 1.5 }}>{copy.checkBody}</Typography>
+            <Box component="address" sx={{ fontStyle: "normal", color: tokens.color.graphite, lineHeight: 1.75, pl: 2, borderLeft: `3px solid ${tokens.color.hopeGold}`, overflowWrap: "break-word" }}>
+              <Typography sx={{ fontWeight: 800 }}>New Hope Opportunities, Inc.</Typography>
+              <Typography>1512 Eureka Rd. Suite 240</Typography>
+              <Typography>Roseville CA, 95661</Typography>
+            </Box>
+          </Box>
           </Box>
         </Box>
       </Container>
