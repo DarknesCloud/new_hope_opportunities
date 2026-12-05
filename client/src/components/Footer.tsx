@@ -64,7 +64,7 @@ const footerCopy: Record<"es" | "en", Copy> = {
     newsletterPlaceholder: "Correo institucional o personal",
     newsletterCta: "Suscribirme",
     newsletterSuccess: "Suscripción registrada",
-    donateCta: "",
+    donateCta: "Donar ahora",
     brandMission:
       "Educación, nutrición e inglés como puertas concretas hacia una oportunidad de vida.",
     socialLabel: "Redes sociales",
@@ -109,7 +109,7 @@ const footerCopy: Record<"es" | "en", Copy> = {
     newsletterPlaceholder: "Institutional or personal email",
     newsletterCta: "Subscribe",
     newsletterSuccess: "Subscription registered",
-    donateCta: "Sponsor a story",
+    donateCta: "Donate now",
     brandMission:
       "Education, nutrition, and English as concrete doors toward a life opportunity.",
     socialLabel: "Social media",
@@ -341,7 +341,7 @@ export function Footer({ language = "es" }: FooterProps) {
               </Box>
               <Button
                 variant="text"
-                href="/#donar"
+                href="/donar"
                 sx={{
                   justifySelf: "start",
                   color: tokens.color.graphite,

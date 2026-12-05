@@ -126,7 +126,7 @@ export function AboutHero() {
               gap: { xs: 2, md: 3 },
               position: "relative",
               // Aumenté la altura mínima del contenedor para acomodar imágenes más grandes
-              minHeight: { xs: "500px", md: "650px" },
+              minHeight: { xs: 0, sm: "500px", md: "650px" },
             }}
           >
             {/* First Image - Now large, rectangular, and static */}
@@ -134,8 +134,8 @@ export function AboutHero() {
               sx={{
                 position: "relative",
                 //--- CAMBIO 1: Dimensiones mucho más grandes para "abarcar más espacio" ---
-                width: { xs: "180px", md: "280px" },
-                height: { xs: "260px", md: "400px" },
+                width: { xs: "min(180px, 49%)", md: "min(280px, 49%)" },
+                aspectRatio: { xs: "180 / 260", md: "280 / 400" },
                 //--- CAMBIO 2: De "50%" (círculo) a un borde redondeado sutil ---
                 borderRadius: "24px",
                 overflow: "hidden",
@@ -162,8 +162,8 @@ export function AboutHero() {
               sx={{
                 position: "relative",
                 //--- CAMBIO 1 (Segunda imagen): Dimensiones proporcionales más grandes ---
-                width: { xs: "160px", md: "250px" },
-                height: { xs: "240px", md: "380px" },
+                width: { xs: "min(160px, 42%)", md: "min(250px, 43%)" },
+                aspectRatio: { xs: "160 / 240", md: "250 / 380" },
                 //--- CAMBIO 2 (Segunda imagen): Mismo borde redondeado sutil ---
                 borderRadius: "24px",
                 overflow: "hidden",

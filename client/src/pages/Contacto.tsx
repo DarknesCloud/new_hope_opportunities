@@ -63,7 +63,7 @@ const contactCopy: Record<"es" | "en", ContactCopy> = {
     },
     submit: "Enviar mensaje",
     submitted: "Mensaje enviado correctamente",
-    contactTitle: "Información de contacto",
+    contactTitle: "Canales de atención",
     officeLabel: "Ubicación",
     responseLabel: "Teléfono",
     emailLabel: "Correo",

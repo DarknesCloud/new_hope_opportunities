@@ -26,15 +26,15 @@ const achievements: Achievement[] = [
     title: { es: "Expansión Educativa", en: "Educational Expansion" },
     description: {
       es: "Hasta la fecha, contamos con un campus educativo ubicado en la colonia Rivera Hernández, San Pedro Sula, donde brindamos educación a 267 estudiantes de los niveles Prebásico, Básico y Secundaria, ofreciendo una formación integral.",
-      en: "Today, we have one educational campus located in the Rivera Hernández neighborhood of San Pedro Sula, serving 267 students across Pres-chool, Grade School, and High School levels while providing a holistic education.",
+      en: "Today, we have one educational campus located in the Rivera Hernández neighborhood of San Pedro Sula, serving 267 students across Preschool, Grade School, and High School levels while providing a holistic education.",
     },
     image: achievementImg2,
   },
   {
     title: { es: "Estudiantes Graduados", en: "Graduated Students" },
     description: {
-      es: "Estamos orgullosos de contar con más de 41 graduados que encarnan nuestro compromiso con la excelencia educativa. A través de nuestros programas, les capacitamos para alcanzar sus metas y tener un impacto positivo en el mundo, demostrando que la educación es la clave del cambio.",
-      en: "We are proud to have more than 41 graduates who embody our commitment to educational excellence. Through our programs, we equip them to achieve their goals and have a positive impact on the world, demonstrating that education is the key to change.",
+      es: "Estamos orgullosos de contar con 41 graduados que encarnan nuestro compromiso con la excelencia educativa. A través de nuestros programas, les capacitamos para alcanzar sus metas y tener un impacto positivo en el mundo, demostrando que la educación es la clave del cambio.",
+      en: "We are proud to have 41 graduates who embody our commitment to educational excellence. Through our programs, we equip them to achieve their goals and have a positive impact on the world, demonstrating that education is the key to change.",
     },
     image: achievementImg3,
   },
