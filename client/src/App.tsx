@@ -9,6 +9,7 @@ import { MuiThemeProviderWrapper } from "./contexts/MuiThemeProvider";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { Navbar } from "./components/Navbar";
 import { ChristmasSnow } from "./components/ChristmasSnow";
+import { ChristmasSideDecor } from "./components/ChristmasSideDecor";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SiteInteractionBridge } from "./components/SiteInteractionBridge";
@@ -76,6 +77,7 @@ function App() {
               </div>
               {!isQrContact && <DeveloperCredit />}
               {!isQrContact && <ChristmasSnow route={location} />}
+              {!isQrContact && <ChristmasSideDecor />}
               {!isQrContact && <ChatbotWidget />}
             </TooltipProvider>
           </LanguageProvider>
