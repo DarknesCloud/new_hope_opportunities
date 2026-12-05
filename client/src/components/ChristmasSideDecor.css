@@ -13,7 +13,7 @@
 @media (min-width: 1320px) and (min-height: 560px) {
   .hope-christmas-sides {
     display: block;
-    --hope-side-width: clamp(44px, calc((100vw - 1200px) / 2 - 8px), 148px);
+    --hope-side-width: clamp(52px, calc((100vw - 1180px) / 2 - 9px), 164px);
   }
 }
 
@@ -28,12 +28,12 @@
 
 .hope-side-sprig--left {
   left: 0;
-  top: clamp(155px, 26vh, 245px);
+  top: clamp(160px, 25vh, 245px);
 }
 
 .hope-side-sprig--right {
   right: 0;
-  top: clamp(225px, 40vh, 390px);
+  top: clamp(235px, 39vh, 380px);
   transform: scaleX(-1);
 }
 

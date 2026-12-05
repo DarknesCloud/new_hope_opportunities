@@ -1,7 +1,9 @@
 import { useId } from "react";
 import "./ChristmasSideDecor.css";
 
-const GARLAND = "/christmas/guirnalda.png";
+const PINE = "/christmas/rama.png";
+const SNOWY_PINE = "/christmas/rama_nevada.png";
+const HOLLY = "/christmas/acebo.png";
 
 type Ornament = { x: number; y: number; radius: number; color: "gold" | "red" | "ivory"; length: number; delay: number };
 
@@ -11,9 +13,9 @@ const LEFT: Ornament[] = [
   { x: 17, y: 226, radius: 10, color: "ivory", length: 92, delay: -4.2 },
 ];
 const RIGHT: Ornament[] = [
-  { x: 38, y: 158, radius: 17, color: "red", length: 57, delay: -2.3 },
-  { x: 86, y: 126, radius: 11, color: "gold", length: 36, delay: -.6 },
-  { x: 18, y: 213, radius: 10, color: "gold", length: 83, delay: -4.6 },
+  { x: 38, y: 158, radius: 17, color: "red", length: 100, delay: -2.3 },
+  { x: 86, y: 126, radius: 11, color: "gold", length: 65, delay: -.6 },
+  { x: 18, y: 213, radius: 10, color: "gold", length: 145, delay: -4.6 },
 ];
 
 function SideSprig({ side }: { side: "left" | "right" }) {
@@ -24,25 +26,6 @@ function SideSprig({ side }: { side: "left" | "right" }) {
     <svg className={`hope-side-sprig hope-side-sprig--${side}`}
       viewBox="0 0 148 260" focusable="false" aria-hidden="true">
       <defs>
-        <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stopColor="white" />
-          <stop offset=".63" stopColor="white" />
-          <stop offset="1" stopColor="white" stopOpacity="0" />
-        </linearGradient>
-        <mask id={`${id}-foliage`} maskUnits="userSpaceOnUse" x="0" y="0" width="148" height="160">
-          <rect width="148" height="160" fill={`url(#${id}-fade)`} />
-        </mask>
-        <linearGradient id={`${id}-leaf`} x1="0" y1="0" x2="1" y2="1">
-          <stop stopColor="#8ea46b" />
-          <stop offset=".4" stopColor="#47744d" />
-          <stop offset="1" stopColor="#183c29" />
-        </linearGradient>
-        <radialGradient id={`${id}-berry`} cx=".32" cy=".25" r=".8">
-          <stop stopColor="#ffe1b4" />
-          <stop offset=".19" stopColor="#de6b58" />
-          <stop offset=".65" stopColor="#ae302b" />
-          <stop offset="1" stopColor="#581e1d" />
-        </radialGradient>
         {[
           ["gold", "#fff2b0", "#d9a43d", "#91621d", "#efce73"],
           ["red", "#ffb8a1", "#bb302f", "#631d26", "#e77e59"],
@@ -64,12 +47,28 @@ function SideSprig({ side }: { side: "left" | "right" }) {
         </linearGradient>
       </defs>
 
-      {/* Use the photograph's original hanging end; feather only the interior edge. */}
-      <g mask={`url(#${id}-foliage)`}>
-        <svg width="148" height="160" viewBox="0 112 218 236" overflow="hidden">
-          <image href={GARLAND} width="1000" height="338" />
-        </svg>
-      </g>
+      {/* The left branch enters from its original cut stem, mirrored so it
+          appears anchored outside the viewport. The right is naturally horizontal.
+          All three source photographs already have true alpha channels. */}
+      {side === "left" ? (
+        <>
+          <g transform="translate(151 0) scale(-1 1)">
+            <image href={PINE} x="-6" y="0" width="177" height="177" />
+          </g>
+          <g transform="translate(66 0) scale(-1 1)">
+            <image href={HOLLY} x="0" y="91" width="74" height="70" />
+          </g>
+        </>
+      ) : (
+        <>
+          <svg x="-6" y="20" width="155" height="111" viewBox="0 110 460 329" overflow="hidden">
+            <image href={SNOWY_PINE} width="500" height="500" />
+          </svg>
+          <g transform="translate(71 0) scale(-1 1)">
+            <image href={HOLLY} x="0" y="36" width="76" height="72" />
+          </g>
+        </>
+      )}
 
       {/* Cords are anchored in the branches; the pendulums swing from their anchors. */}
       {ornaments.map((o, i) => {
@@ -97,20 +96,6 @@ function SideSprig({ side }: { side: "left" | "right" }) {
         );
       })}
 
-      {/* Small hand-placed botanical accents soften the photographed edge. */}
-      <g transform={side === "left" ? "translate(35 66) rotate(-12)" : "translate(28 72) rotate(16)"}>
-        <path d="M0 36 Q12 18 34 1 M9 24 Q-4 11 -15 3 M14 19 Q32 19 47 13"
-          fill="none" stroke="#76664a" strokeWidth="1.5" strokeLinecap="round" />
-        {[[-12, 4, -45], [30, 3, 43], [37, 14, 70], [0, 20, -65], [14, 29, 18]].map(([x,y,angle],i) => (
-          <g key={i} transform={`translate(${x} ${y}) rotate(${angle})`}>
-            <path d="M0 0 C-9 -5 -8 -18 0 -25 C8 -18 9 -5 0 0Z" fill={`url(#${id}-leaf)`} />
-            <path d="M0 -1 V-21" stroke="#b8ca91" strokeWidth=".65" opacity=".65" />
-          </g>
-        ))}
-        {[[5,17],[13,13],[18,21],[9,25]].map(([x,y],i) => (
-          <circle key={i} cx={x} cy={y} r={4.3 + i % 2} fill={`url(#${id}-berry)`} />
-        ))}
-      </g>
     </svg>
   );
 }
