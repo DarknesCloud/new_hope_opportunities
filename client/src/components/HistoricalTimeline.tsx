@@ -19,6 +19,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { useEffect, useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import type { PointerEvent, MouseEvent, KeyboardEvent } from "react";
 
 interface TimelineEvent {
@@ -139,6 +140,7 @@ const copy = {
     previous: "Anterior",
     next: "Siguiente",
     close: "Cerrar",
+    swipeHint: "Desliza para ver más acontecimientos",
     photoAlt: "Fotografía del archivo histórico",
   },
   en: {
@@ -148,6 +150,7 @@ const copy = {
     previous: "Previous",
     next: "Next",
     close: "Close",
+    swipeHint: "Swipe to explore more events",
     photoAlt: "Historical archive photograph",
   },
 } as const;
@@ -192,6 +195,102 @@ function EventArtwork({ event, alt }: { event: TimelineEvent; alt: string }) {
         {event.year}
       </Typography>
     </Box>
+  );
+}
+
+function HistoricalEventCarousel({ initialIndex, language, onClose }: {
+  initialIndex: number;
+  language: "es" | "en";
+  onClose: () => void;
+}) {
+  const content = copy[language];
+  const [index, setIndex] = useState(initialIndex);
+  const [slideHeight, setSlideHeight] = useState<number>();
+  const [startIndex] = useState(initialIndex);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const [carouselRef, carouselApi] = useEmblaCarousel({
+    startIndex,
+    align: "start",
+    loop: false,
+    dragFree: false,
+    skipSnaps: false,
+    containScroll: "trimSnaps",
+    duration: 25,
+  });
+
+  useEffect(() => {
+    if (!carouselApi) return;
+    const sync = () => setIndex(carouselApi.selectedScrollSnap());
+    sync();
+    carouselApi.on("select", sync);
+    carouselApi.on("reInit", sync);
+    return () => {
+      carouselApi.off("select", sync);
+      carouselApi.off("reInit", sync);
+    };
+  }, [carouselApi]);
+
+  useEffect(() => {
+    if (!carouselApi) return;
+    const slide = carouselApi.slideNodes()[index];
+    if (!slide) return;
+    const measure = () => setSlideHeight(Math.ceil(slide.getBoundingClientRect().height));
+    measure();
+    const observer = new ResizeObserver(measure);
+    observer.observe(slide);
+    if (contentRef.current) contentRef.current.scrollTop = 0;
+    return () => observer.disconnect();
+  }, [carouselApi, index, language]);
+
+  const go = (direction: -1 | 1) => {
+    if (!carouselApi) return;
+    const instant = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (direction === -1) carouselApi.scrollPrev(instant);
+    else carouselApi.scrollNext(instant);
+  };
+
+  const activeEvent = timelineEvents[index];
+
+  return (
+    <>
+      <DialogTitle id="historical-event-title" sx={{ display: "flex", alignItems: "flex-start", gap: 1, pr: 1.5 }}>
+        <Box sx={{ flex: 1, minWidth: 0 }}>
+          <Typography component="span" sx={{ display: "block", color: tokens.color.graphiteSoft, fontSize: "0.95rem", fontWeight: 700 }}>{activeEvent.year}</Typography>
+          <Typography component="span" variant="h5" sx={{ display: "block", overflowWrap: "break-word" }}>{language === "es" ? activeEvent.titleEs : activeEvent.titleEn}</Typography>
+        </Box>
+        <IconButton onClick={onClose} aria-label={content.close}><CloseIcon /></IconButton>
+      </DialogTitle>
+      <DialogContent ref={contentRef} dividers sx={{ p: 0, overflowX: "hidden", overflowY: "auto", overscrollBehaviorY: "contain" }}>
+        <Box
+          ref={carouselRef}
+          role="region"
+          aria-label={content.swipeHint}
+          sx={{ overflow: "hidden", width: "100%", height: slideHeight ?? "auto" }}
+        >
+          <Box sx={{ display: "flex", alignItems: "flex-start", touchAction: "pan-y pinch-zoom" }}>
+            {timelineEvents.map((event, slideIndex) => (
+              <Box
+                key={event.year}
+                aria-hidden={slideIndex !== index}
+                sx={{ flex: "0 0 100%", minWidth: 0, px: { xs: 2.5, sm: 3 }, py: 2.5, boxSizing: "border-box" }}
+              >
+                {event.imageSrc && <Box sx={{ mb: 2 }}><EventArtwork event={event} alt={`${content.photoAlt}: ${event.year}`} /></Box>}
+                <Typography sx={{ lineHeight: 1.8, color: tokens.color.graphiteSoft, overflowWrap: "break-word" }}>
+                  {language === "es" ? event.descriptionEs : event.descriptionEn}
+                </Typography>
+              </Box>
+            ))}
+          </Box>
+        </Box>
+      </DialogContent>
+      <DialogActions
+        sx={{ display: "grid", gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)", gap: 0.5, px: { xs: 1, sm: 2 }, "& > :not(style) ~ :not(style)": { ml: 0 } }}
+      >
+        <Button startIcon={<ChevronLeftIcon />} disabled={index === 0} onClick={() => go(-1)} sx={{ justifySelf: "start", minWidth: 0, px: { xs: 0.5, sm: 1 }, fontSize: { xs: "0.8rem", sm: "0.875rem" } }}>{content.previous}</Button>
+        <Typography variant="caption" role="status" aria-live="polite" sx={{ whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>{index + 1} / {timelineEvents.length}</Typography>
+        <Button endIcon={<ChevronRightIcon />} disabled={index === timelineEvents.length - 1} onClick={() => go(1)} sx={{ justifySelf: "end", minWidth: 0, px: { xs: 0.5, sm: 1 }, fontSize: { xs: "0.8rem", sm: "0.875rem" } }}>{content.next}</Button>
+      </DialogActions>
+    </>
   );
 }
 
@@ -298,7 +397,6 @@ export function HistoricalTimeline() {
 
   const eventTitle = (event: TimelineEvent) => language === "es" ? event.titleEs : event.titleEn;
   const eventDescription = (event: TimelineEvent) => language === "es" ? event.descriptionEs : event.descriptionEn;
-  const activeEvent = selectedIndex === null ? null : timelineEvents[selectedIndex];
 
   return (
     <Box
@@ -412,26 +510,9 @@ export function HistoricalTimeline() {
         </Box>
       </Box>
 
-      <Dialog open={activeEvent !== null} onClose={() => setSelectedIndex(null)} maxWidth="sm" fullWidth scroll="paper" aria-labelledby="historical-event-title">
-        {activeEvent && (
-          <>
-            <DialogTitle id="historical-event-title" sx={{ display: "flex", alignItems: "flex-start", gap: 1, pr: 1.5 }}>
-              <Box sx={{ flex: 1, minWidth: 0 }}>
-                <Typography component="span" sx={{ display: "block", color: tokens.color.graphiteSoft, fontSize: "0.95rem", fontWeight: 700 }}>{activeEvent.year}</Typography>
-                <Typography component="span" variant="h5" sx={{ display: "block", overflowWrap: "break-word" }}>{eventTitle(activeEvent)}</Typography>
-              </Box>
-              <IconButton onClick={() => setSelectedIndex(null)} aria-label={content.close}><CloseIcon /></IconButton>
-            </DialogTitle>
-            <DialogContent dividers>
-              {activeEvent.imageSrc && <Box sx={{ mb: 2 }}><EventArtwork event={activeEvent} alt={`${content.photoAlt}: ${activeEvent.year}`} /></Box>}
-              <Typography sx={{ lineHeight: 1.8, color: tokens.color.graphiteSoft }}>{eventDescription(activeEvent)}</Typography>
-            </DialogContent>
-            <DialogActions sx={{ justifyContent: "space-between", px: 2 }}>
-              <Button startIcon={<ChevronLeftIcon />} disabled={selectedIndex === 0} onClick={() => setSelectedIndex(prev => prev === null ? null : Math.max(0, prev - 1))}>{content.previous}</Button>
-              <Typography variant="caption">{(selectedIndex ?? 0) + 1} / {timelineEvents.length}</Typography>
-              <Button endIcon={<ChevronRightIcon />} disabled={selectedIndex === timelineEvents.length - 1} onClick={() => setSelectedIndex(prev => prev === null ? null : Math.min(timelineEvents.length - 1, prev + 1))}>{content.next}</Button>
-            </DialogActions>
-          </>
+      <Dialog open={selectedIndex !== null} onClose={() => setSelectedIndex(null)} maxWidth="sm" fullWidth scroll="paper" aria-labelledby="historical-event-title" slotProps={{ paper: { sx: { m: { xs: 2, sm: 4 }, width: { xs: "calc(100% - 32px)", sm: "calc(100% - 64px)" }, maxHeight: { xs: "calc(100% - 32px)", sm: "calc(100% - 64px)" } } } }}>
+        {selectedIndex !== null && (
+          <HistoricalEventCarousel initialIndex={selectedIndex} language={language} onClose={() => setSelectedIndex(null)} />
         )}
       </Dialog>
     </Box>
