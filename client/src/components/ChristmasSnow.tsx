@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { CHRISTMAS_MOTION_EVENT, currentChristmasMotion } from "./christmasMotion";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { clampSnow, depositSnow, erodeSnow, resizeSnowBank, sampleSnow } from "./snowPhysics";
 
@@ -111,7 +112,7 @@ export function ChristmasSnow({ route }: { route: string }) {
     if (!scene || !ground || !ctx || !groundCtx) return;
 
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const forceMotion = new URLSearchParams(window.location.search).get("christmasMotion") === "on";
+    let mode = currentChristmasMotion();
     const sprites = [makeSprite(0), makeSprite(1), makeSprite(2)];
     let width = 1, height = 1, groundWidth = 1, groundHeight = 1;
     let dpr = 1, mobile = false;
@@ -140,7 +141,7 @@ export function ChristmasSnow({ route }: { route: string }) {
         layer, phase: random(0, TAU), spin: random(-.7, .7), rotation: random(0, TAU),
       };
     };
-    const targetCount = () => Math.round(clampSnow(width * height / (mobile ? 6900 : 4650), mobile ? 43 : 80, mobile ? 108 : 270) * density);
+    const targetCount = () => Math.round(clampSnow(width * height / (mobile ? 6900 : 4650), mobile ? 43 : 80, mobile ? 108 : 270) * density * (mode === "gentle" ? .78 : 1));
     const syncPopulation = () => {
       const target = targetCount();
       while (flakes.length < target) flakes.push(makeFlake(true));
@@ -220,7 +221,7 @@ export function ChristmasSnow({ route }: { route: string }) {
     const render = (now: number) => {
       if (!running) return;
       const raw = last ? now - last : 16.7;
-      const dt = clampSnow(raw / 1000, .001, .04);
+      const dt = clampSnow(raw / 1000, .001, .04) * (mode === "gentle" ? .72 : 1);
       last = now; elapsed += dt;
       avgFrame = avgFrame * .97 + raw * .03;
       qualityClock += dt;
@@ -318,8 +319,10 @@ export function ChristmasSnow({ route }: { route: string }) {
     const syncMotion = () => {
       stop();
       if (document.hidden) return;
+      mode = currentChristmasMotion();
       resize();
-      if (motion.matches && !forceMotion) {
+      syncPopulation();
+      if (mode === "off") {
         ctx.clearRect(0, 0, width, height);
         drawFooter();
         return;
@@ -342,6 +345,7 @@ export function ChristmasSnow({ route }: { route: string }) {
     observer?.observe(document.body);
     observer?.observe(ground);
     motion.addEventListener("change", syncMotion);
+    window.addEventListener(CHRISTMAS_MOTION_EVENT, syncMotion);
     document.addEventListener("visibilitychange", syncMotion);
     syncMotion();
 
@@ -351,6 +355,7 @@ export function ChristmasSnow({ route }: { route: string }) {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", resize);
       motion.removeEventListener("change", syncMotion);
+      window.removeEventListener(CHRISTMAS_MOTION_EVENT, syncMotion);
       document.removeEventListener("visibilitychange", syncMotion);
     };
   }, []);

@@ -11,6 +11,7 @@ import { Navbar } from "./components/Navbar";
 import { ChristmasSnow } from "./components/ChristmasSnow";
 import { ChristmasSideDecor } from "./components/ChristmasSideDecor";
 import { ChristmasLetter } from "./components/ChristmasLetter";
+import { ChristmasMotionControl } from "./components/ChristmasMotionControl";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SiteInteractionBridge } from "./components/SiteInteractionBridge";
@@ -80,6 +81,7 @@ function App() {
               {!isQrContact && <ChristmasSnow route={location} />}
               {!isQrContact && <ChristmasSideDecor />}
               {!isQrContact && <ChristmasLetter />}
+              {!isQrContact && <ChristmasMotionControl />}
               {!isQrContact && <ChatbotWidget />}
             </TooltipProvider>
           </LanguageProvider>

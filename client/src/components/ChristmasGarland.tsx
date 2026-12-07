@@ -1,5 +1,6 @@
 import { Box } from "@mui/material";
 import { useEffect, useId, useRef, useState } from "react";
+import { CHRISTMAS_MOTION_EVENT, currentChristmasMotion } from "./christmasMotion";
 
 const GARLAND = "/christmas/guirnalda.png";
 const IMAGE_WIDTH = 1000;
@@ -147,8 +148,7 @@ export function ChristmasGarland({
     if (!root) return;
 
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
-    // Explicit opt-in for preview testing when the OS requests reduced motion.
-    const forceMotion = new URLSearchParams(window.location.search).get("christmasMotion") === "on";
+    let mode = currentChristmasMotion();
     const groups = Array.from(root.querySelectorAll<SVGGElement>("[data-hope-bulb]"));
     const layers = groups.map(group =>
       Array.from(group.querySelectorAll<SVGGElement>("[data-hope-lit]"))
@@ -164,21 +164,23 @@ export function ChristmasGarland({
     const paint = (time: number) => {
       root.setAttribute("data-hope-pattern", MODE_NAMES[Math.floor(time / MODE_SECONDS)] ?? "steady");
       layers.forEach((parts, i) => {
-        const opacity = lightLevel(time, i, layers.length).toFixed(3);
+        const level = lightLevel(time, i, layers.length);
+        const opacity = (mode === "gentle" ? .30 + .70 * level : level).toFixed(3);
         parts.forEach(part => part.setAttribute("opacity", opacity));
       });
     };
     const tick = (now: number) => {
       if (now - lastPaint >= 1000 / 30) {
-        paint(((now - startedAt) / 1000) % SHOW_SECONDS);
+        paint(((now - startedAt) / 1000 * (mode === "gentle" ? .65 : 1)) % SHOW_SECONDS);
         lastPaint = now;
       }
       frame = window.requestAnimationFrame(tick);
     };
     const sync = () => {
       stop();
-      if (media.matches && !forceMotion) {
-        root.setAttribute("data-hope-pattern", "reduced-motion");
+      mode = currentChristmasMotion();
+      if (mode === "off") {
+        root.setAttribute("data-hope-pattern", "paused");
         layers.forEach(parts => parts.forEach(part => part.setAttribute("opacity", "1")));
         return;
       }
@@ -190,10 +192,12 @@ export function ChristmasGarland({
     };
     sync();
     media.addEventListener("change", sync);
+    window.addEventListener(CHRISTMAS_MOTION_EVENT, sync);
     document.addEventListener("visibilitychange", sync);
     return () => {
       stop();
       media.removeEventListener("change", sync);
+      window.removeEventListener(CHRISTMAS_MOTION_EVENT, sync);
       document.removeEventListener("visibilitychange", sync);
     };
   }, [sections]);
