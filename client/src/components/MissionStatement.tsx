@@ -1,3 +1,4 @@
+import { ChristmasGiftSpot } from "./ChristmasGifts";
 import { useState, useEffect } from "react";
 import { Box, Container, Typography } from "@mui/material";
 import { designTokens as tokens } from "@/theme/designTokens";
@@ -158,6 +159,7 @@ export function MissionStatement() {
             </Typography>
           </Box>
         </Box>
+        <ChristmasGiftSpot id="hope" align="left" />
       </Container>
     </Box>
   );

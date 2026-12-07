@@ -7,6 +7,7 @@ import { CallToAction } from "@/components/CallToAction";
 import { NewsAndEvents } from "@/components/NewsAndEvents";
 import { ImpactStats } from "@/components/ImpactStats";
 import { Footer } from "@/components/Footer";
+import { ChristmasGiftProvider, ChristmasGiftTracker } from "@/components/ChristmasGifts";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 
@@ -27,6 +28,7 @@ export default function Home() {
   };
 
   return (
+    <ChristmasGiftProvider>
     <Box
       className="hope-christmas-home"
       sx={{
@@ -40,6 +42,7 @@ export default function Home() {
         onSponsorClick={handleSponsorClick}
         onVideoClick={handleVideoClick}
       />
+      <ChristmasGiftTracker />
       <MissionStatement />
       <PrincipleCards />
       <EducationalModel />
@@ -48,5 +51,6 @@ export default function Home() {
       <ImpactStats />
       <Footer language={language} />
     </Box>
+    </ChristmasGiftProvider>
   );
 }
