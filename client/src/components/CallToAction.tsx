@@ -1,3 +1,4 @@
+import { ChristmasGiftSpot } from "./ChristmasGifts";
 import { Box, Button, Container, Typography } from "@mui/material";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -131,6 +132,7 @@ export function CallToAction() {
             >
               {copy.cta}
             </Button>
+            <ChristmasGiftSpot id="hope" align="left" />
           </Box>
 
           {/* =================================================== */}

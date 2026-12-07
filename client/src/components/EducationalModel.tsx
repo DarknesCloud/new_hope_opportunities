@@ -1,3 +1,4 @@
+import { ChristmasGiftSpot } from "./ChristmasGifts";
 import { Box, Container, Typography } from "@mui/material";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -222,6 +223,7 @@ export function EducationalModel() {
             </Box>
           ))}
         </Box>
+        <ChristmasGiftSpot id="learning" align="center" />
       </Container>
     </Box>
   );

@@ -8,6 +8,9 @@ import { ThemeProvider } from "./contexts/ThemeContext";
 import { MuiThemeProviderWrapper } from "./contexts/MuiThemeProvider";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import { Navbar } from "./components/Navbar";
+import { ChristmasSnow } from "./components/ChristmasSnow";
+import { ChristmasSideDecor } from "./components/ChristmasSideDecor";
+import { ChristmasLetter } from "./components/ChristmasLetter";
 import { ScrollToTop } from "./components/ScrollToTop";
 import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SiteInteractionBridge } from "./components/SiteInteractionBridge";
@@ -70,10 +73,13 @@ function App() {
               {!isQrContact && <SiteInteractionBridge />}
               <Toaster />
               {!isQrContact && <Navbar />}
-              <div className={isQrContact ? undefined : "pt-[76px] md:pt-[88px]"}>
+              <div>
                 <Router />
               </div>
               {!isQrContact && <DeveloperCredit />}
+              {!isQrContact && <ChristmasSnow route={location} />}
+              {!isQrContact && <ChristmasSideDecor />}
+              {!isQrContact && <ChristmasLetter />}
               {!isQrContact && <ChatbotWidget />}
             </TooltipProvider>
           </LanguageProvider>

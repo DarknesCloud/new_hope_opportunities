@@ -1,0 +1,58 @@
+/* Decorative only: reserve the center for the site's 1200px content grid.
+   The snow layer (25), chatbot (40+) and fixed navbar remain above it. */
+.hope-christmas-sides {
+  position: fixed;
+  inset: 0;
+  z-index: 21;
+  pointer-events: none;
+  overflow: hidden;
+  display: none;
+  user-select: none;
+}
+
+@media (min-width: 1320px) and (min-height: 560px) {
+  .hope-christmas-sides {
+    display: block;
+    --hope-side-width: clamp(52px, calc((100vw - 1180px) / 2 - 9px), 164px);
+  }
+}
+
+.hope-side-sprig {
+  position: absolute;
+  display: block;
+  width: var(--hope-side-width, 0px);
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 3px 4px rgba(24, 39, 25, .17));
+}
+
+.hope-side-sprig--left {
+  left: 0;
+  top: clamp(160px, 25vh, 245px);
+}
+
+.hope-side-sprig--right {
+  right: 0;
+  top: clamp(235px, 39vh, 380px);
+  transform: scaleX(-1);
+}
+
+.hope-side-pendulum {
+  transform-box: view-box;
+  transform-origin: 0 0;
+  animation: hope-side-sway 6s ease-in-out infinite alternate;
+}
+
+@keyframes hope-side-sway {
+  from { transform: rotate(-2.6deg); }
+  to { transform: rotate(3deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hope-christmas-sides:not([data-force-motion="true"]) .hope-side-pendulum {
+    animation: none;
+  }
+}
+@media print {
+  .hope-christmas-sides { display: none !important; }
+}

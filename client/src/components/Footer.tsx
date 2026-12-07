@@ -1,3 +1,4 @@
+import { ChristmasGiftSpot } from "./ChristmasGifts";
 import {
   Box,
   Button,
@@ -615,6 +616,7 @@ export function Footer({ language = "es" }: FooterProps) {
             {copy.closing}
           </Typography>
         </Box>
+        <ChristmasGiftSpot id="gratitude" align="right" />
       </Container>
     </Box>
   );

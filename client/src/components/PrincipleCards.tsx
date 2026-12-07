@@ -1,3 +1,4 @@
+import { ChristmasGiftSpot } from "./ChristmasGifts";
 import { Eye, Heart, Target } from "lucide-react";
 import { Box, Container, Typography } from "@mui/material";
 import { designTokens as tokens } from "@/theme/designTokens";
@@ -173,6 +174,7 @@ export function PrincipleCards() {
             );
           })}
         </Box>
+        <ChristmasGiftSpot id="faith" align="right" />
       </Container>
     </Box>
   );
