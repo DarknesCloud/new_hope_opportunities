@@ -6,7 +6,7 @@ import { CallToAction } from "@/components/CallToAction";
 import { NewsAndEvents } from "@/components/NewsAndEvents";
 import { ImpactStats } from "@/components/ImpactStats";
 import { Footer } from "@/components/Footer";
-import { ChristmasGiftProvider, ChristmasGiftTracker } from "@/components/ChristmasGifts";
+import { ChristmasGiftProvider } from "@/components/ChristmasGifts";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 
@@ -34,7 +34,6 @@ export default function Home() {
       }}
     >
       <HeroImpact6 onSponsorClick={handleSponsorClick} />
-      <ChristmasGiftTracker />
       <PrincipleCards />
       <EducationalModel />
       <CallToAction />
