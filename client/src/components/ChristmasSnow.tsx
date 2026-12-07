@@ -34,18 +34,18 @@ function makeSprite(layer: number) {
         c.lineTo(x + Math.cos(a + branch * 2.2) * 6, y + Math.sin(a + branch * 2.2) * 6);
       }
     }
-    c.strokeStyle = "rgba(94,128,151,.6)";
-    c.lineWidth = 3.6;
+    c.strokeStyle = "rgba(87,113,134,.84)";
+    c.lineWidth = 4.5;
     c.stroke();
     c.strokeStyle = "#ffffff";
-    c.lineWidth = 2.1;
+    c.lineWidth = 2.5;
     c.stroke();
   } else {
     const g = c.createRadialGradient(-4, -5, 1, 0, 0, 21);
     g.addColorStop(0, "#ffffff");
-    g.addColorStop(.60, "rgba(255,255,255,.98)");
-    g.addColorStop(.82, "rgba(220,237,247,.90)");
-    g.addColorStop(.94, layer === 0 ? "rgba(123,156,180,.45)" : "rgba(119,153,180,.65)");
+    g.addColorStop(.52, "rgba(255,255,255,1)");
+    g.addColorStop(.76, "rgba(211,226,236,.98)");
+    g.addColorStop(.91, layer === 0 ? "rgba(113,140,161,.72)" : "rgba(103,132,154,.84)");
     g.addColorStop(1, "rgba(185,212,229,0)");
     c.fillStyle = g;
     c.beginPath();
@@ -130,7 +130,7 @@ export function ChristmasSnow({ route }: { route: string }) {
 
     const makeFlake = (initial = false): Flake => {
       const roll = Math.random();
-      const layer = roll < .42 ? 0 : roll < .86 ? 1 : 2;
+      const layer = roll < .36 ? 0 : roll < .80 ? 1 : 2;
       return {
         x: random(0, width),
         y: initial ? random(-10, height) : random(-32, -5),
@@ -140,7 +140,7 @@ export function ChristmasSnow({ route }: { route: string }) {
         layer, phase: random(0, TAU), spin: random(-.7, .7), rotation: random(0, TAU),
       };
     };
-    const targetCount = () => Math.round(clampSnow(width * height / (mobile ? 7800 : 5500), mobile ? 38 : 70, mobile ? 95 : 230) * density);
+    const targetCount = () => Math.round(clampSnow(width * height / (mobile ? 6900 : 4650), mobile ? 43 : 80, mobile ? 108 : 270) * density);
     const syncPopulation = () => {
       const target = targetCount();
       while (flakes.length < target) flakes.push(makeFlake(true));
@@ -271,8 +271,8 @@ export function ChristmasSnow({ route }: { route: string }) {
           continue;
         }
         if (p.y > height + 14) { flakes[i] = makeFlake(); continue; }
-        ctx.globalAlpha = [.48, .79, .94][p.layer];
-        const diameter = p.radius * 2.25;
+        ctx.globalAlpha = [.64, .90, 1][p.layer];
+        const diameter = p.radius * 2.55;
         if (p.layer === 2) {
           ctx.save();
           ctx.translate(p.x, p.y);
@@ -302,7 +302,8 @@ export function ChristmasSnow({ route }: { route: string }) {
           clumps[i] = clumps[clumps.length - 1]; clumps.pop(); continue;
         }
         ctx.globalAlpha = Math.min(1, p.life * 2);
-        ctx.drawImage(sprites[1], p.x - p.radius, p.y - p.radius, p.radius * 2, p.radius * 2);
+        const clumpSize = p.radius * 1.12;
+        ctx.drawImage(sprites[1], p.x - clumpSize, p.y - clumpSize, clumpSize * 2, clumpSize * 2);
       }
       ctx.globalAlpha = 1;
       frame = requestAnimationFrame(render);
