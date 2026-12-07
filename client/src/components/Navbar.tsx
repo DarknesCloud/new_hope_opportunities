@@ -18,7 +18,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Language, useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
-import { ChristmasGarland, useChristmasGarland } from "./ChristmasGarland";
+import { ChristmasGarland, MobileChristmasGarland, useChristmasGarland } from "./ChristmasGarland";
 
 const navLinks = [
   { label: { es: "Inicio", en: "Home" }, href: "/" },
@@ -43,7 +43,7 @@ const navTransition = `all 220ms ${tokens.easing.premium}`;
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { sections, topInset, reserve } = useChristmasGarland();
+  const { sections, topInset, reserve, mobile, mobileHeight } = useChristmasGarland();
   const [location] = useLocation();
   const { language, setLanguage } = useLanguage();
 
@@ -186,14 +186,14 @@ export function Navbar() {
         position="fixed"
         elevation={0}
         sx={{
-          backgroundColor: "rgba(255, 253, 247, 0.86)",
-          backdropFilter: "blur(18px)",
-          WebkitBackdropFilter: "blur(18px)",
+          backgroundColor: mobile ? "#fffdf7" : "rgba(255, 253, 247, 0.86)",
+          backdropFilter: mobile ? "none" : "blur(18px)",
+          WebkitBackdropFilter: mobile ? "none" : "blur(18px)",
           paddingTop: `${reserve}px`,
           overflow: "visible",
         }}
       >
-        <ChristmasGarland sections={sections} topInset={topInset} />
+        {mobile ? <MobileChristmasGarland imageHeight={mobileHeight} /> : <ChristmasGarland sections={sections} topInset={topInset} />}
         <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
           <Toolbar
             disableGutters

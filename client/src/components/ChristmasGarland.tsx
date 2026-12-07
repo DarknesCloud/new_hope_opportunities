@@ -90,6 +90,9 @@ export function useChristmasGarland() {
     return () => window.removeEventListener("resize", update);
   }, []);
 
+  // Mobile uses a native PNG and lightweight HTML bulbs instead of masked SVG images.
+  const mobile = width < 900;
+  const mobileHeight = Math.max(80, Math.min(110, width * .25));
   const targetHeight = width < 600 ? 88 : 96;
   let sections = 1;
   const heightAt = (n: number) =>
@@ -106,7 +109,100 @@ export function useChristmasGarland() {
   const topInset = 0;
   const removedHeight = Math.round(height * 0.13) + width * TOP_CROP / (EDGE * 2 + CENTER * sections);
   const reserve = Math.max(0, Math.round(height * 0.84 + 3 - removedHeight));
-  return { sections, topInset, reserve };
+  return { sections, topInset, reserve: mobile ? Math.round(mobileHeight * .39) + 3 : reserve, mobile, mobileHeight };
+}
+
+export function MobileChristmasGarland({ imageHeight }: { imageHeight: number }) {
+  const lightsRef = useRef<HTMLDivElement>(null);
+  const crop = TOP_CROP / IMAGE_HEIGHT * imageHeight;
+
+  useEffect(() => {
+    const root = lightsRef.current;
+    if (!root) return;
+    const lamps = Array.from(root.querySelectorAll<HTMLElement>("[data-hope-mobile-lit]"));
+    const media = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let start = 0;
+    let lastPaint = -Infinity;
+    let mode = currentChristmasMotion();
+    const stop = () => { cancelAnimationFrame(frame); frame = 0; };
+    const paint = (time: number) => {
+      root.setAttribute("data-hope-pattern", MODE_NAMES[Math.floor(time / MODE_SECONDS)] ?? "steady");
+      lamps.forEach((lamp, i) => {
+        const level = lightLevel(time, i, lamps.length);
+        lamp.style.opacity = (mode === "gentle" ? .30 + .70 * level : level).toFixed(3);
+      });
+    };
+    const tick = (now: number) => {
+      if (now - lastPaint >= 1000 / 20) {
+        paint(((now - start) / 1000 * (mode === "gentle" ? .65 : 1)) % SHOW_SECONDS);
+        lastPaint = now;
+      }
+      frame = requestAnimationFrame(tick);
+    };
+    const sync = () => {
+      stop();
+      mode = currentChristmasMotion();
+      if (mode === "off") {
+        root.setAttribute("data-hope-pattern", "paused");
+        lamps.forEach(lamp => { lamp.style.opacity = "1"; });
+        return;
+      }
+      if (document.hidden) return;
+      start = performance.now();
+      lastPaint = -Infinity;
+      paint(0);
+      frame = requestAnimationFrame(tick);
+    };
+    sync();
+    media.addEventListener("change", sync);
+    window.addEventListener(CHRISTMAS_MOTION_EVENT, sync);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      stop();
+      media.removeEventListener("change", sync);
+      window.removeEventListener(CHRISTMAS_MOTION_EVENT, sync);
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, []);
+
+  return (
+    <div aria-hidden="true" data-hope-mobile-garland="true" style={{
+      position: "absolute", top: 0, left: 0, right: 0,
+      height: imageHeight - crop, overflow: "hidden", pointerEvents: "none", userSelect: "none",
+    }}>
+      <img src={GARLAND} alt="" draggable={false} style={{
+        position: "absolute", display: "block", width: "100%", height: imageHeight,
+        left: 0, top: -crop, objectFit: "fill", maxWidth: "none",
+      }} />
+      <div ref={lightsRef} data-hope-christmas-lights="true" style={{ position: "absolute", inset: 0 }}>
+        {LIGHT_POINTS.map((p, i) => {
+          const color = LIGHT_PALETTE[i % LIGHT_PALETTE.length];
+          return (
+            <span key={i} style={{
+              position: "absolute", left: (p.x / IMAGE_WIDTH * 100) + "%",
+              top: p.y / IMAGE_HEIGHT * imageHeight - crop, width: 7, height: 10,
+              transform: "translateX(-50%) rotate(" + p.angle + "deg)",
+              borderRadius: "35% 35% 55% 55%", background: color.dark,
+            }}>
+              <span style={{ position: "absolute", left: 1, right: 1, top: -3, height: 4, borderRadius: 1, background: "#18321e" }} />
+              <span data-hope-mobile-lit="true" style={{
+                position: "absolute", inset: 0, borderRadius: "inherit",
+                background: "radial-gradient(ellipse at 42% 26%, " + color.core + " 0%, " + color.glass + " 50%, " + color.glow + " 100%)",
+                boxShadow: "0 0 6px 2px " + color.glow,
+              }} />
+            </span>
+          );
+        })}
+        {[5.4, 10.2, 89.8, 94.6].map((x, i) => (
+          <span key={x} style={{
+            position: "absolute", left: x + "%", top: (i % 2 === 0 ? 178 : 261) / IMAGE_HEIGHT * imageHeight - crop,
+            width: 2, height: 2, borderRadius: "50%", background: "#fffdf5", boxShadow: "0 0 6px 3px #fff8d8",
+          }} />
+        ))}
+      </div>
+    </div>
+  );
 }
 
 export function ChristmasGarland({
