@@ -1,0 +1,132 @@
+/* HOPE's Christmas correspondence: paper, wax, evergreen and warm gold. */
+.hope-letter-launcher {
+  position: fixed; left: max(18px, env(safe-area-inset-left));
+  bottom: calc(46px + env(safe-area-inset-bottom, 0px));
+  z-index: 42; display: flex; align-items: center; gap: 10px;
+  animation: hope-letter-arrive .65s cubic-bezier(.23,1,.32,1) both;
+}
+.hope-letter-trigger {
+  display: grid; place-items: center; width: 76px; height: 68px;
+  padding: 0; border: 1px solid #d9c9a6; border-radius: 19px;
+  background: #fffdf7; box-shadow: 0 7px 26px #4e3d2825;
+  cursor: pointer; transition: transform .25s, box-shadow .25s;
+}
+.hope-letter-trigger:hover { transform: translateY(-4px); box-shadow: 0 7px 30px #ba902c55; }
+.hope-letter-trigger:focus-visible, .hope-letter-close:focus-visible, .hope-letter-dismiss:focus-visible {
+  outline: 3px solid #a57831; outline-offset: 3px;
+}
+.hope-letter-hint {
+  order: 1; max-width: min(210px, calc(100vw - 170px)); padding: 10px 14px;
+  display: flex; align-items: center; gap: 8px; border: 1px solid #e6d9b8;
+  border-radius: 12px; background: #fffdf7; color: #403c32;
+  font: 600 12px/1.4 Inter, sans-serif; box-shadow: 0 5px 20px #4e3d281a;
+  animation: hope-letter-arrive .5s ease both;
+  pointer-events: none;
+}
+.hope-letter-hint-star { color: #a97b2a; }
+.hope-letter-envelope {
+  position: relative; display: block; width: 49px; height: 34px;
+  perspective: 550px; isolation: isolate;
+}
+.hope-letter-envelope-back, .hope-letter-pocket, .hope-letter-flap {
+  position: absolute; inset: 0; border-radius: 3px;
+}
+.hope-letter-envelope-back { background: #d2bb8d; box-shadow: 0 2px 5px #5d462c33; }
+.hope-letter-pocket {
+  z-index: 3; background: linear-gradient(145deg,#f5e8ce 49.5%,#d0b98c 50%,#ebdabb 51%,#f6ebd3 100%);
+  clip-path: polygon(0 0,50% 56%,100% 0,100% 100%,0 100%);
+  border: 1px solid #d4bd90;
+}
+.hope-letter-flap {
+  z-index: 4; height: 64%; transform-origin: 50% 0; backface-visibility: visible;
+  background: linear-gradient(180deg,#fff6e4,#e9d6ae);
+  filter: drop-shadow(0 2px 1px #5d462c30);
+}
+.hope-letter-flap::before {
+  content: ""; position: absolute; inset: 0; background: inherit;
+  clip-path: polygon(0 0,100% 0,50% 100%);
+}
+.hope-letter-flap { background: none; }
+.hope-letter-flap::before { background: linear-gradient(180deg,#fff6e4,#e9d6ae); }
+.hope-letter-wax {
+  position: absolute; left: 50%; top: 66%; transform: translateX(-50%);
+  width: 17px; height: 17px; display: grid; place-items: center; border-radius: 48% 52% 51% 49%;
+  background: radial-gradient(circle at 32% 25%,#c86b58,#8e292d 62%,#6f1c22);
+  border: 1px solid #bd6854; color: #f9d6a6; font: bold 10px Georgia,serif;
+  box-shadow: 0 1px 2px #5f242844, inset 0 0 0 2px #74272955;
+}
+.hope-letter-insert {
+  position: absolute; z-index: 2; left: 8%; width: 84%; top: 6%; height: 83%;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7%;
+  background: #fffdf7; border: 1px solid #e6d9b8; border-radius: 3px;
+}
+.hope-letter-insert > span:not(.hope-letter-mini-star) { display: block; width: 60%; height: 1px; background: #ceb889; }
+.hope-letter-mini-star { color: #ad823f; font: 12px Georgia,serif; }
+.hope-letter-dialog { position: relative; color: #403b32; }
+.hope-letter-close {
+  position: absolute; right: 12px; top: 12px; z-index: 6; width: 40px; height: 40px;
+  display: grid; place-items: center; padding: 0; border: 1px solid #d9c9a6;
+  border-radius: 50%; background: #fffdf7; color: #4a4135; cursor: pointer;
+}
+.hope-letter-opening {
+  min-height: min(430px, 75dvh); display: grid; align-content: center; justify-items: center;
+  padding: 44px 16px 24px; overflow: hidden; color: #fff6df;
+}
+.hope-letter-stage { position: relative; width: min(100%, 390px); height: 245px; display: grid; align-items: end; justify-items: center; padding-bottom: 30px; }
+.hope-letter-envelope--large { width: min(245px, 75vw); height: 155px; animation: hope-letter-lift 1.45s ease both; }
+.hope-letter-envelope--large .hope-letter-wax { width: 48px; height: 48px; font-size: 27px; border-width: 2px; }
+.hope-letter-envelope--large .hope-letter-flap { animation: hope-letter-flap .67s .18s ease-in-out both; }
+.hope-letter-envelope--large .hope-letter-insert { animation: hope-letter-slide .68s .63s cubic-bezier(.23,1,.32,1) both; }
+.hope-letter-envelope--large .hope-letter-mini-star { font-size: 25px; }
+.hope-letter-opening p { font: 500 14px Inter,sans-serif; letter-spacing: .04em; margin: 0; }
+.hope-letter-spark { position: absolute; opacity: 0; color: #ffe3a3; font: 23px Georgia,serif; text-shadow: 0 0 12px #e9b865; animation: hope-letter-sparkle .85s ease both; }
+.hope-letter-paper {
+  position: relative; isolation: isolate; overflow: hidden; padding: 13px;
+  border-radius: 8px; background: radial-gradient(ellipse at 50% 0%,#fffefb,#fff8e8 100%);
+  box-shadow: 0 24px 90px #0b211c55; animation: hope-letter-paper-in .55s cubic-bezier(.23,1,.32,1) both;
+}
+.hope-letter-paper::before {
+  position: absolute; inset: 0; content: ""; z-index: -1; opacity: .24;
+  background-image: repeating-linear-gradient(0deg,transparent 0 3px,#b79d6712 3px 4px);
+  pointer-events: none;
+}
+.hope-letter-frame {
+  position: relative; border: 1px solid #d8bd88; padding: 30px 30px 24px;
+  text-align: center; outline: 1px solid #ead9b9; outline-offset: 4px;
+}
+.hope-letter-pine, .hope-letter-holly { position: absolute; pointer-events: none; z-index: 1; object-fit: contain; }
+.hope-letter-pine { width: 142px; height: 142px; top: -37px; left: -34px; transform: scaleX(-1) rotate(9deg); }
+.hope-letter-holly { width: 110px; height: 110px; bottom: -32px; right: -25px; transform: rotate(172deg); }
+.hope-letter-logo { display: block; width: 144px; max-height: 80px; object-fit: contain; margin: 0 auto 15px; }
+.hope-letter-eyebrow { font: 700 10px/1.4 Inter,sans-serif; color: #85602c; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 9px; }
+.hope-letter-frame h2 { margin: 0; color: #264735; font: 500 clamp(28px,5vw,40px)/1.08 Georgia,serif; letter-spacing: -.045em; }
+.hope-letter-divider { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 15px 0 18px; color: #b08843; }
+.hope-letter-divider span { width: 52px; height: 1px; background: #d9bd8b; }
+.hope-letter-body { text-align: left; font: 400 16px/1.57 Georgia,serif; color: #423b32; }
+.hope-letter-body p { margin: 0 0 12px; }
+.hope-letter-signature { display: grid; gap: 5px; margin-top: 17px; font: italic 15px/1.4 Georgia,serif; }
+.hope-letter-signature strong { color: #264735; font: 700 12px/1.45 Inter,sans-serif; }
+.hope-letter-greeting { margin: 17px 0 15px; color: #8d3133; font: italic 26px/1.1 Georgia,serif; }
+.hope-letter-dismiss { display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border: 1px solid #d8bd88; border-radius: 99px; background: transparent; color: #544733; font: 600 11px Inter,sans-serif; cursor: pointer; }
+.hope-letter-dismiss:hover { background: #f2e5ca; }
+.hope-letter-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+@keyframes hope-letter-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hope-letter-lift { 0% { opacity: 0; transform: translateY(20px) scale(.88); } 20%,72% { opacity: 1; transform: translateY(0) scale(1); } 100% { opacity: 0; transform: translateY(13px) scale(.97); } }
+@keyframes hope-letter-flap { 0% { transform: rotateX(0); z-index: 4; } 49% { z-index: 4; } 50%,100% { z-index: 1; } 100% { transform: rotateX(180deg); } }
+@keyframes hope-letter-slide { from { transform: translateY(0); } to { transform: translateY(-75%); } }
+@keyframes hope-letter-sparkle { 0% { opacity: 0; transform: translateY(9px) scale(.3); } 40% { opacity: .9; } 100% { opacity: 0; transform: translateY(-22px) scale(1); } }
+@keyframes hope-letter-paper-in { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 600px) {
+  .hope-letter-launcher { left: max(12px, env(safe-area-inset-left)); bottom: calc(35px + env(safe-area-inset-bottom,0px)); }
+  .hope-letter-trigger { width: 62px; height: 57px; border-radius: 16px; }
+  .hope-letter-trigger .hope-letter-envelope { transform: scale(.86); }
+  .hope-letter-paper { padding: 10px; }
+  .hope-letter-frame { padding: 32px 16px 20px; }
+  .hope-letter-pine { width: 104px; height: 104px; top: -25px; left: -28px; }
+  .hope-letter-holly { width: 85px; height: 85px; bottom: -25px; right: -21px; }
+  .hope-letter-body { font-size: 15px; line-height: 1.5; }
+  .hope-letter-logo { width: 112px; margin-bottom: 12px; }
+  .hope-letter-close { top: 8px; right: 8px; width: 36px; height: 36px; }
+}
+.hope-letter-launcher[data-reduced="true"], .hope-letter-launcher[data-reduced="true"] *, .hope-letter-dialog[data-reduced="true"], .hope-letter-dialog[data-reduced="true"] * { animation: none !important; transition: none !important; }
+@media print { .hope-letter-launcher { display: none !important; } }
