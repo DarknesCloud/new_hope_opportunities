@@ -175,14 +175,25 @@ const arrowStyles = {
 
 function EventArtwork({ event, alt }: { event: TimelineEvent; alt: string }) {
   return event.imageSrc ? (
-    <CardMedia
-      component="img"
-      image={event.imageSrc}
-      alt={alt}
-      draggable={false}
-      loading="lazy"
-      sx={{ width: "100%", aspectRatio: "16 / 9", objectFit: "cover", borderRadius: "14px" }}
-    />
+    <Box sx={{ width: "100%", aspectRatio: "16 / 9", borderRadius: "14px", overflow: "hidden" }}>
+      <CardMedia
+        component="img"
+        image={event.imageSrc}
+        alt={alt}
+        draggable={false}
+        loading="lazy"
+        sx={{
+          display: "block",
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          // Older archive files contain a baked-in hexagonal border.
+          transform: [1998, 2006, 2008, 2013, 2021, 2026].includes(event.year)
+            ? "scale(1.34)"
+            : event.year === 2017 ? "scale(1.24)" : "none",
+        }}
+      />
+    </Box>
   ) : (
     <Box
       aria-hidden="true"
