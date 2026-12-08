@@ -8,7 +8,7 @@ import { TeamModule } from "@/components/TeamModule";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 import aboutCampus from "@/assets/photos/hope.jpg";
-import trustPartners from "@/assets/photos/marne.png";
+const trustPartners = "/assets/marneandedith.png";
 import { Timeline } from "@/components/Timeline";
 
 const gobernanzaImg = "/assets/gobernanza.JPG";
@@ -24,7 +24,7 @@ const copy = {
       "Desde su juventud, Marne Cottriel sintió el llamado de Dios al servicio misionero. En 1998, junto a su esposa Edith, llegó a Honduras con la visión de transformar vidas a través de la educación y el amor de Cristo. ",
     bodyTwo:
       "Lo que comenzó sin recursos ni infraestructura se convirtió, por la gracia de Dios, en New Hope Opportunities Honduras, un ministerio que hoy brinda oportunidades educativas y esperanza a cientos de niños, jóvenes y familias de la comunidad. ",
-    imageLabel: "Marne Cottriel, Fundador y Presidente, USA.",
+    imageLabel: "Marne Cottriel, Fundador y Presidente (USA), junto a su esposa Edith.",
     governanceTitle: "Gobernanza y confianza",
     governanceBody:
       "New Hope comunica su estándar institucional desde una convicción clara: integridad absoluta, transparencia, mayordomía bíblica, liderazgo responsable, junta directiva, reportes y compromiso con el uso fiel de cada donación.",
@@ -41,7 +41,7 @@ const copy = {
 
     bodyTwo:
       "What began without resources or facilities has, by God's grace, grown into New Hope Opportunities Honduras, a ministry that now provides educational opportunities and hope to hundreds of children, young people, and families throughout the community.",
-    imageLabel: "By Marne Cottriel, Founder and President, USA.",
+    imageLabel: "Marne Cottriel, Founder and President (USA), with his wife Edith.",
     governanceTitle: "Governance and trust",
     governanceBody:
       "New Hope communicates its institutional standard through a clear conviction: absolute integrity, transparency, biblical stewardship, responsible leadership, board accountability, reporting, and a commitment to the faithful use of every donation.",
