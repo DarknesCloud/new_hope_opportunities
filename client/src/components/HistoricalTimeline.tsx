@@ -70,6 +70,7 @@ const timelineEvents: TimelineEvent[] = [
     titleEn: "Ministry growth",
     descriptionEs: "Vimos un gran crecimiento en nuestro ministerio. La escuela primaria y las escuelas vocacionales estaban en funcionamiento, y capacitábamos a docentes de escuelas públicas locales.",
     descriptionEn: "We saw a lot of growth in our ministry. The elementary school and vocational schools were running, and we were training teachers from local public schools.",
+    imageSrc: "/assets/timeline/2015.jpg",
   },
   {
     year: 2017,
@@ -85,6 +86,7 @@ const timelineEvents: TimelineEvent[] = [
     titleEn: "Medical care and tenth grade",
     descriptionEs: "Un equipo médico atendió a más de 1,000 personas de nuestra comunidad. Incorporamos el décimo grado y se unió a nosotros una pareja como ministros juveniles.",
     descriptionEn: "A medical team cared for over 1,000 people in our community. We added tenth grade and brought on a couple as youth ministers.",
+    imageSrc: "/assets/timeline/2018.jpg",
   },
   {
     year: 2020,
@@ -92,6 +94,7 @@ const timelineEvents: TimelineEvent[] = [
     titleEn: "Education during the pandemic",
     descriptionEs: "La escuela pasó a la modalidad virtual durante la COVID-19. Los docentes se mantuvieron cerca de las familias y los donantes nos ayudaron a entregarles alimentos.",
     descriptionEn: "School went online during COVID-19. Teachers stayed close to families, and donors helped us deliver groceries to them.",
+    imageSrc: "/assets/timeline/2020.jpg",
   },
   {
     year: 2021,
@@ -107,6 +110,7 @@ const timelineEvents: TimelineEvent[] = [
     titleEn: "Return to in-person classes",
     descriptionEs: "Los estudiantes regresaron a clases presenciales por primera vez después de la COVID-19. Reabrimos nuestra escuela vocacional y nos alegró mucho tener a los estudiantes de nuevo en el edificio.",
     descriptionEn: "Students returned to in-person classes for the first time after COVID. We re-opened our vocational school and were so glad to have students in the building again!",
+    imageSrc: "/assets/timeline/2022.jpg",
   },
   {
     year: 2024,
@@ -114,6 +118,7 @@ const timelineEvents: TimelineEvent[] = [
     titleEn: "New educational spaces",
     descriptionEs: "Una generosa donación nos permitió adquirir un nuevo alojamiento para nuestros equipos ministeriales. Esto liberó espacio para aulas y laboratorios. También construimos un aula amplia, un centro de serigrafía y un comedor estudiantil.",
     descriptionEn: "A generous donation allowed us to purchase new housing for our ministry teams. This freed space for classrooms and labs. We also built a large classroom, a screen printing center and a student dining area.",
+    imageSrc: "/assets/timeline/2024.jpg",
   },
   {
     year: 2025,
@@ -121,6 +126,7 @@ const timelineEvents: TimelineEvent[] = [
     titleEn: "Library and vocational training",
     descriptionEs: "Abrimos una biblioteca estudiantil e incorporamos el duodécimo grado con formación vocacional y prácticas profesionales. Un nuevo liderazgo trajo una estructura diseñada para atender a más estudiantes.",
     descriptionEn: "We opened a student library and added twelfth grade with vocational training and internships. New leadership brought a structure built for more students.",
+    imageSrc: "/assets/timeline/2025.jpg",
   },
   {
     year: 2026,
