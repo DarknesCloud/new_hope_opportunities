@@ -17,6 +17,7 @@ import { ChatbotWidget } from "./components/ChatbotWidget";
 import { SiteInteractionBridge } from "./components/SiteInteractionBridge";
 import { DeveloperCredit } from "./components/DeveloperCredit";
 import Home from "./pages/Home";
+import { HopeInActionPage, HopeStoryPage } from "./pages/HopeInAction";
 import { Nosotros } from "./pages/Nosotros";
 import { Transparencia } from "./pages/Transparencia";
 import { Contacto } from "./pages/Contacto";
@@ -40,6 +41,8 @@ function Router() {
     <Switch>
       <Route path={"/qr/contacto"} component={QRContacto} />
       <Route path={"/"} component={Home} />
+      <Route path={"/hope-in-action/:slug"} component={HopeStoryPage} />
+      <Route path={"/hope-in-action"} component={HopeInActionPage} />
       <Route path={"/acerca-de"} component={About} />
       <Route path={"/hope-builders"} component={HopeBuilders} />
       <Route path={"/nosotros"} component={Nosotros} />
