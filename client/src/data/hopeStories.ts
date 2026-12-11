@@ -3,7 +3,7 @@
 export type StoryCategory = "partnerships" | "education" | "initiatives" | "community" | "faith" | "infrastructure";
 export type Localized = { es: string; en: string };
 export type Story = { slug: string; date: string; category: StoryCategory; title: Localized; body: Localized; gallery?: { src: string; alt: Localized }[] };
-export const stories: Story[] = [
+const baseStories: Story[] = [
   {
     "slug": "unitec-library",
     "date": "2026-08-07",
@@ -214,6 +214,75 @@ export const stories: Story[] = [
   }
 }
 ];
+const photoPaths: Record<string, string[]> = {
+  "unitec-library": [
+    "/hope-in-action/2026/unitec-library/slide-52-02.webp",
+    "/hope-in-action/2026/unitec-library/slide-52-01.webp",
+    "/hope-in-action/2026/unitec-library/slide-41-01.webp",
+    "/hope-in-action/2026/unitec-library/slide-28-01.webp",
+    "/hope-in-action/2026/unitec-library/slide-28-02.webp",
+    "/hope-in-action/2026/unitec-library/slide-20-01.webp",
+    "/hope-in-action/2026/unitec-library/slide-20-02.webp",
+    "/hope-in-action/2026/unitec-library/slide-59-01.webp"
+  ],
+  "watermill": [
+    "/hope-in-action/2026/watermill/slide-55-02.webp",
+    "/hope-in-action/2026/watermill/slide-55-01.webp"
+  ],
+  "nehemias": [
+    "/hope-in-action/2026/nehemias/slide-65-01.webp"
+  ],
+  "proposito": [
+    "/hope-in-action/2026/proposito/slide-71-01.webp",
+    "/hope-in-action/2026/proposito/slide-13-01.webp",
+    "/hope-in-action/2026/proposito/slide-71-02.webp",
+    "/hope-in-action/2026/proposito/slide-71-03.webp"
+  ],
+  "missions-health": [
+    "/hope-in-action/2026/missions-health/slide-45-02.webp",
+    "/hope-in-action/2026/missions-health/slide-45-01.webp"
+  ],
+  "camp-soy-hijo": [
+    "/hope-in-action/2026/camp-soy-hijo/slide-46-01.webp",
+    "/hope-in-action/2026/camp-soy-hijo/slide-46-02.webp"
+  ],
+  "desks-donation": [
+    "/hope-in-action/2026/desks-donation/slide-48-01.webp",
+    "/hope-in-action/2026/desks-donation/slide-48-02.webp"
+  ],
+  "soy-luz": [
+    "/hope-in-action/2026/soy-luz/slide-54-01.webp",
+    "/hope-in-action/2026/soy-luz/slide-54-02.webp"
+  ],
+  "wax-museum": [
+    "/hope-in-action/2026/wax-museum/slide-70-01.webp"
+  ],
+  "childrens-day": [
+    "/hope-in-action/2026/childrens-day/slide-74-02.webp",
+    "/hope-in-action/2026/childrens-day/slide-74-01.webp"
+  ],
+  "patriotic-parade": [
+    "/hope-in-action/2026/patriotic-parade/slide-75-02.webp",
+    "/hope-in-action/2026/patriotic-parade/slide-75-01.webp"
+  ],
+  "first-aid": [
+    "/hope-in-action/2026/first-aid/slide-77-01.webp",
+    "/hope-in-action/2026/first-aid/slide-77-02.webp",
+    "/hope-in-action/2026/first-aid/slide-77-03.webp"
+  ],
+  "refugio-roofs": [
+    "/hope-in-action/2026/refugio-roofs/slide-79-04.webp",
+    "/hope-in-action/2026/refugio-roofs/slide-79-01.webp",
+    "/hope-in-action/2026/refugio-roofs/slide-79-02.webp",
+    "/hope-in-action/2026/refugio-roofs/slide-79-03.webp"
+  ],
+  "solar-energy": [
+    "/hope-in-action/2026/solar-energy/slide-02-02.webp",
+    "/hope-in-action/2026/solar-energy/slide-02-01.webp",
+    "/hope-in-action/2026/solar-energy/slide-02-03.webp"
+  ]
+};
+export const stories: Story[] = baseStories.map(story => ({...story, gallery: photoPaths[story.slug]?.map((src,i)=>({src,alt:{es:story.title.es+" — fotografía "+(i+1),en:story.title.en+" — photograph "+(i+1)}}))}));
 export const featuredSlugs = ["watermill", "unitec-library", "proposito"];
 export const categories: Record<StoryCategory, Localized> = {
   partnerships: { es: "Alianzas", en: "Partnerships" },
