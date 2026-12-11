@@ -1,4 +1,5 @@
 import { Box } from "@mui/material";
+import { HopeInActionHome } from "./HopeInAction";
 import { HeroImpact6 } from "@/components/HeroImpact6";
 import { PrincipleCards } from "@/components/PrincipleCards";
 import { EducationalModel } from "@/components/EducationalModel";
@@ -37,6 +38,7 @@ export default function Home() {
       <PrincipleCards />
       <EducationalModel />
       <CallToAction />
+      <HopeInActionHome />
       <NewsAndEvents />
       <ImpactStats />
       <Footer language={language} />
