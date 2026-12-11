@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useRoute } from "wouter";
-import { ArrowDownRight, ArrowLeft, ArrowRight, BookOpen, Camera, ChevronLeft, ChevronRight, Heart, Search, Sparkles, Sun, Users, Wrench, X } from "lucide-react";
+import { ArrowDownRight, ArrowLeft, ArrowRight, BookOpen, Camera, ChevronLeft, ChevronRight, Heart, Link2, Search, Share2, Sparkles, Sun, Users, Wrench, X } from "lucide-react";
 import { Dialog, DialogContent, IconButton } from "@mui/material";
 import { Footer } from "@/components/Footer";
 import { useLanguage } from "@/contexts/LanguageContext";
@@ -12,8 +12,8 @@ const sortedStories = [...stories].sort((a,b) => b.date.localeCompare(a.date));
 const graduation = stories.find(s=>s.slug==="graduations-2026");
 const featured = featuredSlugs.map(slug => stories.find(s => s.slug === slug)!).filter(Boolean);
 const copy = {
-  es: { brand: "Hope en Acción", eyebrow: "Historias que nos unen", intro: "Personas, logros y momentos que dan vida a nuestra misión.", explore: "Explorar todas las historias", read: "Leer historia", archive: "Historias de 2026", all: "Todas", allMonths: "Todos los meses", month: "Mes", category: "Categoría", empty: "No hay historias en esta selección.", initiatives: "Iniciativas de Hope", initiativesIntro: "Proyectos que forman parte de nuestra vida institucional.", back: "Todas las historias", gallery: "Momentos del día", close: "Cerrar fotografía", missing: "Historia no disponible", photo: "Vida educativa en Hope · fotografía institucional", featured: "Historias destacadas", search: "Buscar historias", results: "historias", reset: "Limpiar filtros", previous: "Fotografía anterior", next: "Siguiente fotografía", photos: "fotografías", related: "Otras historias", yearbook: "Memoria 2026", graduationCaption: "Graduaciones 2026 · New Hope Opportunities", showPhotos: "Ver galería" },
-  en: { brand: "Hope in Action", eyebrow: "Stories that bring us together", intro: "People, achievements and moments that bring our mission to life.", explore: "Explore all stories", read: "Read story", archive: "Stories from 2026", all: "All", allMonths: "All months", month: "Month", category: "Category", empty: "No stories in this selection.", initiatives: "Hope initiatives", initiativesIntro: "Projects that are part of our institutional life.", back: "All stories", gallery: "Moments from the day", close: "Close photograph", missing: "Story not available", photo: "Education at Hope · institutional photograph", featured: "Featured stories", search: "Search stories", results: "stories", reset: "Clear filters", previous: "Previous photograph", next: "Next photograph", photos: "photographs", related: "More stories", yearbook: "2026 in review", graduationCaption: "Graduations 2026 · New Hope Opportunities", showPhotos: "View gallery" },
+  es: { brand: "Hope en Acción", eyebrow: "Historias que nos unen", intro: "Personas, logros y momentos que dan vida a nuestra misión.", explore: "Explorar todas las historias", read: "Leer historia", archive: "Historias de 2026", all: "Todas", allMonths: "Todos los meses", month: "Mes", category: "Categoría", empty: "No hay historias en esta selección.", initiatives: "Iniciativas de Hope", initiativesIntro: "Proyectos que forman parte de nuestra vida institucional.", back: "Todas las historias", gallery: "Momentos del día", close: "Cerrar fotografía", missing: "Historia no disponible", photo: "Vida educativa en Hope · fotografía institucional", featured: "Historias destacadas", search: "Buscar historias", results: "historias", reset: "Limpiar filtros", previous: "Fotografía anterior", next: "Siguiente fotografía", photos: "fotografías", related: "Otras historias", yearbook: "Memoria 2026", graduationCaption: "Graduaciones 2026 · New Hope Opportunities", showPhotos: "Ver galería", share: "Compartir", copyLink: "Copiar enlace", copied: "Enlace copiado", copyError: "No se pudo copiar. Puedes copiar la dirección del navegador." },
+  en: { brand: "Hope in Action", eyebrow: "Stories that bring us together", intro: "People, achievements and moments that bring our mission to life.", explore: "Explore all stories", read: "Read story", archive: "Stories from 2026", all: "All", allMonths: "All months", month: "Month", category: "Category", empty: "No stories in this selection.", initiatives: "Hope initiatives", initiativesIntro: "Projects that are part of our institutional life.", back: "All stories", gallery: "Moments from the day", close: "Close photograph", missing: "Story not available", photo: "Education at Hope · institutional photograph", featured: "Featured stories", search: "Search stories", results: "stories", reset: "Clear filters", previous: "Previous photograph", next: "Next photograph", photos: "photographs", related: "More stories", yearbook: "2026 in review", graduationCaption: "Graduations 2026 · New Hope Opportunities", showPhotos: "View gallery", share: "Share", copyLink: "Copy link", copied: "Link copied", copyError: "Unable to copy. You can copy the address from your browser." },
 };
 const hrefFor = (story: Story) => "/hope-in-action/" + story.slug;
 
@@ -52,9 +52,14 @@ export function HopeInActionHome() {
 export function HopeInActionPage() {
   const { language } = useLanguage();
   const t = copy[language];
-  const [category,setCategory] = useState<StoryCategory | "all">("all");
-  const [month,setMonth] = useState("all");
-  const [query,setQuery] = useState("");
+  const [initial] = useState(() => {
+    try { return JSON.parse(sessionStorage.getItem("nho-hia-filters") ?? "{}") as {category?: string; month?: string; query?: string}; }
+    catch { return {} as {category?: string;month?:string;query?:string}; }
+  });
+  const [category,setCategory] = useState<StoryCategory | "all">(() => initial.category && Object.prototype.hasOwnProperty.call(categories,initial.category) ? initial.category as StoryCategory : "all");
+  const [month,setMonth] = useState(() => initial.month && sortedStories.some(s=>s.date.length>=7&&s.date.startsWith(initial.month!)) ? initial.month : "all");
+  const [query,setQuery] = useState(typeof initial.query==="string" ? initial.query : "");
+  useEffect(()=>{try{sessionStorage.setItem("nho-hia-filters",JSON.stringify({category,month,query}));}catch{}},[category,month,query]);
   const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const reset=()=>{setCategory("all");setMonth("all");setQuery("");};
   const months = [...new Set(sortedStories.filter(s=>s.date.length>=7).map(s=>s.date.slice(0,7)))];
@@ -76,7 +81,7 @@ export function HopeInActionPage() {
         <div className="hia-archive-grid">{filtered.map(s=><StoryCard key={s.slug} story={s}/>)}</div>
         {!filtered.length && <div className="hia-empty"><p>{t.empty}</p><button type="button" className="hia-read" onClick={reset}>{t.reset}</button></div>}
       </section>
-      <section className="hia-section hia-initiatives" aria-labelledby="hia-initiatives-title"><span className="hia-kicker"><Sparkles size={18} aria-hidden="true"/> NHO</span><h2 id="hia-initiatives-title">{t.initiatives}</h2><p>{t.initiativesIntro}</p><div className="hia-archive-grid">{initiatives.map((item,i)=><article className="hia-initiative" key={item.title.es}><span className="hia-number">0{i+1}</span><h3>{item.title[language]}</h3><p>{item.body[language]}</p>{item.slug&&<Link className="hia-read" href={"/hope-in-action/"+item.slug}>{t.read}<ArrowRight size={17} aria-hidden="true"/></Link>}</article>)}</div></section>
+      <section className="hia-section hia-initiatives" aria-labelledby="hia-initiatives-title"><span className="hia-kicker"><Sparkles size={18} aria-hidden="true"/> NHO</span><h2 id="hia-initiatives-title">{t.initiatives}</h2><p>{t.initiativesIntro}</p><div className="hia-archive-grid">{initiatives.map((item,i)=><article className="hia-initiative" key={item.title.es}>{item.slug&&stories.find(s=>s.slug===item.slug)?.gallery?.[0]&&<img className="hia-initiative-photo" src={stories.find(s=>s.slug===item.slug)!.gallery![0].src} alt="" loading="lazy" decoding="async"/>}<span className="hia-number">0{i+1}</span><h3>{item.title[language]}</h3><p>{item.body[language]}</p>{item.slug&&<Link className="hia-read" href={"/hope-in-action/"+item.slug}>{t.read}<ArrowRight size={17} aria-hidden="true"/></Link>}</article>)}</div></section>
     </div>
   </main><Footer language={language}/></>;
 }
@@ -87,6 +92,10 @@ export function HopeStoryPage() {
   const [,params]=useRoute("/hope-in-action/:slug");
   const story=stories.find(s=>s.slug===params?.slug);
   const [photo,setPhoto]=useState<number|null>(null);
+  const [shareStatus,setShareStatus]=useState<"copied"|"error"|null>(null);
+  useEffect(()=>setShareStatus(null),[story?.slug]);
+  const copyStoryLink=async()=>{try{await navigator.clipboard.writeText(window.location.href);setShareStatus("copied");}catch{setShareStatus("error");}};
+  const shareStory=async()=>{if(!story)return;try{if(navigator.share){await navigator.share({title:story.title[language],url:window.location.href});}else{await copyStoryLink();}}catch(e){if(!(e instanceof Error&&e.name==="AbortError"))await copyStoryLink();}};
   useEffect(()=>{setPhoto(null);},[story?.slug]);
   useEffect(()=>{const old=document.title; document.title=(story?.title[language]??t.missing)+" | New Hope Opportunities";return ()=>{document.title=old;};},[story,language,t.missing]);
   const selected=photo===null?undefined:story?.gallery?.[photo];
@@ -97,7 +106,7 @@ export function HopeStoryPage() {
   return <><main className="hia-root"><div className="hia-wrap hia-article">
     <Link href="/hope-in-action" className="hia-read"><ArrowLeft size={18} aria-hidden="true"/>{t.back}</Link>
     {story?<article>
-      <header className="hia-article-header"><span className="hia-kicker">{categories[story.category][language]}</span><time dateTime={story.date}>{storyDate(story.date,language)}</time><h1>{story.title[language]}</h1><div className="hia-rule"/><p>{story.body[language]}</p></header>
+      <header className="hia-article-header"><span className="hia-kicker">{categories[story.category][language]}</span><time dateTime={story.date}>{storyDate(story.date,language)}</time><h1>{story.title[language]}</h1><div className="hia-rule"/><p>{story.body[language]}</p><div className="hia-share-actions"><button type="button" onClick={shareStory}><Share2 size={18} aria-hidden="true"/>{t.share}</button><button type="button" onClick={copyStoryLink}><Link2 size={18} aria-hidden="true"/>{t.copyLink}</button><span role="status" aria-live="polite">{shareStatus==="copied"?t.copied:shareStatus==="error"?t.copyError:""}</span></div></header>
       {story.gallery?.[0]&&<button type="button" className="hia-article-cover" onClick={()=>setPhoto(0)} aria-label={t.showPhotos}><img src={story.gallery[0].src} alt={story.gallery[0].alt[language]} decoding="async"/><span><Camera size={19} aria-hidden="true"/> {t.showPhotos} · {count}</span></button>}
       {!!story.gallery?.length&&<section className="hia-article-gallery" aria-label={t.gallery}><div className="hia-gallery-head"><h2>{t.gallery}</h2><span>{count} {t.photos}</span></div><div className="hia-gallery">{story.gallery.map((img,i)=><button type="button" key={img.src} onClick={()=>setPhoto(i)} aria-label={img.alt[language]}><img src={img.src} alt={img.alt[language]} loading="lazy" decoding="async"/></button>)}</div></section>}
       {!!related.length&&<section className="hia-section" aria-label={t.related}><h2>{t.related}</h2><div className="hia-related">{related.map(s=><StoryCard key={s.slug} story={s}/>)}</div></section>}
