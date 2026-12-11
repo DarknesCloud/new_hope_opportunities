@@ -36,6 +36,7 @@ const navLinks = [
     label: { es: "Transparencia", en: "Transparency" },
     href: "/transparencia",
   },
+  { label: { es: "Hope en Acción", en: "Hope in Action" }, href: "/hope-in-action" },
   { label: { es: "Contacto", en: "Contact" }, href: "/contacto" },
 ];
 
@@ -103,7 +104,7 @@ export function Navbar() {
 
       <List sx={{ px: 2, py: 2 }}>
         {navLinks.map(link => {
-          const isActive = location === link.href;
+          const isActive = location === link.href || (link.href !== "/" && location.startsWith(link.href + "/"));
           return (
             <ListItem key={link.href} disablePadding sx={{ mb: 0.5 }}>
               <ListItemButton
@@ -194,7 +195,7 @@ export function Navbar() {
         }}
       >
         <ChristmasGarland sections={sections} height={height} />
-        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
+        <Container maxWidth="xl" sx={{ position: "relative", zIndex: 1 }}>
           <Toolbar
             disableGutters
             sx={{
@@ -233,17 +234,17 @@ export function Navbar() {
 
             <Box
               sx={{
-                display: { xs: "none", md: "flex" },
+                display: { xs: "none", xl: "flex" },
                 alignItems: "center",
                 justifyContent: "center",
                 flex: 1,
-                mx: { md: 2, lg: 4 },
-                gap: { md: 0.2, lg: 0.6 },
+                mx: { md: 0, lg: 0 },
+                gap: { md: 0.1, lg: 0.15 },
                 minWidth: 0,
               }}
             >
               {navLinks.map(link => {
-                const isActive = location === link.href;
+                const isActive = location === link.href || (link.href !== "/" && location.startsWith(link.href + "/"));
 
                 return (
                   <Button
@@ -252,7 +253,7 @@ export function Navbar() {
                     href={link.href}
                     variant="text"
                     sx={{
-                      px: { md: 1.2, lg: 1.6 },
+                      px: { md: 0.6, lg: 0.8 },
                       py: 1,
                       minHeight: 42,
                       minWidth: "fit-content",
@@ -267,7 +268,7 @@ export function Navbar() {
                         : "transparent",
                       fontSize: {
                         md: "0.84rem",
-                        lg: "0.9rem",
+                        lg: "0.82rem",
                       },
                       fontWeight: isActive ? 700 : 560,
                       transition: navTransition,
@@ -285,7 +286,7 @@ export function Navbar() {
 
             <Box
               sx={{
-                display: { xs: "none", md: "flex" },
+                display: { xs: "none", xl: "flex" },
                 alignItems: "center",
                 gap: 1,
                 flexShrink: 0,
@@ -335,7 +336,7 @@ export function Navbar() {
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
               sx={{
-                display: { xs: "inline-flex", md: "none" },
+                display: { xs: "inline-flex", xl: "none" },
                 color: tokens.color.graphite,
                 border: `1px solid ${tokens.color.line}`,
                 backgroundColor: "rgba(255,255,255,.7)",
