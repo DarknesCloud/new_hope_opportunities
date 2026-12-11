@@ -23,19 +23,20 @@ import { ChristmasGarland, useChristmasGarland } from "./ChristmasGarland";
 const navLinks = [
   { label: { es: "Inicio", en: "Home" }, href: "/" },
   { label: { es: "Acerca de", en: "About" }, href: "/acerca-de" },
-  { label: { es: "Quienes Somos", en: "Who We Are" }, href: "/nosotros" },
+  { label: { es: "Nosotros", en: "Our Story" }, href: "/nosotros" },
   {
-    label: { es: "Misioneros", en: "Impact & Missions" },
+    label: { es: "Misiones", en: "Missions" },
     href: "/programas",
   },
   {
-    label: { es: "Alcance Comunitario", en: "Community Outreach" },
+    label: { es: "Comunidad", en: "Community" },
     href: "/hope-builders",
   },
   {
     label: { es: "Transparencia", en: "Transparency" },
     href: "/transparencia",
   },
+  { label: { es: "Hope en Acción", en: "Hope in Action" }, href: "/hope-in-action" },
   { label: { es: "Contacto", en: "Contact" }, href: "/contacto" },
 ];
 
