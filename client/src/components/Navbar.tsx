@@ -9,14 +9,13 @@ import {
   ListItem,
   ListItemButton,
   ListItemText,
-  MenuItem,
-  Select,
   Toolbar,
 } from "@mui/material";
 import { Close as CloseIcon, Menu as MenuIcon } from "@mui/icons-material";
 import { useState, useEffect } from "react";
+import { Globe } from "lucide-react";
 import { Link, useLocation } from "wouter";
-import { Language, useLanguage } from "@/contexts/LanguageContext";
+import { useLanguage } from "@/contexts/LanguageContext";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { ChristmasGarland, useChristmasGarland } from "./ChristmasGarland";
 
@@ -46,7 +45,7 @@ export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const { sections, height, reserve, mobile } = useChristmasGarland();
   const [location] = useLocation();
-  const { language, setLanguage } = useLanguage();
+  const { language, toggleLanguage } = useLanguage();
 
   useEffect(() => {
     if (!window.location.hash) {
@@ -54,9 +53,7 @@ export function Navbar() {
     }
   }, [location]);
 
-  const handleLanguageChange = (newLanguage: Language) => {
-    setLanguage(newLanguage);
-  };
+  const languageSwitchLabel = language === "es" ? "Switch to English" : "Cambiar a español";
 
   const drawerContent = (
     <Box
@@ -153,18 +150,30 @@ export function Navbar() {
           borderTop: `1px solid ${tokens.color.line}`,
         }}
       >
-        <Select
-          value={language}
-          onChange={event =>
-            handleLanguageChange(event.target.value as Language)
-          }
-          size="small"
-          fullWidth
-          sx={{ mb: 2, backgroundColor: tokens.color.warmWhite }}
+        <Box sx={{ display: "flex", justifyContent: "center", mb: 2 }}>
+          <IconButton
+          onClick={toggleLanguage}
+          aria-label={languageSwitchLabel}
+          title={languageSwitchLabel}
+          sx={{
+            width: 44,
+            height: 44,
+            color: tokens.color.graphiteSoft,
+            flexShrink: 0,
+            transition: navTransition,
+            "&:hover": {
+              color: tokens.color.graphite,
+              backgroundColor: "rgba(242,185,0,.10)",
+            },
+            "&:focus-visible": {
+              outline: `2px solid ${tokens.color.hopeGold}`,
+              outlineOffset: 2,
+            },
+          }}
         >
-          <MenuItem value="es">Español</MenuItem>
-          <MenuItem value="en">English</MenuItem>
-        </Select>
+          <Globe size={22} strokeWidth={1.8} aria-hidden="true" />
+        </IconButton>
+        </Box>
 
         <Button
           fullWidth
@@ -292,26 +301,28 @@ export function Navbar() {
                 flexShrink: 0,
               }}
             >
-              <Select
-                value={language}
-                onChange={event =>
-                  handleLanguageChange(event.target.value as Language)
-                }
-                size="small"
-                sx={{
-                  width: 70,
-                  height: 40,
-                  borderRadius: tokens.radius.pill,
-                  backgroundColor: "rgba(255,255,255,.7)",
-                  "& .MuiSelect-select": {
-                    py: 1,
-                    fontSize: "0.82rem",
-                  },
-                }}
-              >
-                <MenuItem value="es">ES</MenuItem>
-                <MenuItem value="en">EN</MenuItem>
-              </Select>
+              <IconButton
+          onClick={toggleLanguage}
+          aria-label={languageSwitchLabel}
+          title={languageSwitchLabel}
+          sx={{
+            width: 44,
+            height: 44,
+            color: tokens.color.graphiteSoft,
+            flexShrink: 0,
+            transition: navTransition,
+            "&:hover": {
+              color: tokens.color.graphite,
+              backgroundColor: "rgba(242,185,0,.10)",
+            },
+            "&:focus-visible": {
+              outline: `2px solid ${tokens.color.hopeGold}`,
+              outlineOffset: 2,
+            },
+          }}
+        >
+          <Globe size={22} strokeWidth={1.8} aria-hidden="true" />
+        </IconButton>
 
               <Button
                 component={Link}
