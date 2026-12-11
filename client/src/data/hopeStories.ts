@@ -173,6 +173,46 @@ export const stories: Story[] = [
       "en": "On October 1, roof renovations at La Garra and Refugio were documented."
     }
   }
+,
+{
+  "slug": "graduations-2026",
+  "date": "2026",
+  "category": "education",
+  "title": {
+    "es": "Graduaciones 2026: un nuevo comienzo",
+    "en": "Graduations 2026: a new beginning"
+  },
+  "body": {
+    "es": "Celebramos a los estudiantes que culminaron una etapa de su formación en 2026. Este logro representa un motivo de alegría para nuestra comunidad educativa.",
+    "en": "We celebrate the students who completed a stage of their education in 2026. This achievement is a source of joy for our school community."
+  }
+},
+{
+  "slug": "westmont-college",
+  "date": "2026",
+  "category": "partnerships",
+  "title": {
+    "es": "Un encuentro con Westmont College",
+    "en": "A visit from Westmont College"
+  },
+  "body": {
+    "es": "Hope dio la bienvenida a Westmont College en 2026. Agradecemos la oportunidad de compartir nuestra misión y fortalecer los lazos de colaboración.",
+    "en": "Hope welcomed Westmont College in 2026. We are grateful for the opportunity to share our mission and strengthen our connections."
+  }
+},
+{
+  "slug": "solar-energy",
+  "date": "2026",
+  "category": "infrastructure",
+  "title": {
+    "es": "Energía para un futuro sostenible",
+    "en": "Powering a brighter future"
+  },
+  "body": {
+    "es": "El informe de actividades 2026 registra la finalización del proyecto de energía solar, con paneles y equipamiento instalado en las instalaciones.",
+    "en": "The 2026 activity report records the completion of the solar energy project, with panels and equipment installed on site."
+  }
+}
 ];
 export const featuredSlugs = ["watermill", "unitec-library", "proposito"];
 export const categories: Record<StoryCategory, Localized> = {
@@ -189,5 +229,6 @@ export const initiatives: { title: Localized; body: Localized; slug?: string }[]
   { title: { es: "Proyecto Propósito", en: "Proyecto Propósito" }, body: { es: "El programa de inglés y sus avances.", en: "The English program and its progress." }, slug: "proposito" },
 ];
 export function storyDate(date: string, language: "es" | "en") {
+  if (/^\d{4}$/.test(date)) return date;
   return new Intl.DateTimeFormat(language === "es" ? "es-HN" : "en-US", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(date + "T12:00:00Z"));
 }
