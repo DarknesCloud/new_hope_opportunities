@@ -215,6 +215,7 @@ const baseStories: Story[] = [
 }
 ];
 const photoPaths: Record<string, string[]> = {
+  "graduations-2026": ["/hope-in-action/2026/graduations-2026/maj_5766.webp","/hope-in-action/2026/graduations-2026/maj_5753.webp","/hope-in-action/2026/graduations-2026/maj_5778.webp","/hope-in-action/2026/graduations-2026/maj_5738.webp","/hope-in-action/2026/graduations-2026/maj_5817.webp","/hope-in-action/2026/graduations-2026/maj_5803.webp","/hope-in-action/2026/graduations-2026/maj_5809.webp","/hope-in-action/2026/graduations-2026/maj_5871.webp","/hope-in-action/2026/graduations-2026/maj_5826.webp","/hope-in-action/2026/graduations-2026/maj_5839.webp","/hope-in-action/2026/graduations-2026/maj_5842.webp","/hope-in-action/2026/graduations-2026/maj_5856.webp","/hope-in-action/2026/graduations-2026/maj_5718.webp"],
   "unitec-library": [
     "/hope-in-action/2026/unitec-library/slide-52-02.webp",
     "/hope-in-action/2026/unitec-library/slide-52-01.webp",
@@ -283,7 +284,7 @@ const photoPaths: Record<string, string[]> = {
   ]
 };
 export const stories: Story[] = baseStories.map(story => ({...story, gallery: photoPaths[story.slug]?.map((src,i)=>({src,alt:{es:story.title.es+" — fotografía "+(i+1),en:story.title.en+" — photograph "+(i+1)}}))}));
-export const featuredSlugs = ["watermill", "unitec-library", "proposito"];
+export const featuredSlugs = ["graduations-2026", "unitec-library", "watermill"];
 export const categories: Record<StoryCategory, Localized> = {
   partnerships: { es: "Alianzas", en: "Partnerships" },
   education: { es: "Educación y logros", en: "Education & achievements" },
