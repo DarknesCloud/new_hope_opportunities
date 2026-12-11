@@ -12,7 +12,6 @@ import {
   MenuItem,
   Select,
   Toolbar,
-  useMediaQuery,
 } from "@mui/material";
 import { Close as CloseIcon, Menu as MenuIcon } from "@mui/icons-material";
 import { useState, useEffect } from "react";
@@ -37,7 +36,6 @@ const navLinks = [
     label: { es: "Transparencia", en: "Transparency" },
     href: "/transparencia",
   },
-  { label: { es: "Hope en Acción", en: "Hope in Action" }, href: "/hope-in-action" },
   { label: { es: "Contacto", en: "Contact" }, href: "/contacto" },
 ];
 
@@ -45,8 +43,6 @@ const navTransition = `all 220ms ${tokens.easing.premium}`;
 
 export function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const desktop = useMediaQuery("(min-width:900px)");
-  useEffect(() => { if (desktop) setMobileOpen(false); }, [desktop]);
   const { sections, height, reserve, mobile } = useChristmasGarland();
   const [location] = useLocation();
   const { language, setLanguage } = useLanguage();
@@ -107,7 +103,7 @@ export function Navbar() {
 
       <List sx={{ px: 2, py: 2 }}>
         {navLinks.map(link => {
-          const isActive = location === link.href || (link.href !== "/" && location.startsWith(link.href + "/"));
+          const isActive = location === link.href;
           return (
             <ListItem key={link.href} disablePadding sx={{ mb: 0.5 }}>
               <ListItemButton
@@ -198,18 +194,15 @@ export function Navbar() {
         }}
       >
         <ChristmasGarland sections={sections} height={height} />
-        <Container maxWidth="xl" sx={{ position: "relative", zIndex: 1 }}>
+        <Container maxWidth="lg" sx={{ position: "relative", zIndex: 1 }}>
           <Toolbar
             disableGutters
             sx={{
-              minHeight: { xs: 76, md: 124, lg: 88 },
-              display: { xs: "flex", md: "grid", lg: "flex" },
-              gridTemplateColumns: { md: "1fr auto" },
-              gridTemplateRows: { md: "76px 48px" },
-              gridTemplateAreas: { md: ' "logo actions" "nav nav" ' },
+              minHeight: { xs: 76, md: 88 },
+              display: "flex",
               alignItems: "center",
               justifyContent: "space-between",
-              gap: { xs: 2, md: 0, lg: 1, xl: 2 },
+              gap: 2,
             }}
           >
             <Box
@@ -221,8 +214,6 @@ export function Navbar() {
                 alignItems: "center",
                 textDecoration: "none",
                 flexShrink: 0,
-                gridArea: "logo",
-                justifySelf: "start",
                 "&:hover": {
                   opacity: 0.9,
                 },
@@ -233,7 +224,7 @@ export function Navbar() {
                 src="/new-hope-logo.png"
                 alt="New Hope Opportunities Honduras"
                 sx={{
-                  width: { xs: 145, md: 170, lg: 145, xl: 180 },
+                  width: { xs: 145, md: 170, lg: 180 },
                   height: "auto",
                   display: "block",
                 }}
@@ -246,15 +237,13 @@ export function Navbar() {
                 alignItems: "center",
                 justifyContent: "center",
                 flex: 1,
-                gridArea: "nav",
-                alignSelf: "center",
-                mx: { md: 0, lg: 0 },
-                gap: { md: 0.25, lg: 0, xl: 0.15 },
+                mx: { md: 2, lg: 4 },
+                gap: { md: 0.2, lg: 0.6 },
                 minWidth: 0,
               }}
             >
               {navLinks.map(link => {
-                const isActive = location === link.href || (link.href !== "/" && location.startsWith(link.href + "/"));
+                const isActive = location === link.href;
 
                 return (
                   <Button
@@ -263,7 +252,7 @@ export function Navbar() {
                     href={link.href}
                     variant="text"
                     sx={{
-                      px: { md: 0.8, lg: 0.4, xl: 0.8 },
+                      px: { md: 1.2, lg: 1.6 },
                       py: 1,
                       minHeight: 42,
                       minWidth: "fit-content",
@@ -278,8 +267,7 @@ export function Navbar() {
                         : "transparent",
                       fontSize: {
                         md: "0.84rem",
-                        lg: "0.76rem",
-                        xl: "0.82rem",
+                        lg: "0.9rem",
                       },
                       fontWeight: isActive ? 700 : 560,
                       transition: navTransition,
@@ -299,9 +287,7 @@ export function Navbar() {
               sx={{
                 display: { xs: "none", md: "flex" },
                 alignItems: "center",
-                gap: { md: 1, lg: 0.5, xl: 1 },
-                gridArea: "actions",
-                justifySelf: "end",
+                gap: 1,
                 flexShrink: 0,
               }}
             >
@@ -312,7 +298,7 @@ export function Navbar() {
                 }
                 size="small"
                 sx={{
-                  width: { md: 70, lg: 62, xl: 70 },
+                  width: 70,
                   height: 40,
                   borderRadius: tokens.radius.pill,
                   backgroundColor: "rgba(255,255,255,.7)",
@@ -333,7 +319,7 @@ export function Navbar() {
                 color="primary"
                 sx={{
                   minHeight: 42,
-                  px: { md: 2.3, lg: 1.4, xl: 2.3 },
+                  px: 2.3,
                   borderRadius: tokens.radius.pill,
                   textTransform: "none",
                   fontSize: "0.88rem",
@@ -347,8 +333,7 @@ export function Navbar() {
 
             <IconButton
               onClick={() => setMobileOpen(true)}
-              aria-label={language === "es" ? "Abrir menú de navegación" : "Open navigation menu"}
-              aria-expanded={mobileOpen}
+              aria-label="Open navigation menu"
               sx={{
                 display: { xs: "inline-flex", md: "none" },
                 color: tokens.color.graphite,
@@ -366,11 +351,11 @@ export function Navbar() {
       </AppBar>
 
       {/* Match the fixed header height across MUI breakpoints. */}
-      <Box aria-hidden="true" sx={{ height: { xs: 76 + reserve, md: 124 + reserve, lg: 88 + reserve } }} />
+      <Box aria-hidden="true" sx={{ height: { xs: 76 + reserve, md: 88 + reserve } }} />
 
       <Drawer
         anchor="right"
-        open={mobileOpen && !desktop}
+        open={mobileOpen}
         onClose={() => setMobileOpen(false)}
       >
         {drawerContent}
