@@ -1,3 +1,4 @@
+import { HopeStoryBridge } from "@/components/HopeStoryBridge";
 import { Box } from "@mui/material";
 import { Footer } from "@/components/Footer";
 import { HopeBuilderHero } from "@/components/HopeBuilderHero";
@@ -28,6 +29,7 @@ export default function HopeBuilders() {
       <HopeBuilderRegistration />
       <HopeBuilderClosing />
       <Box sx={{ flex: 1 }} />
+      <HopeStoryBridge variant="community" slugs={["desks-donation","childrens-day","first-aid"]} />
       <Footer language={language} />
     </Box>
   );

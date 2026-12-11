@@ -1,3 +1,4 @@
+import { HopeStoryBridge } from "@/components/HopeStoryBridge";
 import { Box, Card, Chip, Container, Typography } from "@mui/material";
 import { ShieldCheck } from "lucide-react";
 import { Footer } from "@/components/Footer";
@@ -213,6 +214,7 @@ export function Nosotros() {
         <TeamModule language={language} />
       </Box>
 
+      <HopeStoryBridge variant="institution" slugs={["nehemias","unitec-library","solar-energy"]} />
       <Footer language={language} />
     </Box>
   );

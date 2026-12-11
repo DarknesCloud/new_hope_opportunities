@@ -1,3 +1,4 @@
+import { HopeStoryBridge } from "@/components/HopeStoryBridge";
 import { Box } from "@mui/material";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { Footer } from "@/components/Footer";
@@ -60,6 +61,7 @@ export default function About() {
       <Box sx={{ flex: 1 }} />
 
       {/* Footer */}
+      <HopeStoryBridge variant="education" slugs={["graduations-2026","watermill","proposito"]} />
       <Footer language={language} />
     </Box>
   );

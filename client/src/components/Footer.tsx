@@ -85,6 +85,7 @@ const footerCopy: Record<"es" | "en", Copy> = {
       { label: "Misioneros", href: "/programas" },
       { label: "Alcance Comunitario", href: "/hope-builders" },
       { label: "Transparencia", href: "/transparencia" },
+      { label: "Hope en Acción", href: "/hope-in-action" },
       { label: "Contacto", href: "/contacto" },
     ],
     legal: [
@@ -130,6 +131,7 @@ const footerCopy: Record<"es" | "en", Copy> = {
       { label: "Missions Trip", href: "/programas" },
       { label: "Community Outreach", href: "/hope-builders" },
       { label: "Transparency", href: "/transparencia" },
+      { label: "Hope in Action", href: "/hope-in-action" },
       { label: "Contact", href: "/contacto" },
     ],
     legal: [

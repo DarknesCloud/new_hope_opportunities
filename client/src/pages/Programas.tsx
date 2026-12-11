@@ -1,3 +1,4 @@
+import { HopeStoryBridge } from "@/components/HopeStoryBridge";
 import {
   ArrowRight,
   BookOpen,
@@ -479,6 +480,7 @@ export function Programas() {
       </Modal>
 
       <MissionTripInformation />
+      <HopeStoryBridge variant="missions" slugs={["missions-health","westmont-college","soy-luz"]} />
       <Footer language={language} />
     </Box>
   );
