@@ -1,4 +1,3 @@
-
 import { ProgramDetail } from "@/components/ProgramDetail";
 
 const programData = {
@@ -9,7 +8,12 @@ const programData = {
   impact:
     "Cientos de personas han encontrado en Refugio un lugar de sanación, esperanza y transformación espiritual. El programa ha acompañado a familias en crisis, ha fortalecido la fe de jóvenes en momentos de incertidumbre y ha creado una comunidad de fe vibrante. Cada testimonio es prueba de que Dios trabaja en Rivera Hernández.",
   gallery: [
-    "/assets/refugio.jpg",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&h=400&fit=crop",
   ],
 };
 

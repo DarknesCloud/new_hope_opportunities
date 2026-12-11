@@ -1,4 +1,3 @@
-
 import { ProgramDetail } from "@/components/ProgramDetail";
 
 const programData = {
@@ -9,7 +8,12 @@ const programData = {
   impact:
     "Más de 45 jóvenes participan activamente en CHICOS, desarrollando competencias que los preparan para la universidad y el liderazgo profesional. El programa ha generado iniciativas comunitarias impulsadas por estudiantes, desde campañas de salud hasta proyectos de reforestación. Estos jóvenes se convierten en modelos para sus hermanos menores.",
   gallery: [
-    "/assets/chicos.jpg",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
+    "https://images.unsplash.com/photo-1552664730-d307ca884978?w=600&h=400&fit=crop",
   ],
 };
 
