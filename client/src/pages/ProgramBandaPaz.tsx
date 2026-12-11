@@ -1,3 +1,4 @@
+import bandImage from "@/assets/photos/program-band.webp";
 import { ProgramDetail } from "@/components/ProgramDetail";
 
 const programData = {
@@ -8,12 +9,7 @@ const programData = {
   impact:
     "Con más de 60 músicos activos, la Banda de la Paz ha tocado en festivales regionales, desfiles cívicos y eventos internacionales. Cada presentación es una declaración de que los jóvenes de Rivera Hernández tienen talento, dignidad y un futuro brillante. La música se convierte en un puente entre generaciones y culturas.",
   gallery: [
-    "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=600&h=400&fit=crop",
-    "https://images.unsplash.com/photo-1514320291840-2e0a9bf2a9ae?w=600&h=400&fit=crop",
+    bandImage,
   ],
 };
 

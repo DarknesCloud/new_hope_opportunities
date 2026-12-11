@@ -1,8 +1,10 @@
-import { Box, Container, Grid, Typography, Button } from "@mui/material";
-import { ArrowLeft } from "lucide-react";
+import { Box, Container, Grid, Typography, Button, Dialog, DialogContent, IconButton } from "@mui/material";
+import { ArrowLeft, ChevronLeft, ChevronRight, X, Maximize2 } from "lucide-react";
 import { designTokens as tokens } from "@/theme/designTokens";
 import { useLanguage } from "@/contexts/LanguageContext";
 import { useLocation } from "wouter";
+import { useState, useRef } from "react";
+import { HopeStoryBridge } from "@/components/HopeStoryBridge";
 
 interface ProgramDetailProps {
   id: string;
@@ -15,6 +17,10 @@ interface ProgramDetailProps {
 export function ProgramDetail({ id, title, description, impact, gallery }: ProgramDetailProps) {
   const { language } = useLanguage();
   const [, navigate] = useLocation();
+  const [photo, setPhoto] = useState<number | null>(null);
+  const touchStart = useRef<number | null>(null);
+  const move = (delta: number) => setPhoto(i => i === null ? null : (i + delta + gallery.length) % gallery.length);
+  const related: Record<string,string[]> = {"la-garra":["refugio-roofs"],"refugio":["refugio-roofs"],"campamento-juvenil":["camp-soy-hijo","soy-luz"],"viajes-misioneros":["missions-health","westmont-college"],"banda-de-la-paz":["patriotic-parade"]};
 
   return (
     <Box sx={{ minHeight: "100vh", pt: { xs: 12, md: 14 }, pb: 8 }}>
@@ -30,6 +36,7 @@ export function ProgramDetail({ id, title, description, impact, gallery }: Progr
         <Box
           component="img"
           src={gallery[0]}
+          decoding="async"
           alt={title}
           sx={{
             width: "100%",
@@ -147,13 +154,17 @@ export function ProgramDetail({ id, title, description, impact, gallery }: Progr
           <Grid container spacing={3}>
             {gallery.map((image, idx) => (
               <Grid item xs={12} sm={6} md={4} key={idx}>
+                <Box component="button" type="button" onClick={()=>setPhoto(idx)} aria-label={`${language === "es" ? "Ampliar fotografía" : "Enlarge photograph"} ${idx + 1}`} sx={{position:"relative",display:"block",width:"100%",borderRadius:tokens.radius.lg,overflow:"hidden",p:0,border:0,cursor:"pointer","&:focus-visible":{outline:"3px solid #a87900",outlineOffset:4}}}>
                 <Box
                   component="img"
                   src={image}
+                  loading="lazy"
+                  decoding="async"
                   alt={`${title} ${idx + 1}`}
                   sx={{
                     width: "100%",
-                    height: 300,
+                    aspectRatio: "4/3",
+                    display: "block",
                     objectFit: "cover",
                     borderRadius: tokens.radius.lg,
                     boxShadow: `0 4px 12px rgba(0, 0, 0, 0.08)`,
@@ -165,11 +176,20 @@ export function ProgramDetail({ id, title, description, impact, gallery }: Progr
                     },
                   }}
                 />
+                <Box sx={{position:"absolute",right:12,bottom:12,p:1,borderRadius:"50%",background:"#242424dd",color:"#fff",display:"flex"}}><Maximize2 size={17}/></Box>
+                </Box>
               </Grid>
             ))}
           </Grid>
         </Box>
 
+        <Dialog open={photo!==null} onClose={()=>setPhoto(null)} maxWidth="lg" fullWidth aria-label={language==="es"?"Galería":"Gallery"} onKeyDown={e=>{if(e.key==="ArrowLeft"){e.preventDefault();move(-1);}if(e.key==="ArrowRight"){e.preventDefault();move(1);}}}>
+          <DialogContent sx={{p:0,bgcolor:"#181818",color:"#fff"}}>
+            <Box sx={{display:"flex",alignItems:"center",justifyContent:"space-between",px:2}}><Typography aria-live="polite">{photo===null?0:photo+1} / {gallery.length}</Typography><IconButton aria-label={language==="es"?"Cerrar":"Close"} onClick={()=>setPhoto(null)} sx={{color:"white",minWidth:44,minHeight:44}}><X/></IconButton></Box>
+            {photo!==null&&<Box onTouchStart={e=>{touchStart.current=e.touches[0]?.clientX??null;}} onTouchEnd={e=>{const start=touchStart.current;touchStart.current=null;const end=e.changedTouches[0]?.clientX;if(start!==null&&end!==undefined&&Math.abs(end-start)>55)move(end<start?1:-1);}} sx={{touchAction:"pan-y"}}><Box component="img" src={gallery[photo]} alt={`${title} ${photo+1}`} sx={{width:"100%",maxHeight:"70dvh",objectFit:"contain",display:"block"}}/></Box>}
+            <Box sx={{display:"flex",justifyContent:"space-between",alignItems:"center",px:2,py:1}}><IconButton disabled={gallery.length<2} aria-label={language==="es"?"Anterior":"Previous"} onClick={()=>move(-1)} sx={{color:"white",minWidth:44,minHeight:44}}><ChevronLeft/></IconButton><Typography>{title}</Typography><IconButton disabled={gallery.length<2} aria-label={language==="es"?"Siguiente":"Next"} onClick={()=>move(1)} sx={{color:"white",minWidth:44,minHeight:44}}><ChevronRight/></IconButton></Box>
+          </DialogContent>
+        </Dialog>
         {/* CTA Section */}
         <Box
           sx={{
@@ -207,6 +227,7 @@ export function ProgramDetail({ id, title, description, impact, gallery }: Progr
           <Button
             variant="contained"
             color="primary"
+            onClick={()=>navigate("/donar")}
             sx={{
               px: 4,
               py: 1.5,
@@ -219,6 +240,7 @@ export function ProgramDetail({ id, title, description, impact, gallery }: Progr
           </Button>
         </Box>
       </Container>
+      {related[id]&&<HopeStoryBridge slugs={related[id]} variant="program"/>}
     </Box>
   );
 }
