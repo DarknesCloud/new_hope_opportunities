@@ -52,7 +52,7 @@ export function HopeInActionPage() {
   const t = copy[language];
   const [category,setCategory] = useState<StoryCategory | "all">("all");
   const [month,setMonth] = useState("all");
-  const months = [...new Set(sortedStories.map(s=>s.date.slice(0,7)))];
+  const months = [...new Set(sortedStories.filter(s=>s.date.length>=7).map(s=>s.date.slice(0,7)))];
   const filtered = sortedStories.filter(s=>(category==="all" || category===s.category) && (month==="all" || s.date.startsWith(month)));
   useEffect(()=>{ const old=document.title; document.title=t.brand+" | New Hope Opportunities"; return ()=>{document.title=old;}; },[t.brand]);
   return <><main className="hia-root">
