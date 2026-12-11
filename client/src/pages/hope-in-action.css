@@ -150,3 +150,16 @@
 .hia-share-actions button:focus-visible{outline:3px solid #a87900;outline-offset:3px}
 .hia-share-actions [role="status"]{font-size:.82rem;color:var(--hia-muted)}
 .hia-initiative-photo{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1rem;display:block;margin-bottom:1.1rem}
+
+/* Editorial artwork is shown without cropping text or confusing it with event photography. */
+.hia-card-image.hia-card-artwork,.hia-initiative-photo.hia-card-artwork{object-fit:contain;background:#f7f2e7;aspect-ratio:3/2}
+.hia-story-details{max-width:780px;margin:0 auto 2rem;display:grid;gap:1.15rem}
+.hia-story-details p{font-size:clamp(1rem,1.7vw,1.15rem);line-height:1.85}
+.hia-artwork-grid{display:grid;gap:1.2rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hia-artwork-grid figure{margin:0;border:1px solid var(--hia-line);border-radius:1rem;overflow:hidden;background:#fff}
+.hia-artwork-grid figure:only-child{grid-column:1/-1;max-width:520px;width:100%;margin-inline:auto}
+.hia-artwork-grid img{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;background:#f7f2e7}
+.hia-artwork-grid figcaption{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:space-between;padding:1rem;font-size:.85rem;color:var(--hia-muted);line-height:1.5}
+.hia-artwork-grid a{color:var(--hia-ink);font-weight:700}
+.hia-artwork-grid a:focus-visible{outline:3px solid #a87900;outline-offset:-3px}
+@media(max-width:700px){.hia-artwork-grid{grid-template-columns:1fr}}

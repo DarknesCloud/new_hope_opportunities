@@ -1,8 +1,8 @@
-// Phase I: confirmed events from the 2026 institutional activity report.
+// Hope in Action — 2026 editorial catalog.
 // New stories and approved photos can be added without changing the page layout.
 export type StoryCategory = "partnerships" | "education" | "initiatives" | "community" | "faith" | "infrastructure";
 export type Localized = { es: string; en: string };
-export type Story = { slug: string; date: string; category: StoryCategory; title: Localized; body: Localized; gallery?: { src: string; alt: Localized }[] };
+export type Story = { slug: string; date: string; category: StoryCategory; title: Localized; body: Localized; details?: Localized[]; artwork?: { src: string; alt: Localized }[]; gallery?: { src: string; alt: Localized }[] };
 const baseStories: Story[] = [
   {
     "slug": "unitec-library",
@@ -13,8 +13,8 @@ const baseStories: Story[] = [
       "en": "A library, new opportunities"
     },
     "body": {
-      "es": "El 7 de agosto concluyó la organización de la biblioteca estudiantil gracias al voluntariado de UNITEC. El trabajo de remodelación comenzó el 3 de julio, precedido por la donación de estantes para libros en abril.",
-      "en": "On August 7, the student library organization project was completed with help from UNITEC volunteers. Renovation began July 3, following a donation of bookshelves in April."
+      "es": "El 7 de agosto celebramos la culminación de la organización de nuestra biblioteca estudiantil junto a los voluntarios de UNITEC. Desde la donación de estantes en abril hasta las labores de remodelación iniciadas el 3 de julio, esta colaboración nos ayuda a crear mejores espacios para la lectura y el aprendizaje.",
+      "en": "On August 7, we celebrated the completion of our student library project alongside UNITEC volunteers. From the donation of bookshelves in April to renovations that began on July 3, this partnership helps us create better spaces for reading and learning."
     }
   },
   {
@@ -26,8 +26,8 @@ const baseStories: Story[] = [
       "en": "Young minds, great achievements"
     },
     "body": {
-      "es": "El 19 de agosto nuestros estudiantes obtuvieron el segundo lugar en la feria de ciencias de la Universidad Pedagógica con el proyecto Molino de Agua.",
-      "en": "On August 19, our students earned second place at the science fair at Universidad Pedagógica with their Water Mill project."
+      "es": "El 19 de agosto celebramos el segundo lugar obtenido por nuestros estudiantes en la feria de ciencias de la Universidad Pedagógica con su proyecto Molino de Agua. Su creatividad y dedicación nos inspiran a seguir promoviendo el aprendizaje a través de la práctica.",
+      "en": "On August 19, we celebrated our students' second-place achievement at the Universidad Pedagógica science fair with their Water Mill project. Their creativity and dedication inspire us to keep encouraging hands-on learning."
     }
   },
   {
@@ -39,9 +39,35 @@ const baseStories: Story[] = [
       "en": "Nehemiah Project"
     },
     "body": {
-      "es": "El informe institucional registra una actividad del Proyecto Nehemías el 31 de agosto con el pastor Hosman Fernández.",
-      "en": "The institutional report records a Nehemiah Project activity on August 31 with Pastor Hosman Fernández."
-    }
+      "es": "Proyecto Nehemías es nuestro camino de reconstrucción espiritual. Inspirados en la historia bíblica de restauración de Jerusalén, buscamos fortalecer nuestra identidad, nuestra fe y el propósito que une a quienes servimos en Hope. El 31 de agosto compartimos una jornada dedicada a este proyecto.",
+      "en": "The Nehemiah Project is our journey of spiritual rebuilding. Inspired by the biblical account of Jerusalem's restoration, we seek to strengthen our identity, our faith, and the purpose that unites those who serve at Hope. On August 31, we came together for an activity dedicated to this project."
+    },
+    "details": [
+      {
+        "es": "Nuestra prioridad son las personas: junta directiva, dirección, maestros, personal y comunidad. No buscamos una reestructuración administrativa, sino una restauración espiritual que nos permita reconocer nuestra condición, volver a la Palabra de Dios y servir con un corazón renovado.",
+        "en": "Our priority is people: our board, leadership, teachers, staff, and community. Our aim is not administrative restructuring, but spiritual restoration that helps us recognize our condition, return to God's Word, and serve with renewed hearts."
+      },
+      {
+        "es": "El recorrido de Nehemías nos invita a reconocer lo que necesita restauración, orar, evaluar nuestra realidad y convertir la convicción en acción. La reconstrucción es una obra compartida: cada persona tiene una parte que asumir.",
+        "en": "Nehemiah's journey invites us to recognize what needs restoration, pray, examine our circumstances, and turn conviction into action. Rebuilding is a shared work, and each of us has a part to play."
+      }
+    ],
+    "artwork": [
+      {
+        "src": "/hope-in-action/2026/nehemias/portada.webp",
+        "alt": {
+          "es": "Proyecto Nehemías · Reconstrucción espiritual",
+          "en": "Nehemiah Project · Spiritual rebuilding"
+        }
+      },
+      {
+        "src": "/hope-in-action/2026/nehemias/oracion-a-la-accion.webp",
+        "alt": {
+          "es": "De la oración a la acción",
+          "en": "From prayer to action"
+        }
+      }
+    ]
   },
   {
     "slug": "proposito",
@@ -52,8 +78,8 @@ const baseStories: Story[] = [
       "en": "Another step in learning English"
     },
     "body": {
-      "es": "Proyecto Propósito inició clases el 26 de febrero y el 4 de septiembre culminó el primer nivel del programa de inglés.",
-      "en": "Proyecto Propósito began classes on February 26 and completed the first level of its English program on September 4."
+      "es": "El 4 de septiembre celebramos la culminación del primer nivel de inglés de Proyecto Propósito, cuyas clases comenzaron el 26 de febrero. Cada paso en el aprendizaje de un nuevo idioma abre posibilidades para el futuro de nuestros estudiantes.",
+      "en": "On September 4, we celebrated the completion of the first English level of Proyecto Propósito, whose classes began on February 26. Each step in learning a new language opens possibilities for our students' future."
     }
   },
   {
@@ -65,8 +91,8 @@ const baseStories: Story[] = [
       "en": "Serving our community together"
     },
     "body": {
-      "es": "El 6 de julio se dio la bienvenida a los misioneros y se realizó una campaña de salud con padres de familia, estudiantes y personal administrativo.",
-      "en": "On July 6, missionaries were welcomed and a health campaign took place with families, students and administrative staff."
+      "es": "El 6 de julio recibimos a nuestros misioneros y compartimos una campaña de salud con estudiantes, familias y personal administrativo. Juntos vivimos una jornada de servicio y cuidado de nuestra comunidad.",
+      "en": "On July 6, we welcomed our missionary visitors and held a health campaign with students, families, and administrative staff. Together, we shared a day of service and care for our community."
     }
   },
   {
@@ -78,8 +104,8 @@ const baseStories: Story[] = [
       "en": "I Am a Child of God Camp"
     },
     "body": {
-      "es": "El 9 de julio se documentó el campamento Soy Hijo de Dios como parte de la vida espiritual de la comunidad.",
-      "en": "On July 9, the I Am a Child of God camp was documented as part of the community's spiritual life."
+      "es": "El 9 de julio vivimos el campamento Soy Hijo de Dios, un espacio de nuestra vida espiritual para reflexionar sobre nuestra identidad y crecer en la fe.",
+      "en": "On July 9, we came together for the I Am a Child of God camp, an opportunity in our spiritual life to reflect on our identity and grow in faith."
     }
   },
   {
@@ -91,8 +117,8 @@ const baseStories: Story[] = [
       "en": "Sharing opportunities"
     },
     "body": {
-      "es": "El 26 de julio Hope donó los pupitres que utilizaba anteriormente a Casa Hogar Vida y Libertad.",
-      "en": "On July 26, Hope donated its previously used school desks to Casa Hogar Vida y Libertad."
+      "es": "El 26 de julio compartimos con Casa Hogar Vida y Libertad los pupitres que anteriormente utilizábamos en nuestras aulas. Nos alegra que estos recursos puedan seguir sirviendo a otros y acompañando nuevas oportunidades de aprendizaje.",
+      "en": "On July 26, we shared the desks previously used in our classrooms with Casa Hogar Vida y Libertad. We are glad these resources can continue serving others and supporting new learning opportunities."
     }
   },
   {
@@ -104,8 +130,8 @@ const baseStories: Story[] = [
       "en": "I Am Light Camp"
     },
     "body": {
-      "es": "El 12 de agosto se realizó el campamento Soy Luz con nuestros estudiantes.",
-      "en": "On August 12, the I Am Light camp took place with our students."
+      "es": "El 12 de agosto compartimos con nuestros estudiantes el campamento Soy Luz. Este encuentro nos invita a vivir nuestra fe y a reflejar el amor de Cristo en nuestra comunidad.",
+      "en": "On August 12, we shared the I Am Light camp with our students. This gathering invites us to live out our faith and reflect Christ's love in our community."
     }
   },
   {
@@ -117,8 +143,8 @@ const baseStories: Story[] = [
       "en": "Wax Museum: an exhibition in English"
     },
     "body": {
-      "es": "El 4 de septiembre los estudiantes presentaron Wax Museum, un proyecto de exposición en inglés.",
-      "en": "On September 4, students presented Wax Museum, an English-language exhibition project."
+      "es": "El 4 de septiembre nuestros estudiantes presentaron Wax Museum, una exposición en inglés que les permitió poner en práctica lo aprendido y compartir sus conocimientos con otros.",
+      "en": "On September 4, our students presented Wax Museum, an English-language exhibition that gave them an opportunity to put their learning into practice and share their knowledge with others."
     }
   },
   {
@@ -130,8 +156,8 @@ const baseStories: Story[] = [
       "en": "Celebrating Children's Day"
     },
     "body": {
-      "es": "El 11 de septiembre Hope celebró el Día del Niño con su comunidad estudiantil.",
-      "en": "On September 11, Hope celebrated Children's Day with its student community."
+      "es": "El 11 de septiembre celebramos el Día del Niño junto a nuestra comunidad estudiantil. Fue una oportunidad para compartir la alegría de nuestros niños y recordar la importancia de acompañarlos en cada etapa de su crecimiento.",
+      "en": "On September 11, we celebrated Children's Day with our school community. It was an opportunity to share in our children's joy and remember the importance of supporting them at every stage of their growth."
     }
   },
   {
@@ -143,8 +169,8 @@ const baseStories: Story[] = [
       "en": "Celebrating our Honduran identity"
     },
     "body": {
-      "es": "El informe registra la participación en los desfiles del 13 de septiembre.",
-      "en": "The report records participation in the September 13 parades."
+      "es": "El 13 de septiembre participamos en los desfiles patrios, celebrando nuestra identidad hondureña y el orgullo de formar parte de esta comunidad.",
+      "en": "On September 13, we took part in the patriotic parades, celebrating our Honduran identity and the pride we share in belonging to this community."
     }
   },
   {
@@ -156,8 +182,8 @@ const baseStories: Story[] = [
       "en": "Learning to respond to emergencies"
     },
     "body": {
-      "es": "El 18 de septiembre se impartió una capacitación de primeros auxilios por parte de los bomberos.",
-      "en": "On September 18, firefighters delivered first-aid training."
+      "es": "El 18 de septiembre participamos en una capacitación de primeros auxilios impartida por los bomberos. Fortalecer nuestra preparación ante emergencias es una manera de cuidar a quienes forman parte de Hope.",
+      "en": "On September 18, we took part in first-aid training led by firefighters. Improving our emergency preparedness is one way we can care for everyone who is part of Hope."
     }
   },
   {
@@ -169,50 +195,107 @@ const baseStories: Story[] = [
       "en": "Caring for our spaces"
     },
     "body": {
-      "es": "El 1 de octubre se documentó la remodelación de los techos de La Garra y Refugio.",
-      "en": "On October 1, roof renovations at La Garra and Refugio were documented."
+      "es": "El 1 de octubre avanzamos en el cuidado de nuestras instalaciones con la remodelación de los techos de La Garra y Refugio. Mantener estos espacios es parte de nuestro compromiso con quienes participan en nuestros programas.",
+      "en": "On October 1, we worked to care for our facilities through roof renovations at La Garra and Refugio. Maintaining these spaces is part of our commitment to those who take part in our programs."
     }
-  }
-,
-{
-  "slug": "graduations-2026",
-  "date": "2026",
-  "category": "education",
-  "title": {
-    "es": "Graduaciones 2026: un nuevo comienzo",
-    "en": "Graduations 2026: a new beginning"
   },
-  "body": {
-    "es": "Celebramos a los estudiantes que culminaron una etapa de su formación en 2026. Este logro representa un motivo de alegría para nuestra comunidad educativa.",
-    "en": "We celebrate the students who completed a stage of their education in 2026. This achievement is a source of joy for our school community."
-  }
-},
-{
-  "slug": "westmont-college",
-  "date": "2026",
-  "category": "partnerships",
-  "title": {
-    "es": "Un encuentro con Westmont College",
-    "en": "A visit from Westmont College"
+  {
+    "slug": "graduations-2026",
+    "date": "2026",
+    "category": "education",
+    "title": {
+      "es": "Graduaciones 2026: un nuevo comienzo",
+      "en": "Graduations 2026: a new beginning"
+    },
+    "body": {
+      "es": "Celebramos a nuestros estudiantes que culminaron una etapa de su formación en 2026. Cada graduación representa un nuevo comienzo, y nos llena de alegría compartir este logro con sus familias y nuestra comunidad educativa.",
+      "en": "We celebrate our students who completed a stage of their education in 2026. Every graduation marks a new beginning, and we are delighted to share this achievement with their families and our school community."
+    }
   },
-  "body": {
-    "es": "Hope dio la bienvenida a Westmont College en 2026. Agradecemos la oportunidad de compartir nuestra misión y fortalecer los lazos de colaboración.",
-    "en": "Hope welcomed Westmont College in 2026. We are grateful for the opportunity to share our mission and strengthen our connections."
-  }
-},
-{
-  "slug": "solar-energy",
-  "date": "2026",
-  "category": "infrastructure",
-  "title": {
-    "es": "Energía para un futuro sostenible",
-    "en": "Powering a brighter future"
+  {
+    "slug": "westmont-college",
+    "date": "2026",
+    "category": "partnerships",
+    "title": {
+      "es": "Un encuentro con Westmont College",
+      "en": "A visit from Westmont College"
+    },
+    "body": {
+      "es": "Con alegría recibimos a Westmont College, desde California, en nuestra escuela y comunidad de San Pedro Sula. Nos honra compartir nuestra misión y fortalecer los lazos que nos unen a través de la educación, la fe y la esperanza.",
+      "en": "We were delighted to welcome Westmont College from California to our school and community in San Pedro Sula. We are honored to share our mission and strengthen the bonds that unite us through education, faith, and hope."
+    },
+    "details": [
+      {
+        "es": "Agradecemos su visita y la oportunidad de compartir la vida de nuestra escuela. Creemos en las relaciones que nacen del servicio y en el valor de caminar juntos hacia un futuro lleno de oportunidades.",
+        "en": "We are grateful for their visit and the opportunity to share life at our school. We believe in relationships rooted in service and in the value of walking together toward a future filled with opportunities."
+      }
+    ],
+    "artwork": [
+      {
+        "src": "/hope-in-action/2026/westmont-college/banner.webp",
+        "alt": {
+          "es": "Bienvenida a Westmont College · Juntos en educación, fe y esperanza",
+          "en": "Welcome, Westmont College · Together in education, faith, and hope"
+        }
+      }
+    ]
   },
-  "body": {
-    "es": "El informe de actividades 2026 registra la finalización del proyecto de energía solar, con paneles y equipamiento instalado en las instalaciones.",
-    "en": "The 2026 activity report records the completion of the solar energy project, with panels and equipment installed on site."
+  {
+    "slug": "solar-energy",
+    "date": "2026",
+    "category": "infrastructure",
+    "title": {
+      "es": "Energía para un futuro sostenible",
+      "en": "Powering a brighter future"
+    },
+    "body": {
+      "es": "Culminamos nuestro proyecto de energía solar con la instalación de paneles y equipamiento. Es un paso hacia el uso responsable de nuestros recursos y un futuro más sostenible para nuestra comunidad educativa.",
+      "en": "We completed our solar energy project with the installation of panels and equipment. This marks a step toward responsible use of our resources and a more sustainable future for our school community."
+    }
+  },
+  {
+    "slug": "agentes-de-cambio",
+    "date": "2026",
+    "category": "initiatives",
+    "title": {
+      "es": "Hope Agentes de Cambio",
+      "en": "Hope Agents of Change"
+    },
+    "body": {
+      "es": "De la restauración espiritual a la transformación comunitaria: Agentes de Cambio es la continuidad de Proyecto Nehemías. Nos invita a comprender quiénes somos como Hope y a asumir juntos la responsabilidad de servir.",
+      "en": "From spiritual restoration to community transformation: Agents of Change continues the Nehemiah Project. It invites us to understand who we are as Hope and to share responsibility for serving others."
+    },
+    "details": [
+      {
+        "es": "Como seguidores de Cristo, buscamos anunciar el Evangelio y servir a nuestra comunidad desde su propia realidad. Escuchar a las familias, conocer sus necesidades y construir relaciones de confianza nos ayuda a acompañar el cambio con empatía y responsabilidad.",
+        "en": "As followers of Christ, we seek to share the Gospel and serve our community within its own context. Listening to families, understanding their needs, and building trusting relationships helps us accompany change with empathy and responsibility."
+      },
+      {
+        "es": "Nuestro camino se organiza en siete tareas: reconocer la necesidad, construir confianza, diagnosticar el contexto, motivar la intención de cambio, convertirla en acción, estabilizar el cambio y dejar liderazgo local.",
+        "en": "Our journey is organized around seven tasks: recognizing the need, building trust, understanding the context, motivating the intention to change, turning intention into action, sustaining change, and empowering local leadership."
+      },
+      {
+        "es": "Queremos que la obra tenga continuidad más allá de cada persona. Fortalecer nuestra identidad compartida, formar a otros y asumir juntos la responsabilidad de servir son pasos hacia una comunidad que pueda sostener su propio crecimiento.",
+        "en": "We want this work to continue beyond any one person. Strengthening our shared identity, equipping others, and taking collective responsibility for service are steps toward a community that can sustain its own growth."
+      }
+    ],
+    "artwork": [
+      {
+        "src": "/hope-in-action/2026/agentes-de-cambio/portada.webp",
+        "alt": {
+          "es": "Hope Agentes de Cambio · De la restauración espiritual a la transformación comunitaria",
+          "en": "Hope Agents of Change · From spiritual restoration to community transformation"
+        }
+      },
+      {
+        "src": "/hope-in-action/2026/agentes-de-cambio/siete-tareas.webp",
+        "alt": {
+          "es": "Siete tareas del agente de cambio",
+          "en": "Seven tasks of an agent of change"
+        }
+      }
+    ]
   }
-}
 ];
 const photoPaths: Record<string, string[]> = {
   "graduations-2026": ["/hope-in-action/2026/graduations-2026/maj_5766.webp","/hope-in-action/2026/graduations-2026/maj_5753.webp","/hope-in-action/2026/graduations-2026/maj_5778.webp","/hope-in-action/2026/graduations-2026/maj_5738.webp","/hope-in-action/2026/graduations-2026/maj_5817.webp","/hope-in-action/2026/graduations-2026/maj_5803.webp","/hope-in-action/2026/graduations-2026/maj_5809.webp","/hope-in-action/2026/graduations-2026/maj_5871.webp","/hope-in-action/2026/graduations-2026/maj_5826.webp","/hope-in-action/2026/graduations-2026/maj_5839.webp","/hope-in-action/2026/graduations-2026/maj_5842.webp","/hope-in-action/2026/graduations-2026/maj_5856.webp","/hope-in-action/2026/graduations-2026/maj_5718.webp"],
@@ -294,8 +377,8 @@ export const categories: Record<StoryCategory, Localized> = {
   infrastructure: { es: "Infraestructura", en: "Infrastructure" },
 };
 export const initiatives: { title: Localized; body: Localized; slug?: string }[] = [
-  { title: { es: "Proyecto Nehemías", en: "Nehemiah Project" }, body: { es: "Conoce la actividad documentada en agosto.", en: "Explore the activity documented in August." }, slug: "nehemias" },
-  { title: { es: "Agentes de Cambio", en: "Agents of Change" }, body: { es: "Una iniciativa institucional.", en: "An institutional initiative." } },
+  { title: { es: "Proyecto Nehemías", en: "Nehemiah Project" }, body: { es: "Reconstrucción espiritual, identidad y propósito compartido.", en: "Spiritual rebuilding, identity, and shared purpose." }, slug: "nehemias" },
+  { title: { es: "Agentes de Cambio", en: "Agents of Change" }, body: { es: "De la restauración espiritual a la transformación comunitaria.", en: "From spiritual restoration to community transformation." }, slug: "agentes-de-cambio" },
   { title: { es: "Proyecto Propósito", en: "Proyecto Propósito" }, body: { es: "El programa de inglés y sus avances.", en: "The English program and its progress." }, slug: "proposito" },
 ];
 export function storyDate(date: string, language: "es" | "en") {
