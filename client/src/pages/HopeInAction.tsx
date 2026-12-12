@@ -23,7 +23,7 @@ function StoryCard({ story, lead = false }: { story: Story; lead?: boolean }) {
   const image = story.gallery?.[0] ?? story.artwork?.[0];
   const isArtwork = !story.gallery?.length && !!story.artwork?.length;
   return <Link href={hrefFor(story)} className={"hia-card" + (lead ? " hia-card-lead" : "")}>
-    {image && <div className="hia-card-visual"><img className={"hia-card-image"+(isArtwork?" hia-card-artwork":"")} src={image.src} alt={image.alt[language]} loading="lazy" decoding="async" />{(story.gallery?.length ?? 0)>1 && <span className="hia-photo-count"><Camera size={15} aria-hidden="true"/> {story.gallery?.length} <span className="sr-only">{t.photos}</span></span>}</div>}
+    {image && <div className="hia-card-visual"><img className={"hia-card-image"+(isArtwork?" hia-card-artwork":"")+(story.slug==="westmont-college"?" hia-westmont-cover":"")} src={image.src} alt={image.alt[language]} loading="lazy" decoding="async" />{(story.gallery?.length ?? 0)>1 && <span className="hia-photo-count"><Camera size={15} aria-hidden="true"/> {story.gallery?.length} <span className="sr-only">{t.photos}</span></span>}</div>}
     {!image && <div className="hia-card-no-photo" aria-hidden="true"><Icon size={42}/><span>NHO / 2026</span></div>}
     <div className="hia-card-content">
       <div className="hia-meta"><Icon size={17} aria-hidden="true" /> {categories[story.category][language]}</div>

@@ -38,7 +38,7 @@ const LIGHT_PALETTE = [
 const MODE_SECONDS = 6;
 const SHOW_SECONDS = MODE_SECONDS * 6;
 const TAU = Math.PI * 2;
-const MODE_NAMES = ["alternate", "forward", "reverse", "twinkle", "breathe", "steady"];
+const MODE_NAMES = ["alternate", "forward", "reverse", "twinkle", "breathe", "shimmer"];
 
 function lightLevel(time: number, index: number, total: number) {
   const mode = Math.floor(time / MODE_SECONDS);
@@ -66,11 +66,14 @@ function lightLevel(time: number, index: number, total: number) {
       level = 0.04 + 0.96 * wave(t / 3);
       break;
     case 5:
-      level = 1;
+      // Keep the warm all-lit look, but vary each bulb with a gentle staggered pulse.
+      level = 0.35 + 0.65 * wave(t / (1.9 + (index % 4) * 0.28) + index * 0.173);
       break;
   }
+  // At pattern boundaries, blend through a moving shimmer instead of a static full-on state.
   const blend = Math.min(1, t / 0.35, (MODE_SECONDS - t) / 0.35);
-  return 1 + (level - 1) * blend;
+  const shimmer = 0.35 + 0.65 * wave(time / 2.4 + index * 0.173);
+  return shimmer + (level - shimmer) * blend;
 }
 
 function getViewportWidth() {
@@ -115,7 +118,7 @@ export function ChristmasGarland({ sections, height }: { sections: number; heigh
     let mode = currentChristmasMotion();
     const stop = () => { cancelAnimationFrame(frame); frame = 0; };
     const paint = (time: number) => {
-      root.setAttribute("data-hope-pattern", MODE_NAMES[Math.floor(time / MODE_SECONDS)] ?? "steady");
+      root.setAttribute("data-hope-pattern", MODE_NAMES[Math.floor(time / MODE_SECONDS)] ?? "shimmer");
       lamps.forEach((lamp, i) => {
         const level = lightLevel(time, i, lamps.length);
         lamp.style.opacity = (mode === "gentle" ? .30 + .70 * level : level).toFixed(3);
