@@ -9,6 +9,10 @@ import "./hope-in-action.css";
 
 const categoryIcons = { partnerships: Users, education: BookOpen, initiatives: Sparkles, community: Heart, faith: Sun, infrastructure: Wrench };
 const sortedStories = [...stories].sort((a,b) => b.date.localeCompare(a.date));
+// Dedicated initiatives remain accessible below the archive without duplicate cards.
+const initiativeSlugs = new Set(initiatives.map(item=>item.slug));
+const archiveStories = sortedStories.filter(story=>!initiativeSlugs.has(story.slug));
+const archiveCategories = (Object.keys(categories) as StoryCategory[]).filter(category=>archiveStories.some(story=>story.category===category));
 const graduation = stories.find(s=>s.slug==="graduations-2026");
 const featured = featuredSlugs.map(slug => stories.find(s => s.slug === slug)!).filter(Boolean);
 const copy = {
@@ -57,14 +61,14 @@ export function HopeInActionPage() {
     try { return JSON.parse(sessionStorage.getItem("nho-hia-filters") ?? "{}") as {category?: string; month?: string; query?: string}; }
     catch { return {} as {category?: string;month?:string;query?:string}; }
   });
-  const [category,setCategory] = useState<StoryCategory | "all">(() => initial.category && Object.prototype.hasOwnProperty.call(categories,initial.category) ? initial.category as StoryCategory : "all");
-  const [month,setMonth] = useState(() => initial.month && sortedStories.some(s=>s.date.length>=7&&s.date.startsWith(initial.month!)) ? initial.month : "all");
+  const [category,setCategory] = useState<StoryCategory | "all">(() => initial.category && archiveCategories.includes(initial.category as StoryCategory) ? initial.category as StoryCategory : "all");
+  const [month,setMonth] = useState(() => initial.month && archiveStories.some(s=>s.date.length>=7&&s.date.startsWith(initial.month!)) ? initial.month : "all");
   const [query,setQuery] = useState(typeof initial.query==="string" ? initial.query : "");
   useEffect(()=>{try{sessionStorage.setItem("nho-hia-filters",JSON.stringify({category,month,query}));}catch{}},[category,month,query]);
   const normalize=(value:string)=>value.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
   const reset=()=>{setCategory("all");setMonth("all");setQuery("");};
-  const months = [...new Set(sortedStories.filter(s=>s.date.length>=7).map(s=>s.date.slice(0,7)))];
-  const filtered = sortedStories.filter(s=>(category==="all" || category===s.category) && (month==="all" || s.date.startsWith(month)) && normalize(s.title[language]+" "+s.body[language]+" "+(s.details??[]).map(d=>d[language]).join(" ")+" "+categories[s.category][language]).includes(normalize(query.trim())));
+  const months = [...new Set(archiveStories.filter(s=>s.date.length>=7).map(s=>s.date.slice(0,7)))];
+  const filtered = archiveStories.filter(s=>(category==="all" || category===s.category) && (month==="all" || s.date.startsWith(month)) && normalize(s.title[language]+" "+s.body[language]+" "+(s.details??[]).map(d=>d[language]).join(" ")+" "+categories[s.category][language]).includes(normalize(query.trim())));
   useEffect(()=>{ const old=document.title; document.title=t.brand+" | New Hope Opportunities"; return ()=>{document.title=old;}; },[t.brand]);
   return <><main className="hia-root">
     <div className="hia-wrap">
@@ -77,7 +81,7 @@ export function HopeInActionPage() {
         <div className="hia-search-row"><label className="hia-search"><Search size={19} aria-hidden="true"/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t.search} aria-label={t.search}/>{query&&<button type="button" aria-label={t.reset} onClick={()=>setQuery("")}><X size={18}/></button>}</label><span className="hia-results" role="status" aria-live="polite">{filtered.length} {t.results}</span></div>
         <div className="hia-filters" role="group" aria-label={t.category}>
           <button type="button" aria-pressed={category==="all"} onClick={()=>setCategory("all")}>{t.all}</button>
-          {(Object.keys(categories) as StoryCategory[]).map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{categories[c][language]}</button>)}
+          {archiveCategories.map(c=><button type="button" key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{categories[c][language]}</button>)}
         </div>
         <div className="hia-archive-grid">{filtered.map(s=><StoryCard key={s.slug} story={s}/>)}</div>
         {!filtered.length && <div className="hia-empty"><p>{t.empty}</p><button type="button" className="hia-read" onClick={reset}>{t.reset}</button></div>}
